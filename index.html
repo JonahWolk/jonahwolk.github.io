@@ -180,7 +180,11 @@
   .mini-rev { font: 600 .8rem var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: .2rem 1.5rem .2rem .6rem; cursor: pointer; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: right .75rem center, right .5rem center; background-size: .25rem .25rem; background-repeat: no-repeat; }
   .next-steps { font-size: .9375rem; color: var(--muted); margin: 0 0 1.25rem; }
   .next-steps b { color: var(--ink); }
-
+  /* Each project sits in its own card, so a photo clearly belongs to its project */
+  .projects { align-items: start; }
+  .project { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: .9rem .9rem 1.25rem; }
+  .project .shot { margin-bottom: 1rem; }
+  .project > :not(.shot) { margin-left: .35rem; margin-right: .35rem; }
   /* Missing-photo placeholder (shows until you upload the image) */
   .shot.empty { position: relative; }
   .shot.empty img { display: none; }
