@@ -737,7 +737,7 @@
   <div class="wrap page-head">
     <a class="back" href="#terrarium">← Back to projects</a>
     <h1>Automated terrarium climate control</h1>
-    <p>A compact controller that keeps a mourning gecko terrarium humid enough, but never too wet, on its own.</p>
+    <p>A compact controller that automatically regulates humidity in a mourning gecko terrarium.</p>
   </div>
 
   <div class="wrap">
@@ -748,38 +748,38 @@
         <section>
           <h2>How it works</h2>
           <ul>
-            <li>An SHT40 sensor tracks humidity. Under about 60–65% it mists, and over about 85–90% the fan kicks on.</li>
-            <li>Lockouts and an interlock keep the mister and fan from fighting each other.</li>
-            <li>No float switch: if misting doesn’t raise the humidity, it knows the tank is empty or clogged.</li>
+            <li>An SHT40 sensor monitors humidity. The system mists below roughly 60–65% and runs the fan above roughly 85–90%.</li>
+            <li>Lockout timers prevent rapid cycling, and an interlock keeps the mister and fan from running at the same time.</li>
+            <li>Instead of a float switch, the firmware detects an empty tank or clog when misting fails to raise humidity.</li>
           </ul>
         </section>
 
         <section>
           <h2>Electronics</h2>
           <ul>
-            <li>Went with an Arduino Nano after comparing a few other boards.</li>
-            <li>Swapped the knob and button for one rotary encoder, so no more hard stops or jumpy readings.</li>
-            <li>Split the circuit into two boards: one for logic, one for switching the pump and fan.</li>
+            <li>Selected an Arduino Nano after comparing several microcontrollers.</li>
+            <li>Replaced the potentiometer and button with a single rotary encoder, eliminating hard stops and noisy readings.</li>
+            <li>Separated the circuit into a logic board and a power board that switches the pump and fan.</li>
           </ul>
         </section>
 
         <section>
           <h2>Enclosure</h2>
           <ul>
-            <li>The pump didn’t fit, so I rebuilt the base around it, turned sideways along the back.</li>
-            <li>An O-ring seals off the pump, and a sleeve lines up both screens.</li>
-            <li>One screw and a snap clip hold it together.</li>
+            <li>After measuring the pump, I redesigned the base to mount it crosswise along the back wall.</li>
+            <li>An O-ring seal isolates the pump, and a locating sleeve aligns both displays.</li>
+            <li>The two halves assemble with a single screw and a snap-fit clip.</li>
           </ul>
         </section>
 
         <section>
           <h2>Firmware</h2>
-          <p>The whole interface already works on test hardware. I wrote a lighter OLED driver to make it all fit in the Nano’s memory.</p>
+          <p>The complete interface runs on test hardware. A custom lightweight OLED driver keeps it within the Nano’s memory.</p>
         </section>
 
         <section>
-          <h2>Next</h2>
-          <p>Print and fit-test the new enclosure, seal it against isopods and hatchlings, bench-test both boards, and finish the sensor, encoder, and pump and fan control code.</p>
+          <h2>Next steps</h2>
+          <p>Print and fit-test the revised enclosure, seal it against isopods and hatchlings, bench-test both boards, and complete the sensor, encoder, and control firmware.</p>
         </section>
 
         <section>
@@ -793,7 +793,7 @@
             <figure>
               <!-- EDIT: upload as terrarium-oled-demo.mp4 -->
               <div class="shot wide" data-empty="Video coming soon"><video src="terrarium-oled-demo.mp4" autoplay muted loop playsinline preload="auto" aria-label="Silent demo of navigating the menus" onerror="this.parentElement.classList.add('empty')"></video></div>
-              <figcaption><b>Interface demo</b>Clicking through the menus on breadboard test hardware.</figcaption>
+              <figcaption><b>Interface demo</b>Menu navigation running on breadboard test hardware.</figcaption>
             </figure>
           </div>
         </section>
