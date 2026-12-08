@@ -188,14 +188,14 @@
   .project > :not(.shot) { margin-left: .35rem; margin-right: .35rem; }
 
   /* Terrarium build page */
-  .tb-media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem; margin: 1rem 0 0; }
+  .tb-media { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1rem; margin: 1rem 0 0; }
   .tb-media figure { margin: 0; }
-  .tb-media .shot { margin-bottom: .5rem; aspect-ratio: 3 / 4; }
-  .tb-media .shot.wide { aspect-ratio: 3 / 2; background: #000; }
-  .tb-media video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+  .tb-media .shot { margin-bottom: .5rem; aspect-ratio: 8 / 5; }
+  .tb-media .shot.wide { aspect-ratio: 1 / 1; background: #000; }
+  .tb-media video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
   .tb-media figcaption { font-size: .9rem; color: var(--muted); }
   .tb-media figcaption b { display: block; color: var(--ink); font-family: var(--display); }
-  @media (max-width: 760px) { .tb-media { grid-template-columns: 1fr; } .tb-media .shot { aspect-ratio: 4 / 3; } }
+  @media (max-width: 760px) { .tb-media { grid-template-columns: 1fr; } }
 
   /* Missing-photo placeholder (shows until you upload the image) */
   .shot.empty { position: relative; }
@@ -788,12 +788,12 @@
             <figure>
               <!-- EDIT: upload as terrarium-print-1.jpg -->
               <div class="shot" data-empty="Photo coming soon"><img src="terrarium-print-1.jpg" alt="First printed enclosure" loading="lazy" onerror="this.parentElement.classList.add('empty')"></div>
-              <figcaption><b>First print</b>Test print of the enclosure.</figcaption>
+              <figcaption><b>First print</b>Both halves of the first test print.</figcaption>
             </figure>
             <figure>
               <!-- EDIT: upload as terrarium-oled-demo.mp4 -->
               <div class="shot wide" data-empty="Video coming soon"><video src="terrarium-oled-demo.mp4" autoplay muted loop playsinline preload="auto" aria-label="Silent demo of navigating the menus" onerror="this.parentElement.classList.add('empty')"></video></div>
-              <figcaption><b>Interface demo</b>Navigating the menus on test hardware.</figcaption>
+              <figcaption><b>Interface demo</b>Clicking through the menus on breadboard test hardware.</figcaption>
             </figure>
           </div>
         </section>
