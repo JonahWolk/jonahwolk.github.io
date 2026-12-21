@@ -8,7 +8,7 @@ hero:
   shape: landscape
   fit: crop
   focus_x: 50
-  focus_y: 0
+  focus_y: 50
 sections:
   - heading: The goal
     body: >-
