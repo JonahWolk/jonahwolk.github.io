@@ -1,10 +1,17 @@
 # Pages CMS setup: tells app.pagescms.org what you can edit and how.
 # New uploads go into the images/ folder of the repository.
 media:
-  input: images
-  output: /images
-  categories: [image, video]
-  rename: safe
+  - name: images
+    label: Images
+    input: images
+    output: /images
+    categories: [image, video]
+    rename: safe
+  - name: slides
+    label: Presentation slides
+    input: slides
+    output: /slides
+    categories: [image]
 
 components:
   richtext:
@@ -251,7 +258,7 @@ content:
         fields:
           - { name: name, type: string }
           - { name: detail, type: string }
-          - { name: image, type: image }
+          - { name: image, type: image, options: { media: slides } }
           - { name: alt, type: string, label: Description for screen readers }
           - { name: description, type: text }
       - { name: job_tools, type: string, list: true, label: Tools I used }
