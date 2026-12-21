@@ -1,83 +1,127 @@
 title: Sealed loudspeaker enclosure
-subtitle: From an equivalent-circuit model in LTspice to a finished 6 L enclosure, and how the real build compared to the simulation.
+subtitle: >-
+  From an equivalent-circuit model in LTspice to a finished 6 L enclosure, and
+  how the real build compared to the simulation.
 hero:
   image: /images/IMG_6022.jpeg
   alt: The finished sealed loudspeaker enclosure
-  fit: crop
   shape: landscape
+  fit: crop
   focus_x: 50
   focus_y: 0
 sections:
-- heading: The goal
-  body: '<p>I wanted to design a speaker the way an engineer in the field would: predict how it should perform before starting construction, then build it and see how close the prediction came.</p>'
-- heading: Design and simulation
-  body: '<ul>
-
-    <li>Modeled the driver as an equivalent electrical circuit in LTspice, converting datasheet Thiele-Small parameters (cone mass, suspension compliance, and losses) into circuit components.</li>
-
-    <li>Ran AC analysis and parametric volume sweeps to predict impedance and system resonance.</li>
-
-    <li>Chose a 6 L sealed enclosure for a Qtc of 0.8, a balance between tight, controlled bass and good low-frequency extension.</li>
-
-    </ul>'
-- heading: Build
-  body: "<p>\n  The primary enclosure was laser-cut from 1/4\" plywood, with each panel cut twice\n  and laminated with Titebond III into 1/2\" walls, then assembled with butt\n  joints into a sealed box of about 6.1 L internal volume.\n</p>\n<p>\n  The first five panels' inside seams were sealed with silicone, and the\n  final side with wood-glue fillets applied through the driver opening; a\n  light test confirmed no leaks. The driver seals with a foam gasket, the\n  cable holes with putty or o-rings, and the backlit logo window with frosted acrylic\n  bonded in with silicone.\n</p>\n<p>\n  The box is unbraced and damped with about 2 oz of polyfill. The exterior\n  was sanded, edges lightly rounded, and vinyl wrapped for aethetical value.\n</p>\n<p>\n  Audio input: a male-to-male 3.5 mm aux cable was cut in half and rebuilt\n  as a passive mono summing cable. The source half's left and right wires\n  each pass through a 10 k&Omega; resistor and join into one point, which\n  feeds both inputs of the amp half; the shields connect straight through as\n  ground. This lets the single driver play both stereo channels.\n</p>\n<p>\n  Power: the amp board has screw terminals rather than a barrel jack, so the\n  12 V 3 A adapter's DC plug was cut off, its polarity confirmed using a\n  multimeter, and its leads were wired directly to the board's power terminals.\n</p>\n<p>\n  Lighting: the logo is backlit by two parallel strings of four red LEDs,\n  each string with a 270 &Omega; current-limiting resistor, running at about\n  15 mA per string from the 12 V supply.\n</p>"
-- heading: Results
-  body: "<p>\n  This section is still a work in progress, as the enclosure is being\n  finalized before measurement. The LTspice model predicts a sealed-box\n  resonance (Fc) of about 79 Hz, an impedance peak of about 33 &Omega;, and\n  a system Q (Qtc) of about 0.81.\n</p>\n<p>\n  These will be compared against an impedance sweep taken through the\n  terminal cup, along with a polyfill experiment (0, 2, and 3 oz) to show\n  how stuffing shifts the resonance. Some difference from the simulation is\n  expected: the polyfill makes the box act slightly larger, which tends to\n  lower Fc and the peak height; the plywood's actual thickness and the\n  internal electronics change the net volume; and the driver's real\n  parameters vary from published values by normal manufacturing tolerances.\n</p>\n<p>\n  After measurement, there are still upgrades that I want to do: \n  Currently, I'm designing a lazy-susan gear mechanism to allow easy and seamless pivot, \n  along with a connecting bluetooth reciever module to the main body. In the far future, \n  I want to try and create a tweeter & subwoofer attachment to allow for my project to display \n  the full range of the frequency spectrum. \n</p>"
+  - heading: The goal
+    body: >-
+      <p>I wanted to design a speaker the way an engineer in the field would:
+      predict how it should perform before starting construction, then build it
+      and see how close the prediction came to the experimental results.</p>
+  - heading: Design and simulation
+    body: >-
+      <ul><li><p>Modeled the driver as an equivalent electrical circuit in
+      LTspice, converting datasheet Thiele-Small parameters (cone mass,
+      suspension compliance, and losses) into circuit
+      components.</p></li><li><p>Ran AC analysis and parametric volume sweeps to
+      predict impedance and system resonance.</p></li><li><p>Chose a 6 L sealed
+      enclosure for a Qtc of 0.8, focusing on a balance between tight,
+      controlled bass and good low-frequency extension.</p></li></ul><p></p>
+  - heading: Build
+    body: >-
+      <p>The primary enclosure was laser-cut from 1/4" plywood, with each panel
+      cut twice and laminated with Titebond III into 1/2" walls, then assembled
+      with butt joints into a sealed box of  ~6.1 L internal volume.</p><p>The
+      first five panels' inside seams were sealed with silicone, and the final
+      side with wood-glue fillets applied through the driver opening to allow
+      for easier construction; a light test confirmed that there were no leaks.
+      </p><p>The driver seals with a foam gasket, the cable holes with a
+      combination of wood putty and o-rings, and the backlit logo window with
+      frosted acrylic bonded in with silicone. </p><p>The box is unbraced and
+      damped with about 2 oz of polyfill. The exterior was sanded, edges lightly
+      rounded, and vinyl wrapped for aethetical value.</p><p>Audio input: a
+      male-to-male 3.5 mm aux cable was cut in half and rebuilt as a passive
+      mono summing cable. The source half's left and right wires each pass
+      through a 10 kΩ resistor and join into one point, which feeds both inputs
+      of the amp half, with the shields connecting straight through as ground.
+      This lets the single driver play both stereo channels instead of solely L
+      or R.</p><p>Power: the amp board has screw terminals rather than a barrel
+      jack, so the 12V 3A adapter's DC plug was cut off, its polarity confirmed
+      using a multimeter, and its leads were wired directly to the board's power
+      terminals.</p><p>Lighting: the logo is backlit by two parallel strings of
+      four red LEDs, each string with a 270 Ω current-limiting resistor, running
+      at about 15 mA per string from the 12 V supply. To achieve the frosted
+      effect, the acrylic was treated with a mix of engraving and sanding until
+      diffraction peaked. </p>
+  - heading: Results
+    body: >-
+      <p>This section is still a work in progress, as the enclosure is being
+      finalized before measurement, as the polyfill still has to be correctly
+      integrated. The LTspice model predicts a sealed-box resonance (Fc) of
+      about 79 Hz, an impedance peak of about 33 Ω, and a system Q (Qtc) of
+      about 0.81.</p><p>These will be compared against an impedance sweep taken
+      through the terminal cup, along with a polyfill experiment (0, 2, and 3
+      oz) to show how stuffing shifts the resonance. I would expect some
+      difference from the simulation: the polyfill makes the box act slightly
+      larger, which tends to lower Fc and the peak height; the plywood's actual
+      thickness and the internal electronics change the net volume, and the
+      driver's real parameters vary from published values by normal
+      manufacturing tolerances, which are unpredictable
+      pre-construction.</p><p>After measurement, there are still upgrades that I
+      want to do: Currently, I'm designing a lazy-susan gear mechanism to allow
+      easy and seamless pivot, along with a connecting bluetooth reciever module
+      to the main body. In the far future, I want to try and create a tweeter
+      &amp; subwoofer attachment to allow for my project to display the full
+      range of the frequency spectrum.</p>
 gallery_heading: Up close
 gallery:
-- image: /images/IMG_6013.jpeg
-  video: ''
-  title: Body During Construction
-  caption: 1/4" Plywood Panels were laser-cut bonded (2x T), Attached, and Sanded
-  alt: Speaker detail 1
-  size: half
-  shape: portrait
-  fit: crop
-  focus_x: 50
-  focus_y: 0
-- image: /images/IMG_5983.jpeg
-  video: ''
-  title: 3.5mm Splice
-  caption: Spliced the cable to convert a stereo signal (L & R) to purely summed mono signal.
-  alt: Speaker detail 2
-  size: half
-  shape: portrait
-  fit: crop
-  focus_x: 50
-  focus_y: 0
-- image: /images/IMG_5905.jpeg
-  video: ''
-  title: Inside the enclosure
-  caption: Early-stage attachment of Amp Board, aligned with exterior holes
-  alt: Speaker detail 3
-  size: half
-  shape: portrait
-  fit: crop
-  focus_x: 50
-  focus_y: 0
-- image: /images/impvfrq.png
-  video: ''
-  title: Simulation vs. measured
-  caption: Still a work in progress! Waiting for materials to measure
-  alt: Speaker detail 4
-  size: half
-  shape: portrait
-  fit: whole-dark
-  focus_x: 50
-  focus_y: 90
+  - image: /images/IMG_6013.jpeg
+    title: Body During Construction
+    caption: 1/4" Plywood Panels were laser-cut bonded (2x T), Attached, and Sanded
+    alt: Speaker detail 1
+    size: half
+    shape: portrait
+    fit: crop
+    focus_x: 50
+    focus_y: 0
+  - image: /images/IMG_5983.jpeg
+    title: 3.5mm Splice
+    caption: >-
+      Spliced the cable to convert a stereo signal (L & R) to purely summed mono
+      signal.
+    alt: Speaker detail 2
+    size: half
+    shape: portrait
+    fit: crop
+    focus_x: 50
+    focus_y: 0
+  - image: /images/IMG_5905.jpeg
+    title: Inside the enclosure
+    caption: Early-stage attachment of Amp Board, aligned with exterior holes
+    alt: Speaker detail 3
+    size: half
+    shape: portrait
+    fit: crop
+    focus_x: 50
+    focus_y: 0
+  - image: /images/impvfrq.png
+    title: Simulation vs. measured
+    caption: Still a work in progress! Waiting for materials to measure
+    alt: Speaker detail 4
+    size: half
+    shape: portrait
+    fit: whole-dark
+    focus_x: 50
+    focus_y: 90
 specs:
-- label: Type
-  value: Sealed (acoustic suspension)
-- label: Internal volume
-  value: 6 L
-- label: Target Qtc
-  value: '0.8'
-- label: Material
-  value: Plywood
-- label: Driver
-  value: Dayton Audio LW150-4 6"
-- label: Tools
-  value: LTspice, Fabrication, SolidWorks
-- label: Timeline
-  value: Oct to Nov 2026
+  - label: Type
+    value: Sealed (acoustic suspension)
+  - label: Internal volume
+    value: 6 L
+  - label: Target Qtc
+    value: "0.8"
+  - label: Material
+    value: Plywood
+  - label: Driver
+    value: Dayton Audio LW150-4 6"
+  - label: Tools
+    value: LTspice, Fabrication, SolidWorks
+  - label: Timeline
+    value: Oct to Nov 2026
