@@ -1,118 +1,152 @@
 - title: Compact keychain lock
   categories:
-  - mech
+    - mech
   status: In progress
-  tags: []
   when: June 2026 to present
   picture:
     image: /images/keychain_lock_rotate.gif
     alt: Rotating 3D view of the keychain lock body and inner mechanism
-    fit: crop
     shape: landscape
+    fit: crop
     focus_x: 50
     focus_y: 50
-  body: '<p>A lightweight, 3D-printable lock designed for portability, aimed at a gap in the consumer market.</p>
+  body: >-
+    <p>A lightweight, 3D-printable lock designed for portability, aimed at a gap
+    in the consumer market.</p>
 
     <ul>
 
     <li>Iterating the mechanism through rapid prototyping.</li>
 
-    <li>Refining geometry in SolidWorks and Cura, balancing tolerances, printability, and function.</li>
+    <li>Refining geometry in SolidWorks and Cura, balancing tolerances,
+    printability, and function.</li>
 
-    </ul>'
+    </ul>
   tools: SolidWorks, Cura, 3D printing
 - title: Interactive energy simulator
   categories:
-  - mech
-  status: ''
-  tags: []
+    - mech
   when: February to April 2025, Cornerstone of Engineering at Northeastern
   picture:
     image: /images/energy-sim.jpg
-    alt: The interactive hydroelectric energy simulator with three interchangeable turbine wheels
-    fit: blur
+    alt: >-
+      The interactive hydroelectric energy simulator with three interchangeable
+      turbine wheels
     shape: landscape
+    fit: blur
     focus_x: 50
     focus_y: 50
-  body: '<p>A hands-on waterwheel exhibit that shows elementary students how mechanical energy becomes electrical energy.</p>
+  body: >-
+    <p>A hands-on waterwheel exhibit that shows elementary students how
+    mechanical energy becomes electrical energy.</p>
 
     <ul>
 
-    <li>Designed and built the exhibit, turning fluid dynamics and energy transfer into something kids can see and play with.</li>
+    <li>Designed and built the exhibit, turning fluid dynamics and energy
+    transfer into something kids can see and play with.</li>
 
-    <li>A color sensor reads the wheel’s RPM and lights an LED array to show the power produced.</li>
+    <li>A color sensor reads the wheel’s RPM and lights an LED array to show the
+    power produced.</li>
 
-    <li>Three interchangeable 3D-printed wheel designs let students compare which performs best, teaching design optimization.</li>
+    <li>Three interchangeable 3D-printed wheel designs let students compare
+    which performs best, teaching design optimization.</li>
 
-    </ul>'
+    </ul>
   tools: SolidWorks, MATLAB, AutoCAD, 3D printing
 - title: Independent music production
   categories:
-  - audio
+    - audio
   status: Ongoing
-  tags: []
   when: April 2024 to present
   picture:
     image: /images/IMG_3664.jpeg
     alt: Jonah & band
-    fit: crop
     shape: landscape
+    fit: crop
     focus_x: 50
     focus_y: 50
-  body: '<p>Producing, recording, and engineering multiple full-length EPs, from first composition to final master.</p>
+  body: >-
+    <p>Producing, recording, and engineering multiple full-length EPs, from
+    first composition to final master.</p>
 
     <ul>
 
     <li>Handle recording equipment, signal processing, EQ, and compression.</li>
 
-    <li>Manage digital distribution and release through Spotify and other major platforms.</li>
+    <li>Manage digital distribution and release through Spotify and other major
+    platforms.</li>
 
-    </ul>'
+    </ul>
   tools: Logic Pro X, EQ, Compression
 - title: Fender Power Chorus amplifier restoration
   categories:
-  - audio
-  status: ''
-  tags: []
+    - audio
   when: February to March 2026
   picture:
-    image: ''
-    alt: ''
-    fit: crop
     shape: landscape
+    fit: crop
     focus_x: 50
     focus_y: 50
-  body: '<p>Brought a secondhand 1990s 130 W guitar amplifier back to working order.</p>
+  body: >-
+    <p>Brought a secondhand 1990s 130 W guitar amplifier back to working
+    order.</p>
 
     <ul>
 
-    <li>Traced faults using circuit analysis and systematic troubleshooting.</li>
+    <li>Traced faults using circuit analysis and systematic
+    troubleshooting.</li>
 
     <li>Replaced failed components, including thermistors and blown fuses</li>
 
-    </ul>'
+    </ul>
   tools: Soldering, circuit analysis
 - title: All-terrain delivery robot
   categories:
-  - mech
-  status: ''
+    - mech
   tags:
-  - Award
+    - Award
   when: August 2023 to April 2024
   picture:
-    image: ''
-    alt: ''
-    fit: crop
     shape: landscape
+    fit: crop
     focus_x: 50
     focus_y: 50
-  body: '<p>As co-leader and development head on a Project Lead the Way team, I led the design of a working robot that helps teachers with deliveries, built to climb stairs and handle uneven ground.</p>
+  body: >-
+    <p>As co-leader and development head on a Project Lead the Way team, I led
+    the design of a working robot that helps teachers with deliveries, built to
+    climb stairs and handle uneven ground.</p>
 
     <ul>
 
-    <li>Designed interlocking 3D-printed parts and mechanisms in Fusion 360.</li>
+    <li>Designed interlocking 3D-printed parts and mechanisms in Fusion
+    360.</li>
 
-    <li>Won the Best Prototype Award at the 2024 PLTW Regional Innovative Solutions Competition.</li>
+    <li>Won the Best Prototype Award at the 2024 PLTW Regional Innovative
+    Solutions Competition.</li>
 
-    </ul>'
+    </ul>
   tools: Fusion360, Cura, 3D printing
+- title: bridgework.fyi - website design
+  categories:
+    - audio
+  status: Ongoing
+  tags:
+    - Website Design
+  when: December 2026 - Onwards
+  picture:
+    image: /images/screenshot-2026-12-21-143739.png
+    shape: landscape
+    fit: whole-dark
+    focus_x: 50
+    focus_y: 50
+  body: >-
+    <p>https://bridgework.fyi</p><p>A songwriting web app to keep each song's
+    lyrics, demos and chords in one place, simplifying the songwriting process
+    &amp; pipeline.</p><ul><li><p>Designed the product and directed its
+    development with AI-assisted dev. tools, then launched it on my own domain
+    and created infrastructure.</p></li><li><p>Sorts uploaded batches of audio
+    and lyric files into the right songs, and detects key, tempo and chords from
+    demos in the browser.</p></li><li><p>Lets friends share songs at different
+    access levels or join through single-use invite links, with offline use and
+    cloud sync.</p></li></ul><p></p>
+  tools: Supabase, Backblaze B2, GitHub
