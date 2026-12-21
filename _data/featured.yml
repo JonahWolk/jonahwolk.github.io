@@ -25,8 +25,8 @@ terrarium:
     <p>A compact controller that holds a mourning gecko terrarium in a humidity
     sweet spot: it mists below about 60–65% and runs a fan above about 85–90%,
     with lockouts, an interlock, and fail-safes for a failed sensor or dry
-    reservoir.</p><ul><li><p>Using an Arduino Nano combined with an SHT40
-    humidity and temperature probe, scavenging the pump, nozzles, and fan from
+    reservoir.</p><ul><li><p>Uses an Arduino Nano combined with an SHT40
+    humidity/temperature probe, scavenging the pump, nozzles, and fan from
     off-the-shelf products.</p></li><li><p>Dual OLED screens with custom-made
     GUI, run by a single rotary encoder: live temperature and humidity, day and
     night averages, warning history, save files, and sleep
