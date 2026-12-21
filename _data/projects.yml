@@ -5,7 +5,7 @@
   tags: []
   when: June 2026 to present
   picture:
-    image: keychain_lock_rotate.gif
+    image: /images/keychain_lock_rotate.gif
     alt: Rotating 3D view of the keychain lock body and inner mechanism
     fit: crop
     shape: landscape
@@ -28,7 +28,7 @@
   tags: []
   when: February to April 2025, Cornerstone of Engineering at Northeastern
   picture:
-    image: energy-sim.jpg
+    image: /images/energy-sim.jpg
     alt: The interactive hydroelectric energy simulator with three interchangeable turbine wheels
     fit: blur
     shape: landscape
@@ -53,7 +53,7 @@
   tags: []
   when: April 2024 to present
   picture:
-    image: IMG_3664.jpeg
+    image: /images/IMG_3664.jpeg
     alt: Jonah & band
     fit: crop
     shape: landscape

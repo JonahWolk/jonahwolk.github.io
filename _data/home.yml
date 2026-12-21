@@ -7,7 +7,7 @@ facts:
   value: May 2028
 - label: Based in
   value: Boston, MA
-headshot: jonah-headshot.jpg
+headshot: /images/jonah-headshot.jpg
 projects_heading: Things I’ve built
 about_heading: A bit about me
 about: '<p>I’m most interested in the places where mechanical design and sound meet, like enclosures, amplifiers, and the physical systems behind good, replicatable audio. I also enjoy taking a project from simulation to something I can build, test, measure, and use.</p>

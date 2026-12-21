@@ -1,7 +1,7 @@
 title: Automated terrarium climate control
 subtitle: A compact controller that automatically regulates humidity in a mourning gecko terrarium.
 hero:
-  image: terrarium-rev2.gif
+  image: /images/terrarium-rev2.gif
   alt: 3D model of the controller enclosure
   fit: whole-light
   shape: banner
@@ -44,7 +44,7 @@ sections:
   body: <p>Print and fit-test the revised enclosure, seal it against isopods and hatchlings, bench-test both boards, and complete the sensor, encoder, and control firmware.</p>
 gallery_heading: Up close
 gallery:
-- image: terrarium-print-1.jpg
+- image: /images/terrarium-print-1.jpg
   video: ''
   title: First print
   caption: Both halves of the first test print.
@@ -55,7 +55,7 @@ gallery:
   focus_x: 50
   focus_y: 50
 - image: ''
-  video: terrarium-oled-demo.mp4
+  video: /images/terrarium-oled-demo.mp4
   title: Interface demo
   caption: Menu navigation running on breadboard test hardware.
   alt: Silent demo of navigating the menus

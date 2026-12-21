@@ -16,22 +16,22 @@ job_bullets: '<ul>
 lines:
 - name: Del Sol to Frontera
   detail: AEP, 36 miles, 345 kV
-  image: slides/slide-14.jpg
+  image: /slides/slide-14.jpg
   alt: 'Slide: Del Sol to Frontera'
   description: 'My first task: ran reports and completed two structure shifts, including autosagging, PI shifts, and wire-to-wire clearance checks.'
 - name: Dyess 3 to Dyess 1
   detail: AEP, Abilene, Texas
-  image: slides/slide-10.jpg
+  image: /slides/slide-10.jpg
   alt: 'Slide: TTMP, Dyess 3 to Dyess 1'
   description: 'Took lines from a DTLM edit to a full model: created specialized weather cases and zones, IKE data translation, ADSS, LiDAR tension matching, and structure analysis.'
 - name: Dyess 1 to South Abilene
   detail: AEP, Abilene, Texas
-  image: slides/slide-11.jpg
+  image: /slides/slide-11.jpg
   alt: 'Slide: TTMP, Dyess 1 to South Abilene'
   description: A connecting line with twice the structure count, plus creating distribution underbuilds, guy wires, and stub poles.
 - name: E5/F6 rebuild
   detail: National Grid, 67 miles, 711 structures
-  image: slides/slide-16.jpg
+  image: /slides/slide-16.jpg
   alt: 'Slide: E5/F6 MFAD'
   description: Supported a 69 kV lattice to 115 kV steel monopole upgrade with GPR review and MFAD foundation inputs from extensive boring and soil data.
 job_tools:

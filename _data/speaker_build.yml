@@ -1,7 +1,7 @@
 title: Sealed loudspeaker enclosure
 subtitle: From an equivalent-circuit model in LTspice to a finished 6 L enclosure, and how the real build compared to the simulation.
 hero:
-  image: IMG_6022.jpeg
+  image: /images/IMG_6022.jpeg
   alt: The finished sealed loudspeaker enclosure
   fit: crop
   shape: landscape
@@ -26,7 +26,7 @@ sections:
   body: "<p>\n  This section is still a work in progress, as the enclosure is being\n  finalized before measurement. The LTspice model predicts a sealed-box\n  resonance (Fc) of about 79 Hz, an impedance peak of about 33 &Omega;, and\n  a system Q (Qtc) of about 0.81.\n</p>\n<p>\n  These will be compared against an impedance sweep taken through the\n  terminal cup, along with a polyfill experiment (0, 2, and 3 oz) to show\n  how stuffing shifts the resonance. Some difference from the simulation is\n  expected: the polyfill makes the box act slightly larger, which tends to\n  lower Fc and the peak height; the plywood's actual thickness and the\n  internal electronics change the net volume; and the driver's real\n  parameters vary from published values by normal manufacturing tolerances.\n</p>\n<p>\n  After measurement, there are still upgrades that I want to do: \n  Currently, I'm designing a lazy-susan gear mechanism to allow easy and seamless pivot, \n  along with a connecting bluetooth reciever module to the main body. In the far future, \n  I want to try and create a tweeter & subwoofer attachment to allow for my project to display \n  the full range of the frequency spectrum. \n</p>"
 gallery_heading: Up close
 gallery:
-- image: IMG_6013.jpeg
+- image: /images/IMG_6013.jpeg
   video: ''
   title: Body During Construction
   caption: 1/4" Plywood Panels were laser-cut bonded (2x T), Attached, and Sanded
@@ -36,7 +36,7 @@ gallery:
   fit: crop
   focus_x: 50
   focus_y: 0
-- image: IMG_5983.jpeg
+- image: /images/IMG_5983.jpeg
   video: ''
   title: 3.5mm Splice
   caption: Spliced the cable to convert a stereo signal (L & R) to purely summed mono signal.
@@ -46,7 +46,7 @@ gallery:
   fit: crop
   focus_x: 50
   focus_y: 0
-- image: IMG_5905.jpeg
+- image: /images/IMG_5905.jpeg
   video: ''
   title: Inside the enclosure
   caption: Early-stage attachment of Amp Board, aligned with exterior holes
@@ -56,7 +56,7 @@ gallery:
   fit: crop
   focus_x: 50
   focus_y: 0
-- image: impvfrq.png
+- image: /images/impvfrq.png
   video: ''
   title: Simulation vs. measured
   caption: Still a work in progress! Waiting for materials to measure
