@@ -1,57 +1,63 @@
 - name: CAD and design
   blurb: Modeling parts and assemblies
-  used: Used across my personal projects, from the terrarium system to the keychain lock.
+  used: >-
+    Used across my personal projects, from the terrarium system to the keychain
+    lock.
   items:
-  - SolidWorks
-  - Fusion 360
-  - AutoCAD
-  - Tinkercad
-  - Cura
+    - SolidWorks
+    - Fusion 360
+    - AutoCAD
+    - Tinkercad
+    - Cura
+    - PCB Design
 - name: Simulation and analysis
   blurb: Predicting how things will behave
-  used: Used to model my loudspeaker enclosure and to analyze transmission structures at WSP.
+  used: >-
+    Used to model my loudspeaker enclosure and to analyze transmission
+    structures at WSP.
   items:
-  - MATLAB
-  - LTspice
-  - PLS-CADD
-  - PLS-POLE
-  - LiDAR matching
+    - MATLAB
+    - LTspice
+    - PLS-CADD
+    - PLS-POLE
+    - LiDAR matching
 - name: Fabrication and electronics
   blurb: Building and fixing hardware
   used: Used to restore a Fender amplifier and to prototype my mechanical projects.
   items:
-  - 3D printing
-  - Machining
-  - Soldering
-  - Rapid prototyping
-  - Circuit analysis
-  - Troubleshooting and repair
+    - 3D printing
+    - Machining
+    - Soldering
+    - Rapid prototyping
+    - Circuit analysis
+    - PCB Milling
+    - Troubleshooting and repair
 - name: Programming and controls
   blurb: Making hardware smart
   used: Used to build the closed-loop humidity control for my terrarium.
   items:
-  - C++
-  - Arduino
-  - Sensor integration
-  - Closed-loop control
-  - LCD displays
+    - C++
+    - Arduino
+    - Sensor integration
+    - Closed-loop control
+    - LCD/OLED/TFT displays
 - name: Audio engineering
   blurb: Recording, mixing, and speakers
   used: Used to produce and release my own EPs and to design speaker enclosures.
   items:
-  - Logic Pro X
-  - Recording
-  - Mixing and mastering
-  - EQ
-  - Compression
-  - Signal processing
-  - Thiele-Small modeling
+    - Logic Pro X
+    - Recording
+    - Mixing and mastering
+    - EQ
+    - Compression
+    - Signal processing
+    - Thiele-Small modeling
 - name: Workflow and tools
   blurb: Getting engineering work out the door
   used: Used every day at WSP to build, check, and deliver design packages.
   items:
-  - Bluebeam Revu
-  - ProjectWise
-  - Excel
-  - Microsoft Office
-  - QA/QC check packages
+    - Bluebeam Revu
+    - ProjectWise
+    - Excel
+    - Microsoft Office
+    - QA/QC check packages
