@@ -1,0 +1,297 @@
+# Pages CMS setup: tells app.pagescms.org what you can edit and how.
+# New uploads go into the images/ folder of the repository.
+media:
+  input: images
+  output: /images
+  categories: [image, video]
+  rename: safe
+
+components:
+  richtext:
+    type: rich-text
+    options:
+      format: html
+      media: false
+  specs:
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{label}: {value}'
+    fields:
+      - { name: label, type: string }
+      - { name: value, type: string }
+  picture:
+    type: object
+    fields:
+      - name: image
+        type: image
+        description: Upload or pick a picture. Leave empty for no picture.
+      - name: alt
+        type: string
+        label: Description for screen readers
+      - name: shape
+        type: select
+        label: Frame shape
+        default: landscape
+        options:
+          values:
+            - { value: landscape, label: 'Landscape (4:3)' }
+            - { value: wide, label: 'Wide (8:5)' }
+            - { value: widescreen, label: 'Widescreen (16:9)' }
+            - { value: banner, label: 'Banner (7:3)' }
+            - { value: square, label: 'Square (1:1)' }
+            - { value: portrait, label: 'Portrait (4:5)' }
+            - { value: tall, label: 'Tall (9:16)' }
+            - { value: natural, label: 'Natural (the picture’s own shape)' }
+      - name: fit
+        type: select
+        label: Fit
+        default: crop
+        options:
+          values:
+            - { value: crop, label: 'Fill the frame (crops edges)' }
+            - { value: whole-dark, label: 'Show the whole picture, dark background' }
+            - { value: whole-light, label: 'Show the whole picture, light background' }
+            - { value: blur, label: 'Show the whole picture on a blurred backdrop' }
+      - name: focus_x
+        type: number
+        label: Horizontal focus
+        default: 50
+        description: 'When cropping, which part stays in view: 0 = left edge, 50 = center, 100 = right edge.'
+      - name: focus_y
+        type: number
+        label: Vertical focus
+        default: 50
+        description: 'When cropping, which part stays in view: 0 = top, 50 = middle, 100 = bottom.'
+
+  gallery_item:
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{index}. {title}'
+    fields:
+      - name: image
+        type: image
+      - name: video
+        type: file
+        label: Video (optional, plays silently on a loop)
+        description: Use an MP4. If set, it's shown instead of the image.
+        options:
+          extensions: [mp4, webm]
+      - { name: title, type: string, label: Caption title (bold) }
+      - { name: caption, type: text, label: Caption }
+      - { name: alt, type: string, label: Description for screen readers }
+      - name: size
+        type: select
+        label: Width
+        default: half
+        options:
+          values:
+            - { value: full, label: Full width }
+            - { value: two-thirds, label: Two-thirds }
+            - { value: half, label: Half }
+            - { value: third, label: One-third }
+            - { value: quarter, label: One-quarter }
+      - name: shape
+        type: select
+        label: Frame shape
+        default: portrait
+        options:
+          values:
+            - { value: landscape, label: 'Landscape (4:3)' }
+            - { value: wide, label: 'Wide (8:5)' }
+            - { value: widescreen, label: 'Widescreen (16:9)' }
+            - { value: square, label: 'Square (1:1)' }
+            - { value: portrait, label: 'Portrait (4:5)' }
+            - { value: tall, label: 'Tall (9:16)' }
+            - { value: natural, label: 'Natural (the picture’s own shape)' }
+      - name: fit
+        type: select
+        label: Fit
+        default: crop
+        options:
+          values:
+            - { value: crop, label: 'Fill the frame (crops edges)' }
+            - { value: whole-dark, label: 'Show the whole picture, dark background' }
+            - { value: whole-light, label: 'Show the whole picture, light background' }
+            - { value: blur, label: 'Show the whole picture on a blurred backdrop' }
+      - { name: focus_x, type: number, label: Horizontal focus, default: 50, description: '0 = left, 50 = center, 100 = right.' }
+      - { name: focus_y, type: number, label: Vertical focus, default: 50, description: '0 = top, 50 = middle, 100 = bottom.' }
+
+
+content:
+  - name: home
+    label: Home page
+    type: file
+    path: _data/home.yml
+    operations: { delete: false }
+    fields:
+      - { name: heading, type: string, label: Big greeting }
+      - { name: intro, type: text, label: Intro paragraph }
+      - name: facts
+        type: object
+        label: Quick facts
+        list: { collapsible: { collapsed: true, summary: '{label}: {value}' } }
+        fields:
+          - { name: label, type: string }
+          - { name: value, type: string }
+      - { name: headshot, type: image, label: Headshot }
+      - { name: projects_heading, type: string, label: Projects heading }
+      - { name: about_heading, type: string, label: About heading }
+      - { name: about, component: richtext, label: About me }
+      - { name: contact_heading, type: string, label: Contact heading }
+      - { name: contact_text, type: text, label: Contact paragraph }
+      - { name: email, type: string }
+      - name: links
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{label}' } }
+        fields:
+          - { name: label, type: string }
+          - { name: url, type: string, label: Link (web address or file name) }
+
+  - name: featured
+    label: Featured projects
+    type: file
+    path: _data/featured.yml
+    operations: { delete: false }
+    fields:
+      - name: speaker
+        type: object
+        label: Speaker card
+        fields:
+          - { name: status, type: string, description: 'For example Complete or In progress. Leave empty to hide.' }
+          - { name: title, type: string }
+          - { name: when, type: string, label: Dates }
+          - { name: description, type: text }
+          - { name: specs, component: specs, label: Spec boxes }
+          - { name: caption, type: text, label: Caption under the specs }
+      - name: terrarium
+        type: object
+        label: Terrarium card
+        fields:
+          - { name: status, type: string }
+          - { name: title, type: string }
+          - { name: when, type: string, label: Dates }
+          - { name: rev2_body, component: richtext, label: Rev 2 description }
+          - { name: rev2_specs, component: specs, label: Rev 2 spec boxes }
+          - { name: rev1_body, component: richtext, label: Rev 1 description }
+          - { name: rev1_specs, component: specs, label: Rev 1 spec boxes }
+          - { name: tools, type: string }
+          - { name: holder_title, type: string, label: Holder caption title }
+          - { name: holder_caption, type: text, label: Holder caption }
+          - { name: ceiling_title, type: string, label: Ceiling caption title }
+          - { name: ceiling_caption, type: text, label: Ceiling caption }
+
+  - name: projects
+    label: Project cards
+    type: file
+    path: _data/projects.yml
+    list: true
+    operations: { delete: false }
+    fields:
+      - { name: title, type: string, required: true }
+      - name: categories
+        type: select
+        description: Controls the Mechanical / Audio filter buttons.
+        options:
+          multiple: true
+          values:
+            - { value: mech, label: Mechanical }
+            - { value: audio, label: Audio }
+      - { name: status, type: string, description: 'For example In progress or Ongoing. Leave empty to hide.' }
+      - { name: tags, type: string, list: true, label: Extra tags, description: 'For example Award.' }
+      - { name: when, type: string, label: Dates }
+      - { name: picture, component: picture, label: Picture }
+      - { name: body, component: richtext, label: Description and bullets }
+      - { name: tools, type: string }
+
+  - name: speaker_build
+    label: Speaker build page
+    type: file
+    path: _data/speaker_build.yml
+    operations: { delete: false }
+    fields: &buildfields
+      - { name: title, type: string }
+      - { name: subtitle, type: text }
+      - { name: hero, component: picture, label: Top picture }
+      - name: sections
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{heading}' } }
+        fields:
+          - { name: heading, type: string }
+          - { name: body, component: richtext }
+      - { name: gallery_heading, type: string, label: Photo section heading }
+      - { name: gallery, component: gallery_item, label: Photos and videos }
+      - { name: specs, component: specs, label: Specs card }
+
+  - name: terrarium_build
+    label: Terrarium build page
+    type: file
+    path: _data/terrarium_build.yml
+    operations: { delete: false }
+    fields: *buildfields
+
+  - name: experience
+    label: Experience page
+    type: file
+    path: _data/experience.yml
+    operations: { delete: false }
+    fields:
+      - { name: subtitle, type: text }
+      - { name: job_title, type: string }
+      - { name: job_when, type: string, label: Job dates }
+      - { name: job_summary, type: text }
+      - { name: job_bullets, component: richtext, label: Job bullets }
+      - name: lines
+        type: object
+        label: Lines I worked on
+        list: { collapsible: { collapsed: true, summary: '{name}' } }
+        fields:
+          - { name: name, type: string }
+          - { name: detail, type: string }
+          - { name: image, type: image }
+          - { name: alt, type: string, label: Description for screen readers }
+          - { name: description, type: text }
+      - { name: job_tools, type: string, list: true, label: Tools I used }
+      - { name: deck_intro, type: text, label: Presentation intro }
+      - name: roles
+        type: object
+        label: Leadership and other work
+        list: { collapsible: { collapsed: true, summary: '{title}' } }
+        fields:
+          - { name: title, type: string }
+          - { name: detail, type: string }
+          - { name: description, type: text }
+      - { name: education_heading, type: string }
+      - name: education
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{school}' } }
+        fields: &school
+          - { name: school, type: string }
+          - { name: when, type: string }
+          - { name: text, type: text }
+          - name: details
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{label}' } }
+            fields:
+              - { name: label, type: string }
+              - { name: value, type: text }
+      - { name: before_heading, type: string }
+      - name: before
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{school}' } }
+        fields: *school
+
+  - name: skills
+    label: Skills
+    type: file
+    path: _data/skills.yml
+    list: true
+    operations: { delete: false }
+    fields:
+      - { name: name, type: string }
+      - { name: blurb, type: string }
+      - { name: used, type: text }
+      - { name: items, type: string, list: true }
