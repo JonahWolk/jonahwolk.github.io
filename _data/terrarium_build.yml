@@ -1,79 +1,84 @@
-title: Automated terrarium climate control
-subtitle: A compact controller that automatically regulates humidity in a mourning gecko terrarium.
+title: Automated Terrarium Climate Controller
+subtitle: >-
+  A compact controller that automatically regulates humidity in a mourning gecko
+  terrarium.
 hero:
   image: /images/terrarium-rev2.gif
   alt: 3D model of the controller enclosure
-  fit: whole-light
   shape: banner
+  fit: whole-light
   focus_x: 50
   focus_y: 50
 sections:
-- heading: How it works
-  body: '<ul>
-
-    <li>An SHT40 sensor monitors humidity. The system mists below roughly 60–65% and runs the fan above roughly 85–90%.</li>
-
-    <li>Lockout timers prevent rapid cycling, and an interlock keeps the mister and fan from running at the same time.</li>
-
-    <li>Instead of a float switch, the firmware detects an empty tank or clog when misting fails to raise humidity.</li>
-
-    </ul>'
-- heading: Electronics
-  body: '<ul>
-
-    <li>Selected an Arduino Nano after comparing several microcontrollers.</li>
-
-    <li>Replaced the potentiometer and button with a single rotary encoder, eliminating hard stops and noisy readings.</li>
-
-    <li>Separated the circuit into a logic board and a power board that switches the pump and fan.</li>
-
-    </ul>'
-- heading: Enclosure
-  body: '<ul>
-
-    <li>After measuring the pump, I redesigned the base to mount it crosswise along the back wall.</li>
-
-    <li>An O-ring seal isolates the pump, and a locating sleeve aligns both displays.</li>
-
-    <li>The two halves assemble with a single screw and a snap-fit clip.</li>
-
-    </ul>'
-- heading: Firmware
-  body: <p>The complete interface runs on test hardware. A custom lightweight OLED driver keeps it within the Nano’s memory.</p>
-- heading: Next steps
-  body: <p>Print and fit-test the revised enclosure, seal it against isopods and hatchlings, bench-test both boards, and complete the sensor, encoder, and control firmware.</p>
+  - heading: How it works
+    body: >-
+      <ul><li><p>SHT40 sensor monitors humidity. The system mists below 60–65%,
+      and runs the fan above roughly 85–90%.</p></li><li><p>Lockout timers
+      prevent rapid cycling &amp; disruption, and an interlock keeps the mister
+      and fan from running at the same time.</p></li><li><p>To simplify the
+      construction, the firmware detects an empty tank or clog when misting
+      fails to raise humidity rather than use a float
+      switch.</p></li></ul><p></p>
+  - heading: Electronics
+    body: >-
+      <ul><li><p>Selected an Arduino Nano after comparing several
+      microcontrollers.</p></li><li><p>Single Rotary Encoder for input, Two OLED
+      screens with custom GUI for display [REV1 &amp; 2: TFT &amp;
+      OLED]</p></li><li><p>[REV1]: Separated the circuit into a logic board and
+      a power board that switches the pump and fan.</p></li><li><p>[REV2]:
+      Integrated the circuit into a custom-milled PCB to optimize space and
+      manufacturing time.</p></li><li><p>[REV3]: Utilizing dual OLED screens to
+      save PCB space, along with adjusting the PCB to allow soldering
+      clearance</p></li></ul><p></p>
+  - heading: Enclosure
+    body: >-
+      <ul><li><p>Redesigned the base to mount the pump crosswise along the back
+      wall.</p></li><li><p>An O-ring seal isolates the pump to avoid leakage
+      &amp; short-circuiting, and a locating sleeve aligns both displays for
+      assembly. Fan channel also lessens the impact of dust collection on the
+      internal components. </p></li><li><p>Both halves assemble guided by a
+      Lip/Groove mated enclosure seam, and are reinforced with three M3 screws
+      embedded into heat-sink inserts to mitigate fatigue.</p></li></ul><p></p>
+  - heading: Firmware
+    body: >-
+      <p>The GUI runs on test hardware, with a custom lightweight OLED driver
+      used to keep it within the Nano’s memory constraint.</p>
+  - heading: Next steps
+    body: >-
+      <p>Creating a new PCB design to use 2 OLED screens, to avoid the errors
+      that come with using a SFT (3.3V required, signal stepper, 7 connections
+      versus 4). Adding a custom fan vent instead of a full hole on the bottom
+      after considering inhabitant safety and fan longetivity.</p>
 gallery_heading: Up close
 gallery:
-- image: /images/terrarium-print-1.jpg
-  video: ''
-  title: First print
-  caption: Both halves of the first test print.
-  alt: First printed enclosure
-  size: two-thirds
-  shape: wide
-  fit: crop
-  focus_x: 50
-  focus_y: 50
-- image: ''
-  video: /images/terrarium-oled-demo.mp4
-  title: Interface demo
-  caption: Menu navigation running on breadboard test hardware.
-  alt: Silent demo of navigating the menus
-  size: third
-  shape: portrait
-  fit: whole-dark
-  focus_x: 50
-  focus_y: 50
+  - image: /images/terrarium-print-1.jpg
+    title: First print
+    caption: Both halves of the first test print.
+    alt: First printed enclosure
+    size: two-thirds
+    shape: wide
+    fit: crop
+    focus_x: 50
+    focus_y: 50
+  - video: /images/terrarium-oled-demo.mp4
+    title: Interface demo
+    caption: Menu navigation running on breadboard test hardware.
+    alt: Silent demo of navigating the menus
+    size: third
+    shape: portrait
+    fit: whole-dark
+    focus_x: 50
+    focus_y: 50
 specs:
-- label: Controller
-  value: Arduino Nano
-- label: Sensor
-  value: SHT40
-- label: Input
-  value: Rotary encoder
-- label: Displays
-  value: 1.3" OLED + 1.3" color IPS
-- label: Enclosure
-  value: PETG, 1.5–2.75 in tall
-- label: Tools
-  value: SolidWorks, C++, Arduino
+  - label: Controller
+    value: Arduino Nano
+  - label: Sensor
+    value: SHT40
+  - label: Input
+    value: Rotary encoder
+  - label: Displays
+    value: 1.3" OLED + 1.3" color IPS
+  - label: Enclosure
+    value: PETG, 1.5–2.75 in tall
+  - label: Tools
+    value: SolidWorks, C++, Arduino
