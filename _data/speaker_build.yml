@@ -5,7 +5,7 @@ subtitle: >-
 hero:
   image: /images/IMG_6022.jpeg
   alt: The finished sealed loudspeaker enclosure
-  shape: landscape
+  shape: wide
   fit: crop
   focus_x: 50
   focus_y: 100
