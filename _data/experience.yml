@@ -1,0 +1,83 @@
+subtitle: What I’ve worked on so far, including my co-op designing high-voltage transmission lines at WSP.
+job_title: Line Design Intern, WSP
+job_when: January to July 2026
+job_summary: I spent six months on WSP’s power line design team, modeling and analyzing transmission lines for major utility clients including AEP and National Grid.
+job_bullets: '<ul>
+
+  <li>Modeled transmission structures in PLS-CADD and PLS-POLE, iterating designs to hold up under varying load and weather conditions while balancing material use and performance.</li>
+
+  <li>Matched conductor tension to LiDAR survey data, attached ADSS fiber, and ran structure, clearance, stringing, and usage reports.</li>
+
+  <li>Built and reviewed check packages in Bluebeam Revu, Excel, and ProjectWise through a rigorous QA/QC process, following each client’s design standards.</li>
+
+  <li>Found ways to speed up repetitive work, like using Bluebeam bookmarks and search to pull structure data from 3,000+-page calc packages.</li>
+
+  </ul>'
+lines:
+- name: Del Sol to Frontera
+  detail: AEP, 36 miles, 345 kV
+  image: slides/slide-14.jpg
+  alt: 'Slide: Del Sol to Frontera'
+  description: 'My first task: ran reports and completed two structure shifts, including autosagging, PI shifts, and wire-to-wire clearance checks.'
+- name: Dyess 3 to Dyess 1
+  detail: AEP, Abilene, Texas
+  image: slides/slide-10.jpg
+  alt: 'Slide: TTMP, Dyess 3 to Dyess 1'
+  description: 'Took lines from a DTLM edit to a full model: created specialized weather cases and zones, IKE data translation, ADSS, LiDAR tension matching, and structure analysis.'
+- name: Dyess 1 to South Abilene
+  detail: AEP, Abilene, Texas
+  image: slides/slide-11.jpg
+  alt: 'Slide: TTMP, Dyess 1 to South Abilene'
+  description: A connecting line with twice the structure count, plus creating distribution underbuilds, guy wires, and stub poles.
+- name: E5/F6 rebuild
+  detail: National Grid, 67 miles, 711 structures
+  image: slides/slide-16.jpg
+  alt: 'Slide: E5/F6 MFAD'
+  description: Supported a 69 kV lattice to 115 kV steel monopole upgrade with GPR review and MFAD foundation inputs from extensive boring and soil data.
+job_tools:
+- PLS-CADD
+- PLS-POLE
+- Bluebeam Revu
+- ProjectWise
+- Excel
+- LiDAR data
+deck_intro: The talk I gave to the WSP team on June 10, 2026. Use the arrows, your keyboard, or swipe.
+roles:
+- title: Founder and President, Introduction to Engineering Club
+  detail: Ladue Horton Watkins High School, Aug 2022 to May 2024
+  description: Started a club that teaches engineering concepts to local middle schoolers, and built an ever-changing, hands-on curriculum for the 30+ students who came each week.
+- title: Youth Support Specialist, Variety the Children’s Charity
+  detail: April to August 2025
+  description: Provided direct care and support for children with disabilities at an inclusive camp, designing STEM and movement-based activities to build social and developmental skills.
+- title: Lifeguard, St. Louis Jewish Community Center
+  detail: April 2024 to August 2025
+  description: Kept swimmers safe, ran emergency response procedures including CPR and first aid, and handled routine safety and water chemistry testing to meet health codes.
+- title: Counselor, St. Louis Jewish Community Center
+  detail: April 2022 to April 2024
+  description: Led a group of 12 to 15 campers, planning each day’s activities around their development.
+education_heading: Education
+education:
+- school: Northeastern University
+  when: B.S. in Mechanical Engineering, expected May 2028
+  text: ''
+  details:
+  - label: GPA
+    value: '3.7'
+  - label: Honors
+    value: Dean’s Scholarship, COE Relocation Scholarship
+  - label: Coursework
+    value: Heat Transfer, Fluid Mechanics, Thermodynamics, Dynamics, Vibrations, Statics, Mechanics, Materials Science, Calculus 1–3, Physics 1–2, Chemistry, Cornerstone
+  - label: Activities
+    value: Music Production Club, ASME, Engineers Without Borders, Theme Park Engineering, EcoScholars, Green Line Records
+before_heading: Before Northeastern
+before:
+- school: Anatolia College, Thessaloniki, Greece
+  when: Northeastern’s NU.in international program
+  text: Started college abroad, including hands-on, physics-based lab work.
+  details: []
+- school: Ladue Horton Watkins High School, St. Louis
+  when: Graduated May 2024
+  text: ''
+  details:
+  - label: Honors
+    value: National Honor Society, AP Scholar with Distinction, Engineering PLTW Pathway

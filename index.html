@@ -1,3 +1,6 @@
+---
+# Jekyll reads this file. The wording comes from the _data folder.
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -348,6 +351,36 @@
     nav a { padding: .35rem .7rem; font-size: .9375rem; }
   }
 
+
+  /* ===== Pictures set from Pages CMS: size, shape, fit, focus ===== */
+  .gallery { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+  .gallery figure { margin: 0; grid-column: span 6; }
+  .gallery .size-full { grid-column: span 12; }
+  .gallery .size-two-thirds { grid-column: span 8; }
+  .gallery .size-half { grid-column: span 6; }
+  .gallery .size-third { grid-column: span 4; }
+  .gallery .size-quarter { grid-column: span 3; }
+  @media (max-width: 640px) { .gallery figure[class*="size-"] { grid-column: 1 / -1; } }
+  .gallery .shot { margin-bottom: .6rem; }
+  .gallery figcaption { font-size: .9375rem; color: var(--muted); }
+  .gallery figcaption b { display: block; color: var(--ink); font-family: var(--display); font-size: 1.05rem; }
+  .shot.shape-square { aspect-ratio: 1 / 1; }
+  .shot.shape-portrait { aspect-ratio: 4 / 5; }
+  .shot.shape-tall { aspect-ratio: 9 / 16; }
+  .shot.shape-landscape { aspect-ratio: 4 / 3; }
+  .shot.shape-wide { aspect-ratio: 8 / 5; }
+  .shot.shape-widescreen { aspect-ratio: 16 / 9; }
+  .shot.shape-banner { aspect-ratio: 7 / 3; }
+  .shot[class*="shape-"] { grid-template-rows: 100%; grid-template-columns: 100%; }  /* keeps the picture inside its frame */
+  .shot.shape-natural { aspect-ratio: auto; display: block; }
+  .shot.shape-natural img, .shot.shape-natural video { height: auto; }
+  .shot.fit-whole-dark, .shot.fit-whole-light { background: #000; }
+  .shot.fit-whole-light { background: #F2EFE9; }
+  .shot.fit-whole-dark img, .shot.fit-whole-dark video,
+  .shot.fit-whole-light img, .shot.fit-whole-light video { object-fit: contain; }
+  /* rich-text lists in the terrarium card */
+  .featured .rev ul { margin: 0 0 1rem; padding-left: 1.1rem; font-size: .9375rem; }
+  .featured .rev li { margin-bottom: .3rem; }
 </style>
 </head>
 <body>
@@ -368,28 +401,26 @@
 <main>
 
 <!-- ============ HOME TAB ============ -->
+<!-- Wording lives in the _data folder. Edit it at app.pagescms.org instead of here. -->
+{% assign h = site.data.home %}
 <div class="panel" id="panel-home" data-tab="home">
   <div class="wrap hero">
     <div>
-      <!-- EDIT: put your photo next to this file, then replace the line below with
-           <div class="portrait"><img src="me.jpg" alt="Jonah Wolk"></div> -->
-      <!-- <div class="portrait">[FACE GOES HERE]</div> -->
-      <h1>Hi, I’m Jonah!</h1>
-      <p class="lede">I’m a mechanical engineering student at Northeastern ('28) who loves building things, especially things that make sound. As of lately, that means custom loudspeakers, 3D-printed mechanisms, and a terrarium that self-regulates.</p>
+      <h1>{{ h.heading }}</h1>
+      <p class="lede">{{ h.intro }}</p>
       <dl class="facts">
-        <div><dt>Degree</dt><dd>B.S. Mechanical Eng.</dd></div>
-        <div><dt>Graduating</dt><dd>May 2028</dd></div>
-        <div><dt>Based in</dt><dd>Boston, MA</dd></div>
+        {% for f in h.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
+        {% endfor %}
       </dl>
     </div>
     <figure class="headshot">
-      <div class="frame"><img src="jonah-headshot.jpg" alt="Jonah Wolk"></div>
+      <div class="frame"><img src="{{ h.headshot }}" alt="Jonah Wolk"></div>
     </figure>
   </div>
   <section id="work">
     <div class="wrap">
       <div class="section-head">
-        <h2>Things I’ve built</h2>
+        <h2>{{ h.projects_heading }}</h2>
         <div class="filter" role="group" aria-label="Filter projects">
           <button type="button" data-filter="all" aria-pressed="true">All</button>
           <button type="button" data-filter="mech" aria-pressed="false">Mechanical</button>
@@ -398,6 +429,7 @@
       </div>
 
       <!-- ===== FEATURED PROJECT ===== -->
+      {% assign fs = site.data.featured.speaker %}
       <article class="featured">
         <!-- photo on the left, vertical demo video on the right -->
         <div class="featured-media">
@@ -409,53 +441,52 @@
           </div>
         </div>
         <div class="featured-body">
-          <span class="eyebrow-tag">Featured</span><span class="tag status">Complete</span>
-          <h3>Sealed loudspeaker enclosure</h3>
-          <p class="when">October to November 2026</p>
-          <p>A simulation-first loudspeaker build: I modeled the driver as an electrical circuit, designed the enclosure from the results, then built it to compare predicted performance against the real thing.</p>
+          <span class="eyebrow-tag">Featured</span>{% if fs.status and fs.status != '' %}<span class="tag status">{{ fs.status }}</span>{% endif %}
+          <h3>{{ fs.title }}</h3>
+          <p class="when">{{ fs.when }}</p>
+          <p>{{ fs.description }}</p>
           <dl class="specs">
-            <div><dt>Volume</dt><dd>6 L</dd></div>
-            <div><dt>Alignment</dt><dd>Qtc 0.8</dd></div>
-            <div><dt>Material</dt><dd>Plywood</dd></div>
-          </dl>
-          <p class="media-caption">The video shows the finished speaker playing music. Tap “Tap to hear it” for sound.</p>
+              {% for s in fs.specs %}<div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>{% endfor %}
+            </dl>
+          <p class="media-caption">{{ fs.caption }}</p>
           <a class="btn-primary" href="#speaker-build" style="margin-top:1rem">See the full build →</a>
         </div>
       </article>
 
       <!-- ===== FEATURED: TERRARIUM CONTROLLER ===== -->
+      {% assign ft = site.data.featured.terrarium %}
       <article class="featured" id="terrarium">
         <div class="rev-media">
-                    <div class="shot rev" data-rev="2" data-empty="Rev 2 render coming soon"><img src="terrarium-rev2.gif" alt="Rev 2 controller enclosure with sloped screen face" onerror="this.parentElement.classList.add('empty')"></div>
+          <div class="shot rev" data-rev="2" data-empty="Rev 2 render coming soon"><img src="terrarium-rev2.gif" alt="Rev 2 controller enclosure with sloped screen face" onerror="this.parentElement.classList.add('empty')"></div>
           <div class="shot rev" data-rev="1" hidden><img src="humidifier_rotate.gif" alt="Rev 1 terrarium humidifier parts" loading="lazy"></div>
 
           <!-- supporting parts, shown smaller under the main render -->
           <div class="side-parts">
             <figure id="fixture">
-                            <div class="shot fixrev" data-rev="3" data-empty="Rev 3 render coming soon"><img src="terrarium-holder-rev3.gif" alt="3D-printed holder, revision 3" loading="lazy" onerror="this.parentElement.classList.add('empty')"></div>
+              <div class="shot fixrev" data-rev="3" data-empty="Rev 3 render coming soon"><img src="terrarium-holder-rev3.gif" alt="3D-printed holder, revision 3" loading="lazy" onerror="this.parentElement.classList.add('empty')"></div>
               <div class="shot fixrev" data-rev="2" data-empty="Rev 2 render coming soon" hidden><img src="terrarium-holder-rev2.gif" alt="3D-printed holder, revision 2" loading="lazy" onerror="this.parentElement.classList.add('empty')"></div>
               <div class="shot fixrev" data-rev="1" data-empty="Rev 1 render coming soon" hidden><img src="terrarium-holder-rev1.gif" alt="3D-printed holder, revision 1" loading="lazy" onerror="this.parentElement.classList.add('empty')"></div>
               <figcaption>
-                <span class="cap-head"><b>3D-printed holder</b>
+                <span class="cap-head"><b>{{ ft.holder_title }}</b>
                   <select class="mini-rev" id="fixSelect" aria-label="Choose a holder revision">
                     <option value="3" selected>Rev 3</option>
                     <option value="2">Rev 2</option>
                     <option value="1">Rev 1</option>
                   </select>
                 </span>
-                Holds the misting line and nozzles in place inside the tank, refined over three revisions for fit and printability.
+                {{ ft.holder_caption }}
               </figcaption>
             </figure>
             <figure>
-                            <div class="shot" data-empty="Render coming soon"><img src="terrarium-ceiling.gif" alt="Laser-cut vented acrylic ceiling" loading="lazy" onerror="this.parentElement.classList.add('empty')"></div>
-              <figcaption><b>Vented acrylic ceiling</b>Laser-cut so the fan can move air while isopods and baby geckos stay inside.</figcaption>
+              <div class="shot" data-empty="Render coming soon"><img src="terrarium-ceiling.gif" alt="Laser-cut vented acrylic ceiling" loading="lazy" onerror="this.parentElement.classList.add('empty')"></div>
+              <figcaption><b>{{ ft.ceiling_title }}</b>{{ ft.ceiling_caption }}</figcaption>
             </figure>
           </div>
         </div>
         <div class="featured-body">
-          <span class="eyebrow-tag">Featured</span><span class="tag status">In progress</span>
-          <h3>Automated terrarium climate control</h3>
-          <p class="when">June 2026 to present</p>
+          <span class="eyebrow-tag">Featured</span>{% if ft.status and ft.status != '' %}<span class="tag status">{{ ft.status }}</span>{% endif %}
+          <h3>{{ ft.title }}</h3>
+          <p class="when">{{ ft.when }}</p>
           <label class="rev-pick">Revision
             <select id="revSelect" aria-label="Choose a revision">
               <option value="2" selected>Rev 2 (current)</option>
@@ -464,137 +495,53 @@
           </label>
 
           <div class="rev" data-rev="2">
-            <p>A compact controller that holds a mourning gecko terrarium in its humidity sweet spot: it mists below about 60–65% and runs a fan above about 85–90%, with lockouts, an interlock, and fail-safes for a failed sensor or dry reservoir.</p>
-            <ul class="rev-list">
-              <li>Arduino Nano with an SHT40 humidity and temperature probe, reusing the pump, nozzles, and fan from off-the-shelf reptile misters.</li>
-              <li>An OLED and a color IPS screen, run by a single rotary encoder: live temperature and humidity, day and night averages, warning history, save files, and sleep settings.</li>
-              <li>Two-part PETG enclosure with a sloped screen face, a sealed pump bay, and a lip-and-groove joint held by one M3 screw and a snap-fit clip.</li>
-            </ul>
+            {{ ft.rev2_body }}
             <dl class="specs">
-              <div><dt>Controller</dt><dd>Arduino Nano</dd></div>
-              <div><dt>Sensor</dt><dd>SHT40</dd></div>
-              <div><dt>Enclosure</dt><dd>PETG</dd></div>
+              {% for s in ft.rev2_specs %}<div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>{% endfor %}
             </dl>
             <a class="btn-primary" href="#terrarium-build" style="margin-bottom:1.25rem">See the full build →</a>
           </div>
 
           <div class="rev" data-rev="1" hidden>
-            <p>The first version: a closed-loop system that keeps the terrarium at its target humidity and temperature without manual checks.</p>
-            <ul class="rev-list">
-              <li>Designed the hardware in SolidWorks and programmed an Arduino controller in C++.</li>
-              <li>Reads live sensor data, shows conditions on an LCD, and triggers a pump-driven misting system.</li>
-              <li>Feedback logic adjusts misting frequency as sensor readings change.</li>
-            </ul>
+            {{ ft.rev1_body }}
             <dl class="specs">
-              <div><dt>Controller</dt><dd>Arduino</dd></div>
-              <div><dt>Display</dt><dd>LCD</dd></div>
-              <div><dt>CAD</dt><dd>SolidWorks</dd></div>
+              {% for s in ft.rev1_specs %}<div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>{% endfor %}
             </dl>
           </div>
-          <p class="tools" style="margin:0"><span>Tools:</span> SolidWorks, C++, Arduino, 3D printing, laser cutting</p>
+          <p class="tools" style="margin:0"><span>Tools:</span> {{ ft.tools }}</p>
         </div>
       </article>
 
-
       <div class="projects">
-        <!--
-          PROJECT TEMPLATE: copy a whole <article> block to add one.
-          data-cat can be "mech", "audio", or "mech audio".
-          To add a photo or CAD render: put the image next to this file and replace
-          <div class="shot">Add photo</div> with
-          <div class="shot"><img src="your-image.jpg" alt="Short description"></div>
-          To link a report: put the PDF next to this file and set the href on the "Read the report" link.
-        -->
-
-
-        
-
-        <article class="project" data-cat="mech">
-          <div class="shot"><img src="keychain_lock_rotate.gif" alt="Rotating 3D view of the keychain lock body and inner mechanism"></div>
-          <div class="tags"><span class="tag">Mechanical</span><span class="tag status">In progress</span></div>
-          <h3>Compact keychain lock</h3>
-          <p class="when">June 2026 to present</p>
-          <p>A lightweight, 3D-printable lock designed for portability, aimed at a gap in the consumer market.</p>
-          <ul>
-            <li>Iterating the mechanism through rapid prototyping.</li>
-            <li>Refining geometry in SolidWorks and Cura, balancing tolerances, printability, and function.</li>
-          </ul>
-          <p class="tools"><span>Tools:</span> SolidWorks, Cura, 3D printing</p>
+        {% for p in site.data.projects %}
+        <article class="project" data-cat="{{ p.categories | join: ' ' }}">
+          {% if p.picture.image and p.picture.image != '' %}<div class="shot shape-{{ p.picture.shape | default: 'landscape' }} fit-{{ p.picture.fit | default: 'crop' }}{% if p.picture.fit == 'blur' %} sim{% endif %}" data-empty="Photo coming soon"{% if p.picture.fit == 'blur' %} style="--bg: url('{{ p.picture.image }}');"{% endif %}>{% if p.picture.video and p.picture.video != '' %}<video src="{{ p.picture.video }}" autoplay muted loop playsinline preload="auto" aria-label="{{ p.picture.alt | escape }}" style="object-position: {{ p.picture.focus_x | default: 50 }}% {{ p.picture.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')"></video>{% else %}<img src="{{ p.picture.image }}" alt="{{ p.picture.alt | escape }}" loading="lazy" style="object-position: {{ p.picture.focus_x | default: 50 }}% {{ p.picture.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')">{% endif %}</div>{% endif %}
+          <div class="tags">{% for c in p.categories %}<span class="tag">{% if c == 'mech' %}Mechanical{% elsif c == 'audio' %}Audio{% endif %}</span>{% endfor %}{% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}{% if p.status and p.status != '' %}<span class="tag status">{{ p.status }}</span>{% endif %}</div>
+          <h3>{{ p.title }}</h3>
+          <p class="when">{{ p.when }}</p>
+          {{ p.body }}
+          {% if p.tools and p.tools != '' %}<p class="tools"><span>Tools:</span> {{ p.tools }}</p>{% endif %}
         </article>
-
-        <article class="project" data-cat="mech">
-          <!-- shown smaller on a soft blurred backdrop so the low-res photo looks sharp -->
-          <div class="shot sim" style="--bg: url('energy-sim.jpg');"><img src="energy-sim.jpg" alt="The interactive hydroelectric energy simulator with three interchangeable turbine wheels" loading="lazy"></div>
-          <div class="tags"><span class="tag">Mechanical</span></div>
-          <h3>Interactive energy simulator</h3>
-          <p class="when">February to April 2025, Cornerstone of Engineering at Northeastern</p>
-          <p>A hands-on waterwheel exhibit that shows elementary students how mechanical energy becomes electrical energy.</p>
-          <ul>
-            <li>Designed and built the exhibit, turning fluid dynamics and energy transfer into something kids can see and play with.</li>
-            <li>A color sensor reads the wheel’s RPM and lights an LED array to show the power produced.</li>
-            <li>Three interchangeable 3D-printed wheel designs let students compare which performs best, teaching design optimization.</li>
-          </ul>
-          <p class="tools"><span>Tools:</span> SolidWorks, MATLAB, AutoCAD, 3D printing</p>
-        </article>
-
-        <article class="project" data-cat="audio">
-          <div class="shot"><img src="IMG_3664.jpeg" alt="Jonah & band"></div>
-          <div class="tags"><span class="tag">Audio</span><span class="tag status">Ongoing</span></div>
-          <h3>Independent music production</h3>
-          <p class="when">April 2024 to present</p>
-          <p>Producing, recording, and engineering multiple full-length EPs, from first composition to final master.</p>
-          <ul>
-            <li>Handle recording equipment, signal processing, EQ, and compression.</li>
-            <li>Manage digital distribution and release through Spotify and other major platforms.</li>
-          </ul>
-          <p class="tools"><span>Tools:</span> Logic Pro X, EQ, Compression</p>
-        </article>
-
-        <article class="project" data-cat="audio">
-          <div class="tags"><span class="tag">Audio</span></div>
-          <h3>Fender Power Chorus amplifier restoration</h3>
-          <p class="when">February to March 2026</p>
-          <p>Brought a secondhand 1990s 130 W guitar amplifier back to working order.</p>
-          <ul>
-            <li>Traced faults using circuit analysis and systematic troubleshooting.</li>
-            <li>Replaced failed components, including thermistors and blown fuses</li>
-          </ul>
-          <p class="tools"><span>Tools:</span> Soldering, circuit analysis</p>
-        </article>
-
-        <article class="project" data-cat="mech">
-          <div class="tags"><span class="tag">Mechanical</span><span class="tag">Award</span></div>
-          <h3>All-terrain delivery robot</h3>
-          <p class="when">August 2023 to April 2024</p>
-          <p>As co-leader and development head on a Project Lead the Way team, I led the design of a working robot that helps teachers with deliveries, built to climb stairs and handle uneven ground.</p>
-          <ul>
-            <li>Designed interlocking 3D-printed parts and mechanisms in Fusion 360.</li>
-            <li>Won the Best Prototype Award at the 2024 PLTW Regional Innovative Solutions Competition.</li>
-          </ul>
-          <p class="tools"><span>Tools:</span> Fusion360, Cura, 3D printing</p>
-        </article>
+        {% endfor %}
       </div>
     </div>
   </section>
 
   <section id="about" class="about">
     <div class="wrap">
-      <h2 style="margin-bottom:2rem">A bit about me</h2>
-      <!-- EDIT: make this sound like you -->
-      <p>I’m most interested in the places where mechanical design and sound meet, like enclosures, amplifiers, and the physical systems behind good, replicatable audio. I also enjoy taking a project from simulation to something I can build, test, measure, and use.</p>
-      <p>Outside of class I play guitar, produce music, and spend time on the golf course, the tennis court, the ultimate frisbee field, and in the kitchen, and I love a good backpacking trip. I’m currently looking for a co-op or internship where I can do hands-on design and testing work.</p>
+      <h2 style="margin-bottom:2rem">{{ h.about_heading }}</h2>
+      {{ h.about }}
     </div>
   </section>
 
   <section id="contact" class="contact">
     <div class="wrap">
-      <h2 style="margin-bottom:1.25rem">Say hello</h2>
-      <p>I’m looking for co-op and internship roles in mechanical and audio engineering. If you think I’d be a good fit, or just want to talk speakers, I’d love to hear from you.</p>
-      <a class="email" href="mailto:wolk.jo@northeastern.edu">wolk.jo@northeastern.edu</a>
+      <h2 style="margin-bottom:1.25rem">{{ h.contact_heading }}</h2>
+      <p>{{ h.contact_text }}</p>
+      <a class="email" href="mailto:{{ h.email }}">{{ h.email }}</a>
       <ul class="links">
-        <!-- EDIT: replace with your real profile links -->
-        <li><a href="https://www.linkedin.com/in/jonah-wolk">LinkedIn</a></li>
-        <li><a href="JWResume.pdf">Resume (PDF)</a></li>
+        {% for l in h.links %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>
+        {% endfor %}
       </ul>
     </div>
   </section>
@@ -602,130 +549,45 @@
 
 <!-- ============ SPEAKER BUILD (in-depth) ============ -->
 <div class="panel" id="panel-speaker" data-tab="speaker-build" hidden>
+  {% assign b = site.data.speaker_build %}
   <div class="wrap page-head">
     <a class="back" href="#work">← Back to projects</a>
-    <h1>Sealed loudspeaker enclosure</h1>
-    <p>From an equivalent-circuit model in LTspice to a finished 6 L enclosure, and how the real build compared to the simulation.</p>
+    <h1>{{ b.title }}</h1>
+    <p>{{ b.subtitle }}</p>
   </div>
 
   <div class="wrap">
-    <!-- EDIT: the same finished photo, or a different wide shot -->
-    <div class="shot"><img src="IMG_6022.jpeg" alt="The finished sealed loudspeaker enclosure" style="object-position: 50% 90%;"></div>
+    {% if b.hero.image and b.hero.image != '' %}<div class="shot shape-{{ b.hero.shape | default: 'landscape' }} fit-{{ b.hero.fit | default: 'crop' }}{% if b.hero.fit == 'blur' %} sim{% endif %}" data-empty="Photo coming soon"{% if b.hero.fit == 'blur' %} style="--bg: url('{{ b.hero.image }}');"{% endif %}>{% if b.hero.video and b.hero.video != '' %}<video src="{{ b.hero.video }}" autoplay muted loop playsinline preload="auto" aria-label="{{ b.hero.alt | escape }}" style="object-position: {{ b.hero.focus_x | default: 50 }}% {{ b.hero.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')"></video>{% else %}<img src="{{ b.hero.image }}" alt="{{ b.hero.alt | escape }}" style="object-position: {{ b.hero.focus_x | default: 50 }}% {{ b.hero.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')">{% endif %}</div>{% endif %}
+
     <div class="build-grid">
       <div>
+        {% for sec in b.sections %}
         <section>
-          <h2>The goal</h2>
-          <p>I wanted to design a speaker the way an engineer in the field would: predict how it should perform before starting construction, then build it and see how close the prediction came.</p>
+          <h2>{{ sec.heading }}</h2>
+          {{ sec.body }}
         </section>
+        {% endfor %}
 
+        {% if b.gallery.size > 0 %}
         <section>
-          <h2>Design and simulation</h2>
-          <ul>
-            <li>Modeled the driver as an equivalent electrical circuit in LTspice, converting datasheet Thiele-Small parameters (cone mass, suspension compliance, and losses) into circuit components.</li>
-            <li>Ran AC analysis and parametric volume sweeps to predict impedance and system resonance.</li>
-            <li>Chose a 6 L sealed enclosure for a Qtc of 0.8, a balance between tight, controlled bass and good low-frequency extension.</li>
-          </ul>
-        </section>
-
-        <section>
-          <h2>Build</h2>
-          <!-- EDIT: describe how you built it: panel thickness, joints, glue-up, sealing, damping, finish -->
-          <p>
-  The primary enclosure was laser-cut from 1/4" plywood, with each panel cut twice
-  and laminated with Titebond III into 1/2" walls, then assembled with butt
-  joints into a sealed box of about 6.1 L internal volume.
-</p>
-<p>
-  The first five panels' inside seams were sealed with silicone, and the
-  final side with wood-glue fillets applied through the driver opening; a
-  light test confirmed no leaks. The driver seals with a foam gasket, the
-  cable holes with putty or o-rings, and the backlit logo window with frosted acrylic
-  bonded in with silicone.
-</p>
-<p>
-  The box is unbraced and damped with about 2 oz of polyfill. The exterior
-  was sanded, edges lightly rounded, and vinyl wrapped for aethetical value.
-</p>
-<p>
-  Audio input: a male-to-male 3.5 mm aux cable was cut in half and rebuilt
-  as a passive mono summing cable. The source half's left and right wires
-  each pass through a 10 k&Omega; resistor and join into one point, which
-  feeds both inputs of the amp half; the shields connect straight through as
-  ground. This lets the single driver play both stereo channels.
-</p>
-<p>
-  Power: the amp board has screw terminals rather than a barrel jack, so the
-  12 V 3 A adapter's DC plug was cut off, its polarity confirmed using a
-  multimeter, and its leads were wired directly to the board's power terminals.
-</p>
-<p>
-  Lighting: the logo is backlit by two parallel strings of four red LEDs,
-  each string with a 270 &Omega; current-limiting resistor, running at about
-  15 mA per string from the 12 V supply.
-</p>
-        </section>
-
-        <section>
-          <h2>Results</h2>
-          <!-- EDIT: compare your measured numbers to the simulation -->
-          <p>
-  This section is still a work in progress, as the enclosure is being
-  finalized before measurement. The LTspice model predicts a sealed-box
-  resonance (Fc) of about 79 Hz, an impedance peak of about 33 &Omega;, and
-  a system Q (Qtc) of about 0.81.
-</p>
-<p>
-  These will be compared against an impedance sweep taken through the
-  terminal cup, along with a polyfill experiment (0, 2, and 3 oz) to show
-  how stuffing shifts the resonance. Some difference from the simulation is
-  expected: the polyfill makes the box act slightly larger, which tends to
-  lower Fc and the peak height; the plywood's actual thickness and the
-  internal electronics change the net volume; and the driver's real
-  parameters vary from published values by normal manufacturing tolerances.
-</p>
-<p>
-  After measurement, there are still upgrades that I want to do: 
-  Currently, I'm designing a lazy-susan gear mechanism to allow easy and seamless pivot, 
-  along with a connecting bluetooth reciever module to the main body. In the far future, 
-  I want to try and create a tweeter & subwoofer attachment to allow for my project to display 
-  the full range of the frequency spectrum. 
-</p>
-        </section>
-
-        <section>
-          <h2>Up close</h2>
-          <!-- EDIT: put four photos next to this file with these names, or change the src names below -->
-          <div class="parts">
-            <figure>
-              <div class="shot"><img src="IMG_6013.jpeg" alt="Speaker detail 1" style="object-position: 50% 100%;"></div>
-              <figcaption><b>Body During Construction</b>1/4" Plywood Panels were laser-cut bonded (2x T), Attached, and Sanded</figcaption>
+          <h2>{{ b.gallery_heading }}</h2>
+          <div class="gallery">
+            {% for g in b.gallery %}{% assign has_media = false %}{% if g.image and g.image != '' %}{% assign has_media = true %}{% endif %}{% if g.video and g.video != '' %}{% assign has_media = true %}{% endif %}{% if has_media %}
+            <figure class="size-{{ g.size | default: 'half' }}">
+              <div class="shot shape-{{ g.shape | default: 'landscape' }} fit-{{ g.fit | default: 'crop' }}{% if g.fit == 'blur' %} sim{% endif %}" data-empty="Photo coming soon"{% if g.fit == 'blur' %} style="--bg: url('{{ g.image }}');"{% endif %}>{% if g.video and g.video != '' %}<video src="{{ g.video }}" autoplay muted loop playsinline preload="auto" aria-label="{{ g.alt | escape }}" style="object-position: {{ g.focus_x | default: 50 }}% {{ g.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')"></video>{% else %}<img src="{{ g.image }}" alt="{{ g.alt | escape }}" loading="lazy" style="object-position: {{ g.focus_x | default: 50 }}% {{ g.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')">{% endif %}</div>
+              {% assign has_cap = false %}{% if g.title and g.title != '' %}{% assign has_cap = true %}{% endif %}{% if g.caption and g.caption != '' %}{% assign has_cap = true %}{% endif %}{% if has_cap %}<figcaption>{% if g.title and g.title != '' %}<b>{{ g.title }}</b>{% endif %}{{ g.caption }}</figcaption>{% endif %}
             </figure>
-            <figure>
-              <div class="shot"><img src="IMG_5983.jpeg" alt="Speaker detail 2" style="object-position: 50% 100%;"></div>
-              <figcaption><b>3.5mm Splice</b> Spliced the cable to convert a stereo signal (L & R) to purely summed mono signal. </figcaption>
-            </figure>
-            <figure>
-              <div class="shot"><img src="IMG_5905.jpeg" alt="Speaker detail 3" style="object-position: 50% 100%;"></div>
-              <figcaption><b>Inside the enclosure</b>Early-stage attachment of Amp Board, aligned with exterior holes</figcaption>
-            </figure>
-            <figure>
-              <div class="shot graph"><img src="impvfrq.png" alt="Speaker detail 4" style="object-position: 50% 90%;"></div>
-              <figcaption><b>Simulation vs. measured</b>Still a work in progress! Waiting for materials to measure</figcaption>
-            </figure>
+            {% endif %}{% endfor %}
           </div>
         </section>
+        {% endif %}
       </div>
 
       <aside class="spec-card">
         <h3>Specs</h3>
         <dl>
-          <dt>Type</dt><dd>Sealed (acoustic suspension)</dd>
-          <dt>Internal volume</dt><dd>6 L</dd>
-          <dt>Target Qtc</dt><dd>0.8</dd>
-          <dt>Material</dt><dd>Plywood</dd>
-          <dt>Driver</dt><dd>Dayton Audio LW150-4 6"</dd>
-          <dt>Tools</dt><dd>LTspice, Fabrication, SolidWorks</dd>
-          <dt>Timeline</dt><dd>Oct to Nov 2026</dd>
+          {% for s in b.specs %}<dt>{{ s.label }}</dt><dd>{{ s.value }}</dd>
+          {% endfor %}
         </dl>
       </aside>
     </div>
@@ -734,80 +596,45 @@
 
 <!-- ============ TERRARIUM BUILD (in-depth) ============ -->
 <div class="panel" id="panel-terrarium" data-tab="terrarium-build" hidden>
+  {% assign b = site.data.terrarium_build %}
   <div class="wrap page-head">
     <a class="back" href="#terrarium">← Back to projects</a>
-    <h1>Automated terrarium climate control</h1>
-    <p>A compact controller that automatically regulates humidity in a mourning gecko terrarium.</p>
+    <h1>{{ b.title }}</h1>
+    <p>{{ b.subtitle }}</p>
   </div>
 
   <div class="wrap">
-    <div class="shot" style="aspect-ratio: auto; display: flex; justify-content: center; background: #F2EFE9;"><img src="terrarium-rev2.gif" alt="3D model of the controller enclosure" style="width: auto; max-width: 100%; height: min(48vw, 480px); object-fit: contain;"></div>
+    {% if b.hero.image and b.hero.image != '' %}<div class="shot shape-{{ b.hero.shape | default: 'landscape' }} fit-{{ b.hero.fit | default: 'crop' }}{% if b.hero.fit == 'blur' %} sim{% endif %}" data-empty="Photo coming soon"{% if b.hero.fit == 'blur' %} style="--bg: url('{{ b.hero.image }}');"{% endif %}>{% if b.hero.video and b.hero.video != '' %}<video src="{{ b.hero.video }}" autoplay muted loop playsinline preload="auto" aria-label="{{ b.hero.alt | escape }}" style="object-position: {{ b.hero.focus_x | default: 50 }}% {{ b.hero.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')"></video>{% else %}<img src="{{ b.hero.image }}" alt="{{ b.hero.alt | escape }}" style="object-position: {{ b.hero.focus_x | default: 50 }}% {{ b.hero.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')">{% endif %}</div>{% endif %}
 
     <div class="build-grid">
       <div>
+        {% for sec in b.sections %}
         <section>
-          <h2>How it works</h2>
-          <ul>
-            <li>An SHT40 sensor monitors humidity. The system mists below roughly 60–65% and runs the fan above roughly 85–90%.</li>
-            <li>Lockout timers prevent rapid cycling, and an interlock keeps the mister and fan from running at the same time.</li>
-            <li>Instead of a float switch, the firmware detects an empty tank or clog when misting fails to raise humidity.</li>
-          </ul>
+          <h2>{{ sec.heading }}</h2>
+          {{ sec.body }}
         </section>
+        {% endfor %}
 
+        {% if b.gallery.size > 0 %}
         <section>
-          <h2>Electronics</h2>
-          <ul>
-            <li>Selected an Arduino Nano after comparing several microcontrollers.</li>
-            <li>Replaced the potentiometer and button with a single rotary encoder, eliminating hard stops and noisy readings.</li>
-            <li>Separated the circuit into a logic board and a power board that switches the pump and fan.</li>
-          </ul>
-        </section>
-
-        <section>
-          <h2>Enclosure</h2>
-          <ul>
-            <li>After measuring the pump, I redesigned the base to mount it crosswise along the back wall.</li>
-            <li>An O-ring seal isolates the pump, and a locating sleeve aligns both displays.</li>
-            <li>The two halves assemble with a single screw and a snap-fit clip.</li>
-          </ul>
-        </section>
-
-        <section>
-          <h2>Firmware</h2>
-          <p>The complete interface runs on test hardware. A custom lightweight OLED driver keeps it within the Nano’s memory.</p>
-        </section>
-
-        <section>
-          <h2>Next steps</h2>
-          <p>Print and fit-test the revised enclosure, seal it against isopods and hatchlings, bench-test both boards, and complete the sensor, encoder, and control firmware.</p>
-        </section>
-
-        <section>
-          <h2>Up close</h2>
-          <div class="tb-media">
-            <figure>
-              <!-- EDIT: upload as terrarium-print-1.jpg -->
-              <div class="shot" data-empty="Photo coming soon"><img src="terrarium-print-1.jpg" alt="First printed enclosure" loading="lazy" onerror="this.parentElement.classList.add('empty')"></div>
-              <figcaption><b>First print</b>Both halves of the first test print.</figcaption>
+          <h2>{{ b.gallery_heading }}</h2>
+          <div class="gallery">
+            {% for g in b.gallery %}{% assign has_media = false %}{% if g.image and g.image != '' %}{% assign has_media = true %}{% endif %}{% if g.video and g.video != '' %}{% assign has_media = true %}{% endif %}{% if has_media %}
+            <figure class="size-{{ g.size | default: 'half' }}">
+              <div class="shot shape-{{ g.shape | default: 'landscape' }} fit-{{ g.fit | default: 'crop' }}{% if g.fit == 'blur' %} sim{% endif %}" data-empty="Photo coming soon"{% if g.fit == 'blur' %} style="--bg: url('{{ g.image }}');"{% endif %}>{% if g.video and g.video != '' %}<video src="{{ g.video }}" autoplay muted loop playsinline preload="auto" aria-label="{{ g.alt | escape }}" style="object-position: {{ g.focus_x | default: 50 }}% {{ g.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')"></video>{% else %}<img src="{{ g.image }}" alt="{{ g.alt | escape }}" loading="lazy" style="object-position: {{ g.focus_x | default: 50 }}% {{ g.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')">{% endif %}</div>
+              {% assign has_cap = false %}{% if g.title and g.title != '' %}{% assign has_cap = true %}{% endif %}{% if g.caption and g.caption != '' %}{% assign has_cap = true %}{% endif %}{% if has_cap %}<figcaption>{% if g.title and g.title != '' %}<b>{{ g.title }}</b>{% endif %}{{ g.caption }}</figcaption>{% endif %}
             </figure>
-            <figure>
-              <!-- EDIT: upload as terrarium-oled-demo.mp4 -->
-              <div class="shot wide" data-empty="Video coming soon"><video src="terrarium-oled-demo.mp4" autoplay muted loop playsinline preload="auto" aria-label="Silent demo of navigating the menus" onerror="this.parentElement.classList.add('empty')"></video></div>
-              <figcaption><b>Interface demo</b>Menu navigation running on breadboard test hardware.</figcaption>
-            </figure>
+            {% endif %}{% endfor %}
           </div>
         </section>
+        {% endif %}
       </div>
 
       <aside class="spec-card">
         <h3>Specs</h3>
         <dl>
-          <dt>Controller</dt><dd>Arduino Nano</dd>
-          <dt>Sensor</dt><dd>SHT40</dd>
-          <dt>Input</dt><dd>Rotary encoder</dd>
-          <dt>Displays</dt><dd>1.3" OLED + 1.3" color IPS</dd>
-          <dt>Enclosure</dt><dd>PETG, 1.5–2.75 in tall</dd>
-          <dt>Tools</dt><dd>SolidWorks, C++, Arduino</dd>
+          {% for s in b.specs %}<dt>{{ s.label }}</dt><dd>{{ s.value }}</dd>
+          {% endfor %}
         </dl>
       </aside>
     </div>
@@ -815,57 +642,37 @@
 </div>
 
 <!-- ============ EXPERIENCE TAB ============ -->
+{% assign e = site.data.experience %}
 <div class="panel" id="panel-experience" data-tab="experience" hidden>
   <div class="wrap page-head">
     <h1>Experience</h1>
-    <p>What I’ve worked on so far, including my co-op designing high-voltage transmission lines at WSP.</p>
+    <p>{{ e.subtitle }}</p>
   </div>
 
   <div class="wrap">
     <article class="job">
       <div class="job-top">
-        <h2>Line Design Intern, WSP</h2>
-        <span class="when">January to July 2026</span>
+        <h2>{{ e.job_title }}</h2>
+        <span class="when">{{ e.job_when }}</span>
       </div>
-      <p>I spent six months on WSP’s power line design team, modeling and analyzing transmission lines for major utility clients including AEP and National Grid.</p>
-      <ul>
-        <li>Modeled transmission structures in PLS-CADD and PLS-POLE, iterating designs to hold up under varying load and weather conditions while balancing material use and performance.</li>
-        <li>Matched conductor tension to LiDAR survey data, attached ADSS fiber, and ran structure, clearance, stringing, and usage reports.</li>
-        <li>Built and reviewed check packages in Bluebeam Revu, Excel, and ProjectWise through a rigorous QA/QC process, following each client’s design standards.</li>
-        <li>Found ways to speed up repetitive work, like using Bluebeam bookmarks and search to pull structure data from 3,000+-page calc packages.</li>
-      </ul>
+      <p>{{ e.job_summary }}</p>
+      {{ e.job_bullets }}
 
       <h3 class="small">Lines I worked on</h3>
       <div class="lines">
+        {% for l in e.lines %}
         <div class="line-card">
-          <div class="thumb"><img src="slides/slide-14.jpg" alt="Slide: Del Sol to Frontera" loading="lazy"></div>
-          <h4>Del Sol to Frontera</h4>
-          <p class="spec">AEP, 36 miles, 345 kV</p>
-          <p>My first task: ran reports and completed two structure shifts, including autosagging, PI shifts, and wire-to-wire clearance checks.</p>
+          {% if l.image and l.image != '' %}<div class="thumb"><img src="{{ l.image }}" alt="{{ l.alt | escape }}" loading="lazy"></div>{% endif %}
+          <h4>{{ l.name }}</h4>
+          <p class="spec">{{ l.detail }}</p>
+          <p>{{ l.description }}</p>
         </div>
-        <div class="line-card">
-          <div class="thumb"><img src="slides/slide-10.jpg" alt="Slide: TTMP, Dyess 3 to Dyess 1" loading="lazy"></div>
-          <h4>Dyess 3 to Dyess 1</h4>
-          <p class="spec">AEP, Abilene, Texas</p>
-          <p>Took lines from a DTLM edit to a full model: created specialized weather cases and zones, IKE data translation, ADSS, LiDAR tension matching, and structure analysis.</p>
-        </div>
-        <div class="line-card">
-          <div class="thumb"><img src="slides/slide-11.jpg" alt="Slide: TTMP, Dyess 1 to South Abilene" loading="lazy"></div>
-          <h4>Dyess 1 to South Abilene</h4>
-          <p class="spec">AEP, Abilene, Texas</p>
-          <p>A connecting line with twice the structure count, plus creating distribution underbuilds, guy wires, and stub poles.</p>
-        </div>
-        <div class="line-card">
-          <div class="thumb"><img src="slides/slide-16.jpg" alt="Slide: E5/F6 MFAD" loading="lazy"></div>
-          <h4>E5/F6 rebuild</h4>
-          <p class="spec">National Grid, 67 miles, 711 structures</p>
-          <p>Supported a 69 kV lattice to 115 kV steel monopole upgrade with GPR review and MFAD foundation inputs from extensive boring and soil data.</p>
-        </div>
+        {% endfor %}
       </div>
 
       <h3 class="small">Tools I used</h3>
       <ul class="chips" style="margin-bottom:0">
-        <li>PLS-CADD</li><li>PLS-POLE</li><li>Bluebeam Revu</li><li>ProjectWise</li><li>Excel</li><li>LiDAR data</li>
+        {% for t in e.job_tools %}<li>{{ t }}</li>{% endfor %}
       </ul>
     </article>
   </div>
@@ -877,7 +684,7 @@
       <div class="deck-head">
         <div>
           <h2>End-of-co-op presentation</h2>
-          <p>The talk I gave to the WSP team on June 10, 2026. Use the arrows, your keyboard, or swipe.</p>
+          <p>{{ e.deck_intro }}</p>
         </div>
         <a class="icon-btn" href="wsp-coop-presentation.pdf" download>Download PDF</a>
       </div>
@@ -903,26 +710,13 @@
     <div class="wrap">
       <h2 style="margin-bottom:1.5rem">Leadership and other work</h2>
       <div class="lines more-roles">
+        {% for r in e.roles %}
         <div class="line-card">
-          <h4>Founder and President, Introduction to Engineering Club</h4>
-          <p class="spec">Ladue Horton Watkins High School, Aug 2022 to May 2024</p>
-          <p>Started a club that teaches engineering concepts to local middle schoolers, and built an ever-changing, hands-on curriculum for the 30+ students who came each week.</p>
+          <h4>{{ r.title }}</h4>
+          <p class="spec">{{ r.detail }}</p>
+          <p>{{ r.description }}</p>
         </div>
-        <div class="line-card">
-          <h4>Youth Support Specialist, Variety the Children’s Charity</h4>
-          <p class="spec">April to August 2025</p>
-          <p>Provided direct care and support for children with disabilities at an inclusive camp, designing STEM and movement-based activities to build social and developmental skills.</p>
-        </div>
-        <div class="line-card">
-          <h4>Lifeguard, St. Louis Jewish Community Center</h4>
-          <p class="spec">April 2024 to August 2025</p>
-          <p>Kept swimmers safe, ran emergency response procedures including CPR and first aid, and handled routine safety and water chemistry testing to meet health codes.</p>
-        </div>
-        <div class="line-card">
-          <h4>Counselor, St. Louis Jewish Community Center</h4>
-          <p class="spec">April 2022 to April 2024</p>
-          <p>Led a group of 12 to 15 campers, planning each day’s activities around their development.</p>
-        </div>
+        {% endfor %}
       </div>
     </div>
   </section>
@@ -930,23 +724,22 @@
   <section>
     <div class="wrap two-col">
       <div class="entry">
-        <h2 style="margin-bottom:2rem">Education</h2>
-        <h3>Northeastern University</h3>
-        <p class="when">B.S. in Mechanical Engineering, expected May 2028</p>
-        <!-- EDIT: use your exact GPA (for example 3.68), or delete this line -->
-        <p><span class="label">GPA:</span> 3.7</p>
-        <p><span class="label">Honors:</span> Dean’s Scholarship, COE Relocation Scholarship</p>
-        <p><span class="label">Coursework:</span> Heat Transfer, Fluid Mechanics, Thermodynamics, Dynamics, Vibrations, Statics, Mechanics, Materials Science, Calculus 1–3, Physics 1–2, Chemistry, Cornerstone</p>
-        <p><span class="label">Activities:</span> Music Production Club, ASME, Engineers Without Borders, Theme Park Engineering, EcoScholars, Green Line Records</p>
+        <h2 style="margin-bottom:2rem">{{ e.education_heading }}</h2>
+        {% for s in e.education %}
+        <h3{% unless forloop.first %} style="margin-top:1.5rem"{% endunless %}>{{ s.school }}</h3>
+        <p class="when">{{ s.when }}</p>
+        {% if s.text and s.text != '' %}<p>{{ s.text }}</p>{% endif %}
+        {% for d in s.details %}<p><span class="label">{{ d.label }}:</span> {{ d.value }}</p>
+        {% endfor %}{% endfor %}
       </div>
       <div class="entry">
-        <h2 style="margin-bottom:2rem">Before Northeastern</h2>
-        <h3>Anatolia College, Thessaloniki, Greece</h3>
-        <p class="when">Northeastern’s NU.in international program</p>
-        <p>Started college abroad, including hands-on, physics-based lab work.</p>
-        <h3 style="margin-top:1.5rem">Ladue Horton Watkins High School, St. Louis</h3>
-        <p class="when">Graduated May 2024</p>
-        <p><span class="label">Honors:</span> National Honor Society, AP Scholar with Distinction, Engineering PLTW Pathway</p>
+        <h2 style="margin-bottom:2rem">{{ e.before_heading }}</h2>
+        {% for s in e.before %}
+        <h3{% unless forloop.first %} style="margin-top:1.5rem"{% endunless %}>{{ s.school }}</h3>
+        <p class="when">{{ s.when }}</p>
+        {% if s.text and s.text != '' %}<p>{{ s.text }}</p>{% endif %}
+        {% for d in s.details %}<p><span class="label">{{ d.label }}:</span> {{ d.value }}</p>
+        {% endfor %}{% endfor %}
       </div>
     </div>
   </section>
@@ -967,31 +760,12 @@
 </main>
 
 <footer>
-  <div class="wrap">© <span id="year">2026</span> Jonah Wolk. <a href="mailto:wolk.jo@northeastern.edu">wolk.jo@northeastern.edu</a></div>
+  <div class="wrap">© <span id="year">2026</span> Jonah Wolk. <a href="mailto:{{ site.data.home.email }}">{{ site.data.home.email }}</a></div>
 </footer>
 
 <script>
-/* ---------- EDIT: skills. Add, remove, or rename anything here. ---------- */
-const SKILLS = [
-  { name: "CAD and design", blurb: "Modeling parts and assemblies",
-    used: "Used across my personal projects, from the terrarium system to the keychain lock.",
-    items: ["SolidWorks", "Fusion 360", "AutoCAD", "Tinkercad", "Cura"] },
-  { name: "Simulation and analysis", blurb: "Predicting how things will behave",
-    used: "Used to model my loudspeaker enclosure and to analyze transmission structures at WSP.",
-    items: ["MATLAB", "LTspice", "PLS-CADD", "PLS-POLE", "LiDAR matching"] },
-  { name: "Fabrication and electronics", blurb: "Building and fixing hardware",
-    used: "Used to restore a Fender amplifier and to prototype my mechanical projects.",
-    items: ["3D printing", "Machining", "Soldering", "Rapid prototyping", "Circuit analysis", "Troubleshooting and repair"] },
-  { name: "Programming and controls", blurb: "Making hardware smart",
-    used: "Used to build the closed-loop humidity control for my terrarium.",
-    items: ["C++", "Arduino", "Sensor integration", "Closed-loop control", "LCD displays"] },
-  { name: "Audio engineering", blurb: "Recording, mixing, and speakers",
-    used: "Used to produce and release my own EPs and to design speaker enclosures.",
-    items: ["Logic Pro X", "Recording", "Mixing and mastering", "EQ", "Compression", "Signal processing", "Thiele-Small modeling"] },
-  { name: "Workflow and tools", blurb: "Getting engineering work out the door",
-    used: "Used every day at WSP to build, check, and deliver design packages.",
-    items: ["Bluebeam Revu", "ProjectWise", "Excel", "Microsoft Office", "QA/QC check packages"] }
-];
+/* Skills: edit them in _data/skills.yml (or Pages CMS) */
+const SKILLS = {{ site.data.skills | jsonify }};
 
 /* ---------- EDIT: slide titles (one per page of the presentation) ---------- */
 const SLIDES = ["Title", "My background", "About me", "What led me to WSP", "Experience before WSP",

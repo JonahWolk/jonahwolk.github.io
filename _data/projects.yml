@@ -1,0 +1,118 @@
+- title: Compact keychain lock
+  categories:
+  - mech
+  status: In progress
+  tags: []
+  when: June 2026 to present
+  picture:
+    image: keychain_lock_rotate.gif
+    alt: Rotating 3D view of the keychain lock body and inner mechanism
+    fit: crop
+    shape: landscape
+    focus_x: 50
+    focus_y: 50
+  body: '<p>A lightweight, 3D-printable lock designed for portability, aimed at a gap in the consumer market.</p>
+
+    <ul>
+
+    <li>Iterating the mechanism through rapid prototyping.</li>
+
+    <li>Refining geometry in SolidWorks and Cura, balancing tolerances, printability, and function.</li>
+
+    </ul>'
+  tools: SolidWorks, Cura, 3D printing
+- title: Interactive energy simulator
+  categories:
+  - mech
+  status: ''
+  tags: []
+  when: February to April 2025, Cornerstone of Engineering at Northeastern
+  picture:
+    image: energy-sim.jpg
+    alt: The interactive hydroelectric energy simulator with three interchangeable turbine wheels
+    fit: blur
+    shape: landscape
+    focus_x: 50
+    focus_y: 50
+  body: '<p>A hands-on waterwheel exhibit that shows elementary students how mechanical energy becomes electrical energy.</p>
+
+    <ul>
+
+    <li>Designed and built the exhibit, turning fluid dynamics and energy transfer into something kids can see and play with.</li>
+
+    <li>A color sensor reads the wheel’s RPM and lights an LED array to show the power produced.</li>
+
+    <li>Three interchangeable 3D-printed wheel designs let students compare which performs best, teaching design optimization.</li>
+
+    </ul>'
+  tools: SolidWorks, MATLAB, AutoCAD, 3D printing
+- title: Independent music production
+  categories:
+  - audio
+  status: Ongoing
+  tags: []
+  when: April 2024 to present
+  picture:
+    image: IMG_3664.jpeg
+    alt: Jonah & band
+    fit: crop
+    shape: landscape
+    focus_x: 50
+    focus_y: 50
+  body: '<p>Producing, recording, and engineering multiple full-length EPs, from first composition to final master.</p>
+
+    <ul>
+
+    <li>Handle recording equipment, signal processing, EQ, and compression.</li>
+
+    <li>Manage digital distribution and release through Spotify and other major platforms.</li>
+
+    </ul>'
+  tools: Logic Pro X, EQ, Compression
+- title: Fender Power Chorus amplifier restoration
+  categories:
+  - audio
+  status: ''
+  tags: []
+  when: February to March 2026
+  picture:
+    image: ''
+    alt: ''
+    fit: crop
+    shape: landscape
+    focus_x: 50
+    focus_y: 50
+  body: '<p>Brought a secondhand 1990s 130 W guitar amplifier back to working order.</p>
+
+    <ul>
+
+    <li>Traced faults using circuit analysis and systematic troubleshooting.</li>
+
+    <li>Replaced failed components, including thermistors and blown fuses</li>
+
+    </ul>'
+  tools: Soldering, circuit analysis
+- title: All-terrain delivery robot
+  categories:
+  - mech
+  status: ''
+  tags:
+  - Award
+  when: August 2023 to April 2024
+  picture:
+    image: ''
+    alt: ''
+    fit: crop
+    shape: landscape
+    focus_x: 50
+    focus_y: 50
+  body: '<p>As co-leader and development head on a Project Lead the Way team, I led the design of a working robot that helps teachers with deliveries, built to climb stairs and handle uneven ground.</p>
+
+    <ul>
+
+    <li>Designed interlocking 3D-printed parts and mechanisms in Fusion 360.</li>
+
+    <li>Won the Best Prototype Award at the 2024 PLTW Regional Innovative Solutions Competition.</li>
+
+    </ul>'
+  tools: Fusion360, Cura, 3D printing

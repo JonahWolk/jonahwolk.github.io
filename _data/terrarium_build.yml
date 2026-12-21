@@ -1,0 +1,79 @@
+title: Automated terrarium climate control
+subtitle: A compact controller that automatically regulates humidity in a mourning gecko terrarium.
+hero:
+  image: terrarium-rev2.gif
+  alt: 3D model of the controller enclosure
+  fit: whole-light
+  shape: banner
+  focus_x: 50
+  focus_y: 50
+sections:
+- heading: How it works
+  body: '<ul>
+
+    <li>An SHT40 sensor monitors humidity. The system mists below roughly 60–65% and runs the fan above roughly 85–90%.</li>
+
+    <li>Lockout timers prevent rapid cycling, and an interlock keeps the mister and fan from running at the same time.</li>
+
+    <li>Instead of a float switch, the firmware detects an empty tank or clog when misting fails to raise humidity.</li>
+
+    </ul>'
+- heading: Electronics
+  body: '<ul>
+
+    <li>Selected an Arduino Nano after comparing several microcontrollers.</li>
+
+    <li>Replaced the potentiometer and button with a single rotary encoder, eliminating hard stops and noisy readings.</li>
+
+    <li>Separated the circuit into a logic board and a power board that switches the pump and fan.</li>
+
+    </ul>'
+- heading: Enclosure
+  body: '<ul>
+
+    <li>After measuring the pump, I redesigned the base to mount it crosswise along the back wall.</li>
+
+    <li>An O-ring seal isolates the pump, and a locating sleeve aligns both displays.</li>
+
+    <li>The two halves assemble with a single screw and a snap-fit clip.</li>
+
+    </ul>'
+- heading: Firmware
+  body: <p>The complete interface runs on test hardware. A custom lightweight OLED driver keeps it within the Nano’s memory.</p>
+- heading: Next steps
+  body: <p>Print and fit-test the revised enclosure, seal it against isopods and hatchlings, bench-test both boards, and complete the sensor, encoder, and control firmware.</p>
+gallery_heading: Up close
+gallery:
+- image: terrarium-print-1.jpg
+  video: ''
+  title: First print
+  caption: Both halves of the first test print.
+  alt: First printed enclosure
+  size: two-thirds
+  shape: wide
+  fit: crop
+  focus_x: 50
+  focus_y: 50
+- image: ''
+  video: terrarium-oled-demo.mp4
+  title: Interface demo
+  caption: Menu navigation running on breadboard test hardware.
+  alt: Silent demo of navigating the menus
+  size: third
+  shape: portrait
+  fit: whole-dark
+  focus_x: 50
+  focus_y: 50
+specs:
+- label: Controller
+  value: Arduino Nano
+- label: Sensor
+  value: SHT40
+- label: Input
+  value: Rotary encoder
+- label: Displays
+  value: 1.3" OLED + 1.3" color IPS
+- label: Enclosure
+  value: PETG, 1.5–2.75 in tall
+- label: Tools
+  value: SolidWorks, C++, Arduino

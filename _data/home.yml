@@ -1,0 +1,23 @@
+heading: Hi, I’m Jonah!
+intro: I’m a mechanical engineering student at Northeastern ('28) who loves building things, especially things that make sound. As of lately, that means custom loudspeakers, 3D-printed mechanisms, and a terrarium that self-regulates.
+facts:
+- label: Degree
+  value: B.S. Mechanical Eng.
+- label: Graduating
+  value: May 2028
+- label: Based in
+  value: Boston, MA
+headshot: jonah-headshot.jpg
+projects_heading: Things I’ve built
+about_heading: A bit about me
+about: '<p>I’m most interested in the places where mechanical design and sound meet, like enclosures, amplifiers, and the physical systems behind good, replicatable audio. I also enjoy taking a project from simulation to something I can build, test, measure, and use.</p>
+
+  <p>Outside of class I play guitar, produce music, and spend time on the golf course, the tennis court, the ultimate frisbee field, and in the kitchen, and I love a good backpacking trip. I’m currently looking for a co-op or internship where I can do hands-on design and testing work.</p>'
+contact_heading: Say hello
+contact_text: I’m looking for co-op and internship roles in mechanical and audio engineering. If you think I’d be a good fit, or just want to talk speakers, I’d love to hear from you.
+email: wolk.jo@northeastern.edu
+links:
+- label: LinkedIn
+  url: https://www.linkedin.com/in/jonah-wolk
+- label: Resume (PDF)
+  url: JWResume.pdf
