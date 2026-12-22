@@ -150,3 +150,23 @@
     access levels or join through single-use invite links, with offline use and
     cloud sync.</p></li></ul><p></p>
   tools: Supabase, Backblaze B2, GitHub
+- title: STL 2 GIF
+  categories:
+    - mech
+  tags:
+    - Website
+  when: December 2026
+  picture:
+    image: /images/assembly-turntable-2.gif
+    shape: natural
+    fit: crop
+    focus_x: 50
+    focus_y: 50
+  body: >-
+    <p><a href="https://bridgework.fyi">https://jwolk.me/stl2gif</a></p><p>A web
+    app that automatically converts .STL files into a representational .gif for
+    visual media.</p><ul><li><p>Custom properties, including color, opacity, and
+    material, along with adjustable rotational velocity, FPS, and
+    size.</p></li><li><p>Compatible with multi-part assemblies, with a built in
+    tri-axis rotational and translational system.</p></li></ul><p></p>
+  tools: GitHub
