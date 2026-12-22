@@ -135,8 +135,8 @@
   when: December 2026 - Onwards
   picture:
     image: /images/screenshot-2026-12-21-143739.png
-    shape: widescreen
-    fit: crop
+    shape: natural
+    fit: whole-dark
     focus_x: 50
     focus_y: 50
   body: >-
