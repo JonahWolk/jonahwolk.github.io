@@ -378,6 +378,9 @@
   .shot.fit-whole-light { background: #F2EFE9; }
   .shot.fit-whole-dark img, .shot.fit-whole-dark video,
   .shot.fit-whole-light img, .shot.fit-whole-light video { object-fit: contain; }
+  [data-rev-group][hidden] { display: none !important; }
+  /* Masonry: each project card tucks under the one above it (heights set by the script) */
+  .projects.masonry { grid-auto-rows: 4px; row-gap: 0; }
   /* rich-text lists in the terrarium card */
   .featured .rev ul { margin: 0 0 1rem; padding-left: 1.1rem; font-size: .9375rem; }
   .featured .rev li { margin-bottom: .3rem; }
@@ -433,12 +436,14 @@
       <article class="featured">
         <!-- photo on the left, vertical demo video on the right -->
         <div class="featured-media">
-          <div class="shot"><img src="speaker-hero.jpg" alt="The finished sealed loudspeaker enclosure" style="object-position: 50% 55%;"></div>
+          <div class="shot fit-{{ fs.photo.fit | default: 'crop' }}{% if fs.photo.fit == 'blur' %} sim{% endif %}" data-empty="Photo coming soon"{% if fs.photo.fit == 'blur' %} style="--bg: url('{{ fs.photo.image }}');"{% endif %}><img src="{{ fs.photo.image }}" alt="{{ fs.photo.alt | escape }}" style="object-position: {{ fs.photo.focus_x | default: 50 }}% {{ fs.photo.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')"></div>
+          {% if fs.video and fs.video != '' %}
           <div class="shot vid vidwrap">
-            <video id="demoVid" src="speaker-demo.mp4" poster="speaker-demo-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
-            <span class="vid-label">Live demo</span>
-            <button class="sound-btn" id="soundBtn" type="button">🔊 Tap to hear it</button>
+            <video id="demoVid" src="{{ fs.video }}"{% if fs.video_poster and fs.video_poster != '' %} poster="{{ fs.video_poster }}"{% endif %} autoplay muted loop playsinline preload="auto"></video>
+            {% if fs.video_label and fs.video_label != '' %}<span class="vid-label">{{ fs.video_label }}</span>{% endif %}
+            {% if fs.sound_button %}<button class="sound-btn" id="soundBtn" type="button">🔊 Tap to hear it</button>{% endif %}
           </div>
+          {% endif %}
         </div>
         <div class="featured-body">
           <span class="eyebrow-tag">Featured</span>{% if fs.status and fs.status != '' %}<span class="tag status">{{ fs.status }}</span>{% endif %}
@@ -448,67 +453,65 @@
           <dl class="specs">
               {% for s in fs.specs %}<div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>{% endfor %}
             </dl>
-          <p class="media-caption">{{ fs.caption }}</p>
+          {% if fs.caption and fs.caption != '' %}<p class="media-caption">{{ fs.caption }}</p>{% endif %}
           <a class="btn-primary" href="#speaker-build" style="margin-top:1rem">See the full build →</a>
         </div>
       </article>
 
       <!-- ===== FEATURED: TERRARIUM CONTROLLER ===== -->
+      <!-- Revisions and supporting parts come from _data/featured.yml. The first revision in the list shows by default. -->
       {% assign ft = site.data.featured.terrarium %}
       <article class="featured" id="terrarium">
         <div class="rev-media">
-          <div class="shot rev" data-rev="2" data-empty="Rev 2 render coming soon"><img src="/images/terrarium-rev2.gif" alt="Rev 2 controller enclosure with sloped screen face" onerror="this.parentElement.classList.add('empty')"></div>
-          <div class="shot rev" data-rev="1" hidden><img src="humidifier_rotate.gif" alt="Rev 1 terrarium humidifier parts" loading="lazy"></div>
+          {% for r in ft.revisions %}
+          <div class="shot shape-landscape fit-{{ r.picture.fit | default: 'crop' }}{% if r.picture.fit == 'blur' %} sim{% endif %}" data-empty="Render coming soon" data-rev-group="main" data-rev="{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}{% if r.picture.fit == 'blur' %} style="--bg: url('{{ r.picture.image }}');"{% endif %}><img src="{{ r.picture.image }}" alt="{{ r.picture.alt | escape }}" style="object-position: {{ r.picture.focus_x | default: 50 }}% {{ r.picture.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')"></div>
+          {% endfor %}
 
+          {% if ft.parts.size > 0 %}
           <!-- supporting parts, shown smaller under the main render -->
           <div class="side-parts">
-            <figure id="fixture">
-              <div class="shot fixrev" data-rev="3" data-empty="Rev 3 render coming soon"><img src="terrarium-holder-rev3.gif" alt="3D-printed holder, revision 3" loading="lazy" onerror="this.parentElement.classList.add('empty')"></div>
-              <div class="shot fixrev" data-rev="2" data-empty="Rev 2 render coming soon" hidden><img src="terrarium-holder-rev2.gif" alt="3D-printed holder, revision 2" loading="lazy" onerror="this.parentElement.classList.add('empty')"></div>
-              <div class="shot fixrev" data-rev="1" data-empty="Rev 1 render coming soon" hidden><img src="terrarium-holder-rev1.gif" alt="3D-printed holder, revision 1" loading="lazy" onerror="this.parentElement.classList.add('empty')"></div>
+            {% for part in ft.parts %}{% assign pi = forloop.index %}
+            <figure>
+              {% for v in part.versions %}
+              <div class="shot shape-landscape fit-{{ v.fit | default: 'crop' }}{% if v.fit == 'blur' %} sim{% endif %}" data-empty="Render coming soon" data-rev-group="part{{ pi }}" data-rev="{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}{% if v.fit == 'blur' %} style="--bg: url('{{ v.image }}');"{% endif %}><img src="{{ v.image }}" alt="{{ v.alt | escape }}" loading="lazy" style="object-position: {{ v.focus_x | default: 50 }}% {{ v.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')"></div>
+              {% endfor %}
               <figcaption>
-                <span class="cap-head"><b>{{ ft.holder_title }}</b>
-                  <select class="mini-rev" id="fixSelect" aria-label="Choose a holder revision">
-                    <option value="3" selected>Rev 3</option>
-                    <option value="2">Rev 2</option>
-                    <option value="1">Rev 1</option>
+                {% if part.versions.size > 1 %}
+                <span class="cap-head"><b>{{ part.title }}</b>
+                  <select class="mini-rev" data-revs="part{{ pi }}" aria-label="Choose a version of {{ part.title | escape }}">
+                    {% for v in part.versions %}<option value="{{ forloop.index }}"{% if forloop.first %} selected{% endif %}>{{ v.label }}</option>{% endfor %}
                   </select>
                 </span>
-                {{ ft.holder_caption }}
+                {% else %}<b>{{ part.title }}</b>{% endif %}
+                {{ part.caption }}
               </figcaption>
             </figure>
-            <figure>
-              <div class="shot" data-empty="Render coming soon"><img src="terrarium-ceiling.gif" alt="Laser-cut vented acrylic ceiling" loading="lazy" onerror="this.parentElement.classList.add('empty')"></div>
-              <figcaption><b>{{ ft.ceiling_title }}</b>{{ ft.ceiling_caption }}</figcaption>
-            </figure>
+            {% endfor %}
           </div>
+          {% endif %}
         </div>
         <div class="featured-body">
           <span class="eyebrow-tag">Featured</span>{% if ft.status and ft.status != '' %}<span class="tag status">{{ ft.status }}</span>{% endif %}
           <h3>{{ ft.title }}</h3>
           <p class="when">{{ ft.when }}</p>
+          {% if ft.revisions.size > 1 %}
           <label class="rev-pick">Revision
-            <select id="revSelect" aria-label="Choose a revision">
-              <option value="2" selected>Rev 2 (current)</option>
-              <option value="1">Rev 1</option>
+            <select data-revs="main" aria-label="Choose a revision">
+              {% for r in ft.revisions %}<option value="{{ forloop.index }}"{% if forloop.first %} selected{% endif %}>{{ r.label }}</option>{% endfor %}
             </select>
           </label>
+          {% endif %}
 
-          <div class="rev" data-rev="2">
-            {{ ft.rev2_body }}
+          {% for r in ft.revisions %}
+          <div class="rev" data-rev-group="main" data-rev="{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}>
+            {{ r.body }}
             <dl class="specs">
-              {% for s in ft.rev2_specs %}<div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>{% endfor %}
+              {% for s in r.specs %}<div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>{% endfor %}
             </dl>
-            <a class="btn-primary" href="#terrarium-build" style="margin-bottom:1.25rem">See the full build →</a>
+            {% if r.build_button %}<a class="btn-primary" href="#terrarium-build" style="margin-bottom:1.25rem">See the full build →</a>{% endif %}
           </div>
-
-          <div class="rev" data-rev="1" hidden>
-            {{ ft.rev1_body }}
-            <dl class="specs">
-              {% for s in ft.rev1_specs %}<div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>{% endfor %}
-            </dl>
-          </div>
-          <p class="tools" style="margin:0"><span>Tools:</span> {{ ft.tools }}</p>
+          {% endfor %}
+          {% if ft.tools and ft.tools != '' %}<p class="tools" style="margin:0"><span>Tools:</span> {{ ft.tools }}</p>{% endif %}
         </div>
       </article>
 
@@ -843,23 +846,35 @@ if (demo && soundBtn) soundBtn.addEventListener("click", () => {
   soundBtn.remove();
 });
 
-/* Terrarium revision dropdown (Rev 2 shows by default) */
-const revSelect = document.getElementById("revSelect");
-if (revSelect) revSelect.addEventListener("change", () => {
-  document.querySelectorAll("#terrarium .rev").forEach(el => el.hidden = el.dataset.rev !== revSelect.value);
-});
+/* Masonry layout for project cards: no gaps under shorter cards */
+const projGrid = document.querySelector(".projects");
+if (projGrid && "ResizeObserver" in window) {
+  let queued = false;
+  const layout = () => {
+    queued = false;
+    const gap = parseFloat(getComputedStyle(document.documentElement).fontSize) * 2.5;
+    projGrid.classList.add("masonry");
+    projGrid.querySelectorAll(".project").forEach(c => {
+      if (c.hidden) return;
+      c.style.gridRowEnd = "span " + Math.max(1, Math.ceil((c.getBoundingClientRect().height + gap) / 4));
+    });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(layout); } };
+  const ro = new ResizeObserver(queue);
+  projGrid.querySelectorAll(".project").forEach(c => ro.observe(c));
+  window.addEventListener("resize", queue);
+}
+
+/* Revision dropdowns: each one switches the elements in its group */
+document.querySelectorAll("select[data-revs]").forEach(sel => sel.addEventListener("change", () => {
+  document.querySelectorAll(`[data-rev-group="${sel.dataset.revs}"]`).forEach(el => el.hidden = el.dataset.rev !== sel.value);
+}));
 
 /* the interface demo stays silent */
-document.querySelectorAll('video[src="terrarium-oled-demo.mp4"]').forEach(v => { v.muted = true; v.addEventListener("volumechange", () => { v.muted = true; }); });
+document.querySelectorAll(".gallery video").forEach(v => { v.muted = true; v.addEventListener("volumechange", () => { v.muted = true; }); });
 
 /* show a placeholder if a video file hasn't been uploaded yet */
 document.querySelectorAll(".shot video").forEach(v => v.addEventListener("error", () => v.parentElement.classList.add("empty"), true));
-
-/* Holder revision dropdown (Rev 3 shows by default) */
-const fixSelect = document.getElementById("fixSelect");
-if (fixSelect) fixSelect.addEventListener("change", () => {
-  document.querySelectorAll("#fixture .fixrev").forEach(el => el.hidden = el.dataset.rev !== fixSelect.value);
-});
 
 /* Slideshow */
 const img = document.getElementById("slide-img"), stage = document.getElementById("stage");

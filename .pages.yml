@@ -72,6 +72,23 @@ components:
         default: 50
         description: 'When cropping, which part stays in view: 0 = top, 50 = middle, 100 = bottom.'
 
+  card_picture:
+    type: object
+    fields:
+      - { name: image, type: image }
+      - { name: alt, type: string, label: Description for screen readers }
+      - name: fit
+        type: select
+        default: crop
+        options:
+          values:
+            - { value: crop, label: 'Fill the frame (crops edges)' }
+            - { value: whole-dark, label: 'Show the whole picture, dark background' }
+            - { value: whole-light, label: 'Show the whole picture, light background' }
+            - { value: blur, label: 'Show the whole picture on a blurred backdrop' }
+      - { name: focus_x, type: number, label: Horizontal focus, default: 50, description: '0 = left, 50 = center, 100 = right.' }
+      - { name: focus_y, type: number, label: Vertical focus, default: 50, description: '0 = top, 50 = middle, 100 = bottom.' }
+
   gallery_item:
     type: object
     list:
@@ -174,6 +191,15 @@ content:
           - { name: description, type: text }
           - { name: specs, component: specs, label: Spec boxes }
           - { name: caption, type: text, label: Caption under the specs }
+          - { name: photo, component: card_picture, label: Photo (left) }
+          - name: video
+            type: file
+            label: Demo video (right)
+            description: Vertical MP4. Leave empty to show only the photo.
+            options: { extensions: [mp4, webm] }
+          - { name: video_poster, type: image, label: Video still, description: 'Shown while the video loads.' }
+          - { name: video_label, type: string, label: Label on the video, description: 'For example Live demo. Leave empty to hide.' }
+          - { name: sound_button, type: boolean, label: Show the “Tap to hear it” button }
       - name: terrarium
         type: object
         label: Terrarium card
@@ -181,15 +207,44 @@ content:
           - { name: status, type: string }
           - { name: title, type: string }
           - { name: when, type: string, label: Dates }
-          - { name: rev2_body, component: richtext, label: Rev 2 description }
-          - { name: rev2_specs, component: specs, label: Rev 2 spec boxes }
-          - { name: rev1_body, component: richtext, label: Rev 1 description }
-          - { name: rev1_specs, component: specs, label: Rev 1 spec boxes }
+          - name: revisions
+            type: object
+            label: Revisions
+            description: 'The first one in the list shows by default, so put the newest on top. Drag to reorder. With only one, the dropdown hides.'
+            list: { collapsible: { collapsed: true, summary: '{label}' } }
+            fields:
+              - { name: label, type: string, label: Dropdown name, description: 'For example Rev 3 (current).', required: true }
+              - { name: picture, component: card_picture, label: Main render }
+              - { name: body, component: richtext, label: Description and bullets }
+              - { name: specs, component: specs, label: Spec boxes }
+              - { name: build_button, type: boolean, label: Show the “See the full build” button }
+          - name: parts
+            type: object
+            label: Supporting parts
+            description: 'Smaller pictures under the main render. Give a part more than one version to get its own dropdown.'
+            list: { collapsible: { collapsed: true, summary: '{title}' } }
+            fields:
+              - { name: title, type: string }
+              - { name: caption, type: text }
+              - name: versions
+                type: object
+                description: The first one shows by default.
+                list: { collapsible: { collapsed: true, summary: '{label}' } }
+                fields:
+                  - { name: label, type: string, label: Dropdown name, description: 'For example Rev 3. Only shown when there are two or more.' }
+                  - { name: image, type: image }
+                  - { name: alt, type: string, label: Description for screen readers }
+                  - name: fit
+                    type: select
+                    default: crop
+                    options:
+                      values:
+                        - { value: crop, label: 'Fill the frame (crops edges)' }
+                        - { value: whole-dark, label: 'Show the whole picture, dark background' }
+                        - { value: whole-light, label: 'Show the whole picture, light background' }
+                  - { name: focus_x, type: number, label: Horizontal focus, default: 50 }
+                  - { name: focus_y, type: number, label: Vertical focus, default: 50 }
           - { name: tools, type: string }
-          - { name: holder_title, type: string, label: Holder caption title }
-          - { name: holder_caption, type: text, label: Holder caption }
-          - { name: ceiling_title, type: string, label: Ceiling caption title }
-          - { name: ceiling_caption, type: text, label: Ceiling caption }
 
   - name: projects
     label: Project cards
