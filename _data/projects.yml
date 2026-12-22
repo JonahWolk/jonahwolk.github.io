@@ -140,15 +140,19 @@
     focus_x: 50
     focus_y: 50
   body: >-
-    <p>https://bridgework.fyi</p><p>A songwriting web app to keep each song's
-    lyrics, demos and chords in one place, simplifying the songwriting process
-    &amp; pipeline.</p><ul><li><p>Designed the product and directed its
-    development with AI-assisted dev. tools, then launched it on my own domain
-    and created infrastructure.</p></li><li><p>Sorts uploaded batches of audio
-    and lyric files into the right songs, and detects key, tempo and chords from
-    demos in the browser.</p></li><li><p>Lets friends share songs at different
-    access levels or join through single-use invite links, with offline use and
-    cloud sync.</p></li></ul><p></p>
+    <p><a href="https://bridgework.fyi">bridgework.fyi</a></p><p>A songwriting
+    web app that keeps each song's lyrics, demos and chords in one place,
+    simplifying the songwriting process from first draft to finished
+    demo.</p><ul><li><p>Designed the app and directed its development using
+    AI-assisted tools, then launched it on my own domain and custom cloud
+    infrastructure.</p></li><li><p>Sorts uploaded batches of audio and lyric
+    files into the right songs using pattern matching, and detects key, tempo
+    and chords from uploaded demos.</p></li><li><p>Supports solo and
+    collaborative projects at different access levels, including single-use
+    invite links, offline use, cloud sync and version
+    history.</p></li><li><p>Tested through iterative prototyping and simulated
+    multi-user scenarios, then used root-cause analysis on real user failure
+    reports to drive design revisions.</p></li></ul><p></p>
   tools: Supabase, Backblaze B2, GitHub
 - title: STL2GIF
   categories:
