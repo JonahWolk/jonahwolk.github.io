@@ -150,7 +150,7 @@
     access levels or join through single-use invite links, with offline use and
     cloud sync.</p></li></ul><p></p>
   tools: Supabase, Backblaze B2, GitHub
-- title: STL 2 GIF
+- title: STL2GIF
   categories:
     - mech
   tags:
@@ -163,7 +163,7 @@
     focus_x: 50
     focus_y: 50
   body: >-
-    <p><a href="https://bridgework.fyi">jwolk.me/stl2gif</a></p><p>A web app
+    <p><a href="https://jwolk.me/stl2gif">jwolk.me/stl2gif</a></p><p>A web app
     that automatically converts .STL files into a representational .gif for
     visual media.</p><ul><li><p>Custom properties, including color, opacity, and
     material, along with adjustable rotational velocity, FPS, and
