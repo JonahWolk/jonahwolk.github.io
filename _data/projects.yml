@@ -11,17 +11,11 @@
     focus_x: 50
     focus_y: 50
   body: >-
-    <p>A lightweight, 3D-printable lock designed for portability, aimed at a gap
-    in the consumer market.</p>
-
-    <ul>
-
-    <li>Iterating the mechanism through rapid prototyping.</li>
-
-    <li>Refining geometry in SolidWorks and Cura, balancing tolerances,
-    printability, and function.</li>
-
-    </ul>
+    <p>A lightweight, 3D-printable lock designed for portability, and aimed at a
+    gap in the consumer market.</p><ul><li><p>Iterating and designing the
+    mechanism using a combination of rapid prototyping and 3D printing (PLA for
+    form-checks, PETG after)</p></li><li><p>Refining geometry in SolidWorks and
+    Cura, balancing tolerances, printability, and function.</p></li></ul><p></p>
   tools: SolidWorks, Cura, 3D printing
 - title: Interactive energy simulator
   categories:
