@@ -2,15 +2,20 @@ speaker:
   status: Complete
   title: Sealed loudspeaker enclosure
   when: October to November 2026
-  description: 'A simulation-first loudspeaker build: I modeled the driver as an electrical circuit, designed the enclosure from the results, then built it to compare predicted performance against the real thing.'
+  description: >-
+    A simulated-first loudspeaker build, where I modeled the driver as an
+    electrical circuit, designed the enclosure from the results, then built it
+    to compare predicted performance against the real thing. 
   specs:
-  - label: Volume
-    value: 6 L
-  - label: Alignment
-    value: Qtc 0.8
-  - label: Material
-    value: Plywood
-  caption: The video shows the finished speaker playing music. Tap “Tap to hear it” for sound.
+    - label: Volume
+      value: 6 L
+    - label: Alignment
+      value: Qtc 0.8
+    - label: Material
+      value: Plywood
+  caption: >-
+    The video shows the constructed speaker playing music. (Tap “Tap to hear it”
+    for sound)
   photo:
     image: /images/speaker-hero.jpg
     alt: The finished sealed loudspeaker enclosure
@@ -26,87 +31,96 @@ terrarium:
   title: Automated terrarium climate control
   when: June 2026 to present
   revisions:
-  - label: Rev 2 (current)
-    picture:
-      image: /images/terrarium-rev2.gif
-      alt: Rev 2 controller enclosure with sloped screen face
-      fit: crop
-      focus_x: 50
-      focus_y: 50
-    body: '<p>A compact controller that holds a mourning gecko terrarium in its humidity sweet spot: it mists below about 60–65% and runs a fan above about 85–90%, with lockouts, an interlock, and fail-safes for a failed sensor or dry reservoir.</p>
-
-      <ul>
-
-      <li>Arduino Nano with an SHT40 humidity and temperature probe, reusing the pump, nozzles, and fan from off-the-shelf reptile misters.</li>
-
-      <li>An OLED and a color IPS screen, run by a single rotary encoder: live temperature and humidity, day and night averages, warning history, save files, and sleep settings.</li>
-
-      <li>Two-part PETG enclosure with a sloped screen face, a sealed pump bay, and a lip-and-groove joint held by one M3 screw and a snap-fit clip.</li>
-
-      </ul>'
-    specs:
-    - label: Controller
-      value: Arduino Nano
-    - label: Sensor
-      value: SHT40
-    - label: Enclosure
-      value: PETG
-    build_button: true
-  - label: Rev 1
-    picture:
-      image: /images/humidifier_rotate.gif
-      alt: Rev 1 terrarium humidifier parts
-      fit: crop
-      focus_x: 50
-      focus_y: 50
-    body: '<p>The first version: a closed-loop system that keeps the terrarium at its target humidity and temperature without manual checks.</p>
-
-      <ul>
-
-      <li>Designed the hardware in SolidWorks and programmed an Arduino controller in C++.</li>
-
-      <li>Reads live sensor data, shows conditions on an LCD, and triggers a pump-driven misting system.</li>
-
-      <li>Feedback logic adjusts misting frequency as sensor readings change.</li>
-
-      </ul>'
-    specs:
-    - label: Controller
-      value: Arduino
-    - label: Display
-      value: LCD
-    - label: CAD
-      value: SolidWorks
-    build_button: false
-  parts:
-  - title: 3D-printed holder
-    caption: Holds the misting line and nozzles in place inside the tank, refined over three revisions for fit and printability.
-    versions:
-    - label: Rev 3
-      image: /images/terrarium-holder-rev3.gif
-      alt: 3D-printed holder, revision 3
-      fit: crop
-      focus_x: 50
-      focus_y: 50
-    - label: Rev 2
-      image: /images/terrarium-holder-rev2.gif
-      alt: 3D-printed holder, revision 2
-      fit: crop
-      focus_x: 50
-      focus_y: 50
+    - label: Rev 2 (current)
+      picture:
+        image: /images/assembly-turntable-4.gif
+        alt: Rev 2 controller enclosure
+        fit: crop
+        focus_x: 50
+        focus_y: 50
+      body: >-
+        <p>A compact controller that holds a mourning gecko terrarium in its
+        humidity sweet spot: it mists below  ~60–65% and runs a fan above
+        ~85–90%, with lockouts, an interlock, and fail-safes for a failed sensor
+        or dry reservoir.</p><ul><li><p>Arduino Nano with an SHT40 humidity and
+        temperature probe, reusing the pump, nozzles, and fan from off-the-shelf
+        reptile misters.</p></li><li><p>An OLED and a color IPS screen, run by a
+        single rotary encoder: live temperature and humidity, day and night
+        averages, warning history, save files, and sleep
+        settings.</p></li><li><p>Two-part PETG enclosure with a sloped screen
+        face, a sealed pump bay, and a lip-and-groove joint held by one M3 screw
+        and a snap-fit clip.</p></li></ul><p></p>
+      specs:
+        - label: Controller
+          value: Arduino Nano
+        - label: Sensor
+          value: SHT40
+        - label: Enclosure
+          value: PETG
+      build_button: true
     - label: Rev 1
-      image: /images/terrarium-holder-rev1.gif
-      alt: 3D-printed holder, revision 1
-      fit: crop
-      focus_x: 50
-      focus_y: 50
-  - title: Vented acrylic ceiling
-    caption: Laser-cut so the fan can move air while isopods and baby geckos stay inside.
-    versions:
-    - label: ''
-      image: /images/terrarium-ceiling.gif
-      alt: Laser-cut vented acrylic ceiling
-      fit: crop
-      focus_x: 50
-      focus_y: 50
+      picture:
+        image: /images/humidifier_rotate.gif
+        alt: Rev 1 terrarium humidifier parts
+        fit: crop
+        focus_x: 50
+        focus_y: 50
+      body: >-
+        <p>The first version: a closed-loop system that keeps the terrarium at
+        its target humidity and temperature without manual checks.</p>
+
+        <ul>
+
+        <li>Designed the hardware in SolidWorks and programmed an Arduino
+        controller in C++.</li>
+
+        <li>Reads live sensor data, shows conditions on an LCD, and triggers a
+        pump-driven misting system.</li>
+
+        <li>Feedback logic adjusts misting frequency as sensor readings
+        change.</li>
+
+        </ul>
+      specs:
+        - label: Controller
+          value: Arduino
+        - label: Display
+          value: LCD
+        - label: CAD
+          value: SolidWorks
+      build_button: false
+  parts:
+    - title: 3D-printed holder
+      caption: >-
+        Holds the misting line and nozzles in place inside the tank, refined
+        over three revisions for fit and printability.
+      versions:
+        - label: Rev 3
+          image: /images/terrarium-holder-rev3.gif
+          alt: 3D-printed holder, revision 3
+          fit: crop
+          focus_x: 50
+          focus_y: 50
+        - label: Rev 2
+          image: /images/terrarium-holder-rev2.gif
+          alt: 3D-printed holder, revision 2
+          fit: crop
+          focus_x: 50
+          focus_y: 50
+        - label: Rev 1
+          image: /images/terrarium-holder-rev1.gif
+          alt: 3D-printed holder, revision 1
+          fit: crop
+          focus_x: 50
+          focus_y: 50
+    - title: Vented acrylic ceiling
+      caption: >-
+        Laser-cut so the fan can move air while isopods and baby geckos stay
+        inside.
+      versions:
+        - image: /images/terrarium-ceiling.gif
+          alt: Laser-cut vented acrylic ceiling
+          fit: crop
+          focus_x: 50
+          focus_y: 50
   tools: SolidWorks, C++, Arduino, 3D printing, laser cutting
