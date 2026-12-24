@@ -39,17 +39,20 @@ terrarium:
         focus_x: 50
         focus_y: 50
       body: >-
-        <p>A compact controller that holds a mourning gecko terrarium in its
-        humidity sweet spot: it mists below  ~60–65% and runs a fan above
-        ~85–90%, with lockouts, an interlock, and fail-safes for a failed sensor
-        or dry reservoir.</p><ul><li><p>Arduino Nano with an SHT40 humidity and
-        temperature probe, reusing the pump, nozzles, and fan from off-the-shelf
-        reptile misters.</p></li><li><p>An OLED and a color IPS screen, run by a
-        single rotary encoder: live temperature and humidity, day and night
-        averages, warning history, save files, and sleep
-        settings.</p></li><li><p>Two-part PETG enclosure with a sloped screen
-        face, a sealed pump bay, and a lip-and-groove joint held by one M3 screw
-        and a snap-fit clip.</p></li></ul><p></p>
+        <p>A compact controller that maintains my gecko terrarium inside its'
+        optimal humidity: it mists below 60–65% and runs a fan above 85–90%, and
+        has lockouts, an interlock, and automatic fail-safes for a failed sensor
+        or empty reservoir.</p><ul><li><p>Arduino Nano with an SHT40 humidity
+        and temperature probe, scavenging the pump, nozzles, and fan from
+        off-the-shelf products.</p></li><li><p>Dual OLED screens with
+        custom-made GUI, run by a single rotary encoder, with live temperature
+        and humidity, day and night averages, warning history, save files, and
+        sleep/idle settings.</p></li><li><p>Two-part PETG enclosure with a
+        sloped screen face, a sealed pump bay, and a lip-and-groove joint held
+        by M3 screws installed through heat-set inserts</p></li><li><p>A custom
+        PCB that was designed, milled, and hand-assembled to optimize space and
+        simplify construction, allowing for a shorter, more compact
+        device.</p></li></ul><p></p>
       specs:
         - label: Controller
           value: Arduino Nano
