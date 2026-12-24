@@ -5,7 +5,7 @@ speaker:
   description: >-
     A simulated-first loudspeaker build, where I modeled the driver as an
     electrical circuit, designed the enclosure from the results, then built it
-    to compare predicted performance against the real thing. 
+    to compare the predicted performance against what I made.
   specs:
     - label: Volume
       value: 6 L
@@ -15,7 +15,7 @@ speaker:
       value: Plywood
   caption: >-
     The video shows the constructed speaker playing music. (Tap “Tap to hear it”
-    for sound)
+    if you want sound!)
   photo:
     image: /images/speaker-hero.jpg
     alt: The finished sealed loudspeaker enclosure
