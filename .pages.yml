@@ -185,6 +185,7 @@ content:
         type: object
         label: Speaker card
         fields:
+          - { name: open_on_load, type: boolean, label: Open when the site loads, description: 'Tick this on two projects in total. They move to the top of the list and start open. If more are ticked, only the first two count.' }
           - { name: status, type: string, description: 'For example Complete or In progress. Leave empty to hide.' }
           - { name: title, type: string }
           - { name: when, type: string, label: Dates }
@@ -204,6 +205,7 @@ content:
         type: object
         label: Terrarium card
         fields:
+          - { name: open_on_load, type: boolean, label: Open when the site loads, description: 'Tick this on two projects in total. They move to the top of the list and start open. If more are ticked, only the first two count.' }
           - { name: status, type: string }
           - { name: title, type: string }
           - { name: when, type: string, label: Dates }
@@ -254,9 +256,10 @@ content:
     operations: { delete: false }
     fields:
       - { name: title, type: string, required: true }
+      - { name: open_on_load, type: boolean, label: Open when the site loads, description: 'Tick this on two projects in total. They move to the top of the list and start open. If more are ticked, only the first two count.' }
       - name: categories
         type: select
-        description: Controls the Mechanical / Audio filter buttons.
+        description: Shown beside the project title.
         options:
           multiple: true
           values:
