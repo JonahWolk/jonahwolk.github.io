@@ -1,5 +1,5 @@
 ---
-# Jekyll reads this file. The wording comes from the _data folder.
+# Jekyll builds this page. The wording and photos come from the _data folder: edit them at app.pagescms.org.
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -8,937 +8,274 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jonah Wolk — Mechanical & Audio Engineering</title>
 <meta property="og:title" content="Jonah Wolk — Mechanical & Audio Engineering">
-<meta property="og:description" content="Mechanical engineering student at Northeastern 28' building speakers, amps, and things that move.">
+<meta property="og:description" content="Mechanical engineering student at Northeastern ('28) building speakers, amps, and things that move.">
 <meta property="og:image" content="https://jwolk.me/images/IMG_6022.jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Jonah Wolk is a mechanical engineering student at Northeastern University working on mechanical design and audio engineering projects.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔊</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2315181A'/><text x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='15' fill='white'>JW</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --paper: #FAF9F6;
-    --surface: #FFFFFF;
-    --ink: #22252B;
-    --muted: #626873;
-    --line: #E4E4E0;
-    --accent: #2F7A68;
-    --accent-soft: #FCEBCB;
-    --display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
-    --body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #16181C;
-      --surface: #1F2227;
-      --ink: #EEF0F2;
-      --muted: #A3A8B0;
-      --line: #30343A;
-      --accent: #7DCBB5;
-      --accent-soft: #1F3832;
-      color-scheme: dark;
-    }
-  }
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); -webkit-font-smoothing: antialiased; }
-  a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-  img { max-width: 100%; display: block; }
-  .wrap { width: min(1120px, 100% - 3rem); margin-inline: auto; }
-
-  /* Header */
-  header { padding: 1.5rem 0; }
-  header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
-  .logo { font: 700 1.125rem/1 var(--display); text-decoration: none; }
-  nav { display: flex; gap: .35rem; align-items: center; flex-wrap: wrap; }
-  nav a { text-decoration: none; color: var(--muted); font-weight: 600; padding: .4rem .85rem; border-radius: 999px; }
-  nav a[aria-current="page"] { color: var(--ink); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
-  nav a:hover { color: var(--ink); }
-  nav .resume { color: var(--ink); background: var(--accent-soft); padding: .45rem 1rem; border-radius: 999px; }
-
-  /* Hero */
-  .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem; align-items: center; padding: clamp(3rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5rem); }
-  .hero h1 { font: 800 clamp(3rem, 7.5vw, 5.25rem)/1 var(--display); letter-spacing: -0.025em; margin: 0 0 1.5rem; }
-  .hero .lede { font-size: clamp(1.125rem, 1.8vw, 1.3rem); color: var(--muted); max-width: 40ch; margin: 0 0 2rem; }
-  .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: .25rem 2.25rem; margin: 0; }
-  .facts dt { color: var(--muted); font-size: .875rem; }
-  .facts dd { margin: 0; font-weight: 600; }
-  .plot { margin: 0; }
-  .plot .frame { aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; background: var(--accent-soft); display: grid; place-items: center; color: var(--muted); }
-  .plot img { width: 100%; height: 100%; object-fit: contain; background: var(--surface); }
-  .plot figcaption { font-size: .9375rem; color: var(--muted); margin-top: .75rem; }
-
-  /* Sections */
-  section { padding: clamp(3rem, 8vw, 5.5rem) 0; border-top: 1px solid var(--line); }
-  .section-head { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
-  h2 { font: 700 clamp(1.75rem, 3.5vw, 2.5rem)/1.1 var(--display); letter-spacing: -0.02em; margin: 0; }
-
-  /* Filter */
-  .filter { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); }
-  .filter button { font: 500 .9375rem var(--body); color: var(--muted); background: none; border: 0; border-radius: 999px; padding: .45rem 1rem; cursor: pointer; }
-  .filter button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); }
-
-  /* Projects */
-  .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 2rem; }
-  .project[hidden] { display: none; }
-  .shot { aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: var(--accent-soft); display: grid; place-items: center; color: var(--muted); font-size: .875rem; margin-bottom: 1.25rem; }
-  .shot img { width: 100%; height: 100%; object-fit: cover; }
-  .tags { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .6rem; }
-  .tag { font-size: .8125rem; font-weight: 700; padding: .2rem .75rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
-  .tag.status { color: var(--accent); border-color: transparent; background: var(--accent-soft); }
-  .project h3 { font: 700 1.5rem/1.2 var(--display); letter-spacing: -0.01em; margin: 0 0 .25rem; }
-  .project .when { color: var(--muted); font-size: .9375rem; margin: 0 0 .75rem; }
-  .project p { margin: 0 0 .75rem; max-width: 62ch; }
-  .project ul { margin: 0 0 .9rem; padding-left: 1.1rem; color: var(--muted); }
-  .project li { margin-bottom: .35rem; }
-  .tools { font-size: .9375rem; margin: 0 0 .75rem; }
-  .tools span { color: var(--muted); }
-  .more { font-weight: 600; color: var(--accent); text-underline-offset: .2em; }
-
-  /* Featured project */
-  .featured { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: clamp(1rem, 2.5vw, 1.5rem); margin-bottom: clamp(2.5rem, 6vw, 4rem); }
-  .featured .shot { margin: 0; aspect-ratio: 4 / 3; border-radius: 16px; }
-  .featured-body { padding: .5rem clamp(0rem, 2vw, 1rem) .5rem 0; }
-  .eyebrow-tag { display: inline-block; font-size: .8125rem; font-weight: 700; padding: .25rem .8rem; border-radius: 999px; background: var(--accent); color: var(--surface); margin-right: .4rem; }
-  .featured h3 { font: 800 clamp(1.75rem, 3.4vw, 2.4rem)/1.1 var(--display); letter-spacing: -0.02em; margin: .9rem 0 .5rem; }
-  .featured .when { color: var(--muted); margin: 0 0 1rem; }
-  .featured p { margin: 0 0 1.25rem; max-width: 52ch; }
-  .specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 0 0 1.5rem; }
-  .specs div { background: var(--paper); border-radius: 12px; padding: .7rem .85rem; }
-  .specs dt { font-size: .8125rem; color: var(--muted); }
-  .specs dd { margin: 0; font: 700 1.15rem/1.2 var(--display); }
-  .btn-primary { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; text-decoration: none; color: var(--surface); background: var(--accent); padding: .75rem 1.2rem; border-radius: 999px; transition: transform .15s ease; }
-  .btn-primary:hover { transform: translateY(-2px); }
-
-  /* photo + vertical video side by side in the featured card */
-  .featured-media { display: flex; gap: .75rem; height: clamp(280px, 30vw, 380px); }
-  .featured-media .shot { margin: 0; height: 100%; aspect-ratio: auto; }
-  .featured-media .shot:first-child { flex: 1; min-width: 0; }
-  .featured-media .vid { flex: none; aspect-ratio: 9 / 16; background: #000; }
-  .featured-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  @media (max-width: 640px) { .featured-media { height: 300px; } }
-
-  /* Speaker build page */
-  .back { display: inline-flex; gap: .4rem; font-weight: 600; color: var(--accent); text-decoration: none; margin-bottom: 1.25rem; }
-  .build-hero { border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--accent-soft); display: grid; place-items: center; color: var(--muted); margin-bottom: 2.5rem; }
-  .build-hero img { width: 100%; height: 100%; object-fit: cover; }
-  .build-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
-  .build-grid h2 { font-size: clamp(1.4rem, 2.6vw, 1.8rem); margin: 0 0 .75rem; }
-  .build-grid section { padding: 0; border: 0; margin-bottom: 2.25rem; }
-  .build-grid p { margin: 0 0 1rem; max-width: 64ch; }
-  .build-grid ul { margin: 0 0 1rem; padding-left: 1.1rem; }
-  .build-grid li { margin-bottom: .45rem; }
-  .spec-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.5rem; position: sticky; top: 1.5rem; }
-  .spec-card h3 { font: 700 1.15rem/1.3 var(--display); margin: 0 0 1rem; }
-  .spec-card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .55rem 1.25rem; }
-  .spec-card dt { color: var(--muted); }
-  .spec-card dd { margin: 0; font-weight: 600; }
-  .parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1rem; }
-  .parts figure { margin: 0; }
-  .parts .shot { margin-bottom: .6rem; aspect-ratio: 4 / 5; }          /* taller frames so the whole item fits */
-  .parts .shot.graph img { object-fit: contain; background: #000; }   /* graph: show it whole, no cropping */
-  .parts figcaption { font-size: .9375rem; color: var(--muted); }
-  .parts figcaption b { display: block; color: var(--ink); font-family: var(--display); font-size: 1.05rem; }
-  @media (max-width: 900px) { .featured, .build-grid { grid-template-columns: 1fr; } .spec-card { position: static; } }
-  @media (max-width: 640px) { .specs { grid-template-columns: 1fr 1fr; } .parts { grid-template-columns: 1fr; } }
-
-  /* Hero headshot */
-  .headshot { margin: 0; justify-self: center; width: min(100%, 300px); }
-  .headshot .frame { aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; background: var(--accent-soft); box-shadow: 0 24px 50px -30px rgba(0,0,0,.45); }
-  .headshot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
-
-  /* Video with an obvious "tap for sound" control */
-  .vidwrap { position: relative; }
-  .vid-label { position: absolute; top: .6rem; left: .6rem; font-size: .75rem; font-weight: 700; padding: .2rem .6rem; border-radius: 999px; background: rgba(0,0,0,.6); color: #fff; pointer-events: none; }
-  .sound-btn { position: absolute; left: 50%; bottom: .8rem; translate: -50% 0; display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; font: 700 .875rem var(--body); color: #141B2D; background: #fff; border: 0; border-radius: 999px; padding: .55rem .9rem; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
-  .sound-btn:hover { transform: translateY(-1px); }
-  .media-caption { font-size: .875rem; color: var(--muted); margin: .6rem 0 0; }
-
-  /* Zoomed-out photo on a blurred backdrop */
-  .shot.sim { position: relative; isolation: isolate; }
-  .shot.sim::before { content: ""; position: absolute; inset: -10%; background: var(--bg) center / cover; filter: blur(18px) saturate(1.1); opacity: .55; z-index: -1; }
-  .shot.sim img { width: 72%; height: auto; object-fit: contain; border-radius: 10px; box-shadow: 0 12px 30px -12px rgba(0,0,0,.45); }
-
-  /* Terrarium feature: revision dropdown + supporting parts on the left */
-  .rev-pick { display: inline-flex; align-items: center; gap: .5rem; margin: .25rem 0 1rem; font-weight: 600; font-size: .9375rem; }
-  .rev-pick select { font: 600 .9375rem var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: .4rem 2rem .4rem .9rem; cursor: pointer; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: right 1rem center, right .7rem center; background-size: .3rem .3rem; background-repeat: no-repeat; }
-  .rev[hidden] { display: none; }
-  .featured .rev-media { display: flex; flex-direction: column; gap: 1rem; }
-  .featured .rev-media .shot { margin: 0; }
-  .shot.empty[data-empty]::after { content: attr(data-empty); }
-  .side-parts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .side-parts figure { margin: 0; }
-  .side-parts .shot { border-radius: 12px; font-size: .8rem; text-align: center; }
-  .side-parts figcaption { font-size: .875rem; color: var(--muted); margin-top: .5rem; line-height: 1.45; }
-  .side-parts figcaption b { display: block; color: var(--ink); font-family: var(--display); font-size: 1rem; }
-  .featured .rev-list { margin: 0 0 1rem; padding-left: 1.1rem; font-size: .9375rem; }
-  .featured .rev-list li { margin-bottom: .3rem; }
-  .fixrev[hidden] { display: none; }
-  .side-parts .cap-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .15rem; }
-  .side-parts .cap-head b { display: inline; }
-  .mini-rev { font: 600 .8rem var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: .2rem 1.5rem .2rem .6rem; cursor: pointer; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: right .75rem center, right .5rem center; background-size: .25rem .25rem; background-repeat: no-repeat; }
-  .next-steps { font-size: .9375rem; color: var(--muted); margin: 0 0 1.25rem; }
-  .next-steps b { color: var(--ink); }
-
-  /* Each project sits in its own card, so a photo clearly belongs to its project */
-  .projects { align-items: start; }
-  .project { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: .9rem .9rem 1.25rem; }
-  .project .shot { margin-bottom: 1rem; }
-  .project > :not(.shot) { margin-left: .35rem; margin-right: .35rem; }
-
-  /* Terrarium build page */
-  .tb-media { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1rem; margin: 1rem 0 0; }
-  .tb-media figure { margin: 0; }
-  .tb-media .shot { margin-bottom: .5rem; aspect-ratio: 8 / 5; }
-  .tb-media .shot.wide { aspect-ratio: 1 / 1; background: #000; }
-  .tb-media video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
-  .tb-media figcaption { font-size: .9rem; color: var(--muted); }
-  .tb-media figcaption b { display: block; color: var(--ink); font-family: var(--display); }
-  @media (max-width: 760px) { .tb-media { grid-template-columns: 1fr; } }
-
-  /* Missing-photo placeholder (shows until you upload the image) */
-  .shot.empty { position: relative; }
-  .shot.empty img, .shot.empty video { display: none; }
-  .shot.empty::after { content: "Photo coming soon"; color: var(--muted); font-weight: 600; }
-  .shot video { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-  /* Work visuals on the Experience page */
-  .line-card .thumb { aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; margin: -.2rem 0 .8rem; background: #fff; border: 1px solid var(--line); }
-  .line-card .thumb img { width: 100%; height: 100%; object-fit: contain; }
-  .work-visuals { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 0 2rem; align-items: start; }
-  .work-visuals figure { margin: 0; }
-  .work-visuals .frame { aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid var(--line); }
-  .work-visuals img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .work-visuals figcaption { font-size: .875rem; color: var(--muted); margin-top: .5rem; }
-  @media (max-width: 640px) { .work-visuals { grid-template-columns: 1fr; } }
-
-  /* Collapsible slide deck */
-  .deck-details { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); padding: 1rem 1.25rem; }
-  .deck-details summary { cursor: pointer; font: 700 1.05rem/1.4 var(--display); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-  .deck-details summary::-webkit-details-marker { display: none; }
-  .deck-details summary::after { content: "Show"; font: 600 .875rem var(--body); color: var(--accent); }
-  .deck-details[open] summary::after { content: "Hide"; }
-  .deck-details[open] summary { margin-bottom: 1rem; }
-
-  /* Skills, all visible at once */
-  .skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding-bottom: clamp(3rem, 8vw, 5.5rem); }
-  .skill-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.25rem 1.35rem; }
-  .skill-card h2 { font-size: 1.2rem; margin: 0 0 .25rem; }
-  .skill-card p { color: var(--muted); font-size: .9375rem; margin: 0 0 1rem; }
-  .skill-card .chips li { background: var(--paper); border-color: transparent; }
-  @media (max-width: 900px) { .skill-grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 600px) { .skill-grid { grid-template-columns: 1fr; } }
-
-  /* Experience & education */
-  .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; }
-  .entry h3 { font: 700 1.3rem/1.25 var(--display); margin: 0 0 .25rem; }
-  .entry .when { color: var(--muted); margin: 0 0 1rem; }
-  .entry ul { margin: 0; padding-left: 1.1rem; }
-  .entry li { margin-bottom: .5rem; }
-  .entry p { margin: 0 0 .75rem; }
-  .label { color: var(--muted); }
-
-  /* About & contact */
-  .about p { max-width: 64ch; margin: 0 0 1.25rem; font-size: 1.125rem; }
-  .contact p { color: var(--muted); max-width: 48ch; margin: 0 0 1.5rem; }
-  .email { font: 700 clamp(1.4rem, 4.5vw, 2.75rem)/1.1 var(--display); color: var(--accent); text-underline-offset: .15em; text-decoration-thickness: 2px; word-break: break-word; }
-  .links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 2rem 0 0; padding: 0; list-style: none; }
-  .links a { font-weight: 500; }
-  footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .875rem; }
-
-  @media (max-width: 900px) {
-    .hero, .two-col { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 640px) {
-    .projects { grid-template-columns: 1fr; }
-    .facts { grid-template-columns: repeat(2, auto); }
-  }
-
-  /* Tabs */
-  .panel[hidden] { display: none; }
-  .panel { animation: fade .3s ease; }
-  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  .page-head { padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(2rem, 5vw, 3rem); }
-  .page-head h1 { font: 800 clamp(2.5rem, 6vw, 4.25rem)/1 var(--display); letter-spacing: -0.025em; margin: 0 0 1rem; }
-  .page-head p { color: var(--muted); font-size: 1.15rem; max-width: 52ch; margin: 0; }
-
-  /* Portrait */
-  .portrait { width: 132px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--accent-soft); display: grid; place-items: center; text-align: center; color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .02em; margin-bottom: 1.75rem; box-shadow: 0 0 0 6px var(--surface), 0 0 0 7px var(--line); }
-  .portrait img { width: 100%; height: 100%; object-fit: cover; }
-
-  /* Experience */
-  .job { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: clamp(1.5rem, 4vw, 2.5rem); }
-  .job-top { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: baseline; margin-bottom: 1rem; }
-  .job h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
-  .job .when { color: var(--muted); font-weight: 600; }
-  .job > p { max-width: 70ch; margin: 0 0 1.25rem; }
-  .job ul { margin: 0 0 2rem; padding-left: 1.1rem; max-width: 75ch; }
-  .job li { margin-bottom: .5rem; }
-  h3.small { font: 700 1.125rem/1.3 var(--display); margin: 0 0 1rem; }
-  .lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
-  .more-roles .line-card { background: var(--surface); border: 1px solid var(--line); }
-  .line-card { border-radius: 14px; background: var(--paper); padding: 1.1rem 1.25rem; }
-  .line-card h4 { font: 700 1.05rem/1.3 var(--display); margin: 0 0 .15rem; }
-  .line-card .spec { color: var(--accent); font-weight: 700; font-size: .875rem; margin: 0 0 .5rem; }
-  .line-card p { margin: 0; color: var(--muted); font-size: .9375rem; }
-  .chips { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
-  .chips li { padding: .3rem .85rem; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; font-size: .9375rem; }
-  .job .chips li { background: var(--paper); border-color: transparent; }
-
-  /* Slideshow */
-  .deck { margin-top: 1rem; }
-  .deck-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
-  .deck-head p { margin: .35rem 0 0; color: var(--muted); }
-  .deck-body { max-width: min(100%, calc(78vh * 4 / 3)); margin-inline: auto; }
-  .stage { position: relative; aspect-ratio: 4 / 3; width: 100%; border-radius: 18px; overflow: hidden; background: #0E1013; box-shadow: 0 24px 60px -30px rgba(0,0,0,.45); touch-action: pan-y; user-select: none; outline: none; }
-  .stage:focus-visible { box-shadow: 0 0 0 3px var(--accent); }
-  .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .35s ease; }
-  .stage img.out { opacity: 0; }
-  .nav-btn { position: absolute; top: 50%; translate: 0 -50%; width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(255,255,255,.92); color: #22252B; display: grid; place-items: center; opacity: 0; transition: opacity .2s, scale .2s; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
-  .nav-btn:hover { scale: 1.06; }
-  .nav-btn.prev { left: 14px; } .nav-btn.next { right: 14px; }
-  .nav-btn:disabled { opacity: 0 !important; pointer-events: none; }
-  .nav-btn { opacity: .95 !important; }
-  @media (hover: none) { .nav-btn { width: 40px; height: 40px; } }
-  .bar { display: flex; align-items: center; gap: 1rem; margin-top: .9rem; flex-wrap: wrap; }
-  .count { font: 700 .9375rem var(--display); font-variant-numeric: tabular-nums; }
-  .slide-title { color: var(--muted); flex: 1; min-width: 10rem; }
-  .progress { height: 3px; background: var(--line); border-radius: 3px; margin-top: .9rem; overflow: hidden; }
-  .progress span { display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s ease; }
-  .icon-btn { font: 600 .9375rem var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .4rem .95rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: .4rem; }
-  .icon-btn:hover { border-color: var(--accent); }
-  .thumbs { display: flex; gap: .6rem; overflow-x: auto; padding: 1rem 2px .5rem; scroll-snap-type: x proximity; scrollbar-width: thin; }
-  .thumbs button { flex: 0 0 auto; width: 112px; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; border: 2px solid transparent; padding: 0; cursor: pointer; background: var(--line); opacity: .6; transition: opacity .2s, border-color .2s; scroll-snap-align: center; }
-  .thumbs button:hover { opacity: 1; }
-  .thumbs button[aria-current="true"] { opacity: 1; border-color: var(--accent); }
-  .thumbs img { width: 100%; height: 100%; object-fit: cover; }
-  .stage:fullscreen { max-height: none; border-radius: 0; }
-
-  /* Skills explorer */
-  .explorer { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 2rem; align-items: start; }
-  .cats { display: flex; flex-direction: column; gap: .4rem; }
-  .cat { text-align: left; font: inherit; color: var(--ink); background: none; border: 1px solid transparent; border-radius: 14px; padding: .9rem 1.1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; transition: background .2s, border-color .2s; }
-  .cat strong { font: 700 1.125rem/1.25 var(--display); display: block; }
-  .cat small { color: var(--muted); font-size: .875rem; }
-  .cat .n { font-weight: 700; font-size: .8125rem; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; min-width: 1.9rem; height: 1.9rem; display: grid; place-items: center; }
-  .cat:hover { background: var(--surface); border-color: var(--line); }
-  .cat[aria-selected="true"] { background: var(--surface); border-color: var(--line); box-shadow: inset 4px 0 0 var(--accent); }
-  .cat[aria-selected="true"] .n { background: var(--accent); border-color: var(--accent); color: var(--surface); }
-  .reveal { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: clamp(1.5rem, 4vw, 2.5rem); min-height: 22rem; position: sticky; top: 1.5rem; }
-  .reveal h2 { margin-bottom: .5rem; }
-  .reveal .used { color: var(--muted); margin: 0 0 1.75rem; max-width: 55ch; }
-  .reveal .chips li { background: var(--paper); border-color: transparent; padding: .5rem 1rem; font-size: 1rem; font-weight: 600; opacity: 0; transform: translateY(6px); animation: pop .35s ease forwards; }
-  @keyframes pop { to { opacity: 1; transform: none; } }
-  .hint { color: var(--muted); font-size: .875rem; margin-top: 1rem; }
-
-  @media (max-width: 900px) {
-    .explorer { grid-template-columns: 1fr; }
-    .cats { flex-direction: row; flex-wrap: wrap; }
-    .cat { padding: .55rem .95rem; border-color: var(--line); }
-    .cat small, .cat .n { display: none; }
-    .cat strong { font-size: 1rem; }
-    .cat[aria-selected="true"] { box-shadow: none; background: var(--accent-soft); border-color: transparent; }
-    .reveal { position: static; min-height: 0; }
-  }
-  @media (max-width: 640px) {
-    .lines { grid-template-columns: 1fr; }
-    header .wrap { justify-content: center; }
-    nav { justify-content: center; gap: .15rem; }
-    nav a { padding: .35rem .7rem; font-size: .9375rem; }
-  }
-
-
-  /* ===== Pictures set from Pages CMS: size, shape, fit, focus ===== */
-  .gallery { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1rem; }
-  .gallery figure { margin: 0; grid-column: span 6; }
-  .gallery .size-full { grid-column: span 12; }
-  .gallery .size-two-thirds { grid-column: span 8; }
-  .gallery .size-half { grid-column: span 6; }
-  .gallery .size-third { grid-column: span 4; }
-  .gallery .size-quarter { grid-column: span 3; }
-  @media (max-width: 640px) { .gallery figure[class*="size-"] { grid-column: 1 / -1; } }
-  .gallery .shot { margin-bottom: .6rem; }
-  .gallery figcaption { font-size: .9375rem; color: var(--muted); }
-  .gallery figcaption b { display: block; color: var(--ink); font-family: var(--display); font-size: 1.05rem; }
-  .shot.shape-square { aspect-ratio: 1 / 1; }
-  .shot.shape-portrait { aspect-ratio: 4 / 5; }
-  .shot.shape-tall { aspect-ratio: 9 / 16; }
-  .shot.shape-landscape { aspect-ratio: 4 / 3; }
-  .shot.shape-wide { aspect-ratio: 8 / 5; }
-  .shot.shape-widescreen { aspect-ratio: 16 / 9; }
-  .shot.shape-banner { aspect-ratio: 7 / 3; }
-  .shot[class*="shape-"] { grid-template-rows: 100%; grid-template-columns: 100%; }  /* keeps the picture inside its frame */
-  .shot.shape-natural { aspect-ratio: auto; display: block; }
-  .shot.shape-natural img, .shot.shape-natural video { height: auto; }
-  .shot.fit-whole-dark, .shot.fit-whole-light { background: #000; }
-  .shot.fit-whole-light { background: #F2EFE9; }
-  .shot.fit-whole-dark img, .shot.fit-whole-dark video,
-  .shot.fit-whole-light img, .shot.fit-whole-light video { object-fit: contain; }
-  [data-rev-group][hidden] { display: none !important; }
-  /* Masonry: each project card tucks under the one above it (heights set by the script) */
-  .projects.masonry { grid-auto-rows: 4px; row-gap: 0; }
-  /* rich-text lists in the terrarium card */
-  .featured .rev ul { margin: 0 0 1rem; padding-left: 1.1rem; font-size: .9375rem; }
-  .featured .rev li { margin-bottom: .3rem; }
-  /* Plainer look: text labels instead of pills, simple lists instead of spec boxes */
-  .tags { gap: 0; }
-  .tag, .tag.status { padding: 0; border: 0; border-radius: 0; background: none; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-  .tag + .tag::before { content: "·"; margin: 0 .5rem; color: var(--muted); }
-  .tag.status { color: var(--accent); }
-  .eyebrow-tag { padding: 0; border-radius: 0; background: none; color: var(--accent); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; margin-right: .5rem; }
-  .eyebrow-tag + .tag::before { content: "·"; margin: 0 .5rem 0 0; color: var(--muted); }
-  .specs { display: block; margin: 0 0 1.5rem; border-top: 1px solid var(--line); }
-  .specs div { display: flex; justify-content: space-between; gap: 1rem; background: none; border-radius: 0; padding: .45rem 0; border-bottom: 1px solid var(--line); }
-  .specs dt { font-size: .875rem; }
-  .specs dd { font: 600 .9375rem/1.3 var(--body); text-align: right; }
-  .spec-card { background: none; border: 0; border-left: 2px solid var(--line); border-radius: 0; padding: .25rem 0 .25rem 1.25rem; }
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light dark; -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 var(--text); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--head); font-weight: var(--hw); line-height: 1.2; text-wrap: balance; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+@media (hover: hover) and (pointer: fine) { a:hover { text-decoration-thickness: 2px; } }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+[hidden] { display: none !important; }
+img, video { display: block; max-width: 100%; }
+.wrap { width: min(var(--max), 100% - 2.5rem); margin-inline: auto; }
+header { padding: 1.5rem 0; }
+header .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem 2rem; flex-wrap: wrap; }
+.logo { font: var(--hw) 1.125rem/1.5 var(--head); color: var(--ink); text-decoration: none; }
+nav { display: flex; gap: 1.5rem; }
+nav a { color: var(--soft); text-decoration: none; padding: .5rem 0; }
+nav a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
+@media (hover: hover) and (pointer: fine) { nav a:hover { color: var(--ink); } }
+.when, .kind, .status, .tools, .note, figcaption, footer, .facts, .specs dt { color: var(--soft); font-size: 1rem; line-height: 1.5; }
+.tools span { color: inherit; }
+.rich > * + *, .rich section > * + * { margin-top: 1em; }
+.rich p:empty { display: none; }
+.rich ul { padding-left: 1.15em; margin-bottom: 0; }
+.rich li + li { margin-top: .5em; }
+.rich li p { margin: 0; }
+.rich li::marker { color: var(--soft); }
+.specs dd, .facts dd { color: var(--ink); }
+.facts { display: flex; flex-wrap: wrap; gap: .75rem 2.5rem; margin-top: 1.75rem; }
+.go { font-weight: 600; }
+/* pictures: shape, fit and focus are set in Pages CMS */
+.shot { position: relative; overflow: hidden; border-radius: var(--r); background: var(--tint); aspect-ratio: 4 / 3; }
+.shot > img, .shot > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shape-square { aspect-ratio: 1; } .shape-portrait { aspect-ratio: 4 / 5; } .shape-tall { aspect-ratio: 9 / 16; }
+.shape-wide { aspect-ratio: 8 / 5; } .shape-widescreen { aspect-ratio: 16 / 9; } .shape-banner { aspect-ratio: 7 / 3; }
+.shape-natural { aspect-ratio: auto; } .shape-natural > img, .shape-natural > video { position: static; height: auto; }
+.fit-whole-dark { background: #000; } .fit-whole-light { background: #F2EFE9; }
+.fit-whole-dark > *, .fit-whole-light > *, .fit-blur > img { object-fit: contain !important; }
+.fit-blur { background: var(--tint); }
+.shot.empty > img { display: none; } .shot.empty { min-height: 8rem; } .shot.empty::after { content: attr(data-empty); position: absolute; inset: 0; display: grid; place-items: center; color: var(--soft); }
+.headshot { border-radius: var(--r); object-fit: cover; aspect-ratio: 4 / 5; }
+.sp-media { display: grid; grid-template-columns: 1.45fr 1fr; gap: 1rem; align-items: start; }
+.sp-photo { aspect-ratio: 1 / 1.05; } .sp-video .shot { aspect-ratio: 1 / 1.522; }
+.sp-media .sp-photo { aspect-ratio: 1.45 / 1.522; }
+figcaption { margin-top: .5rem; } figcaption b { color: var(--ink); font-weight: 600; } figcaption span { display: block; clear: both; }
+.sound { position: absolute; left: .75rem; bottom: .75rem; }
+button, select { font: 600 1rem/1.2 var(--text); color: var(--ink); background: var(--btn); border: 0; border-radius: var(--r); padding: .65rem .9rem; min-height: 2.75rem; cursor: pointer; white-space: nowrap; touch-action: manipulation; -webkit-user-select: none; user-select: none; transition: transform 140ms cubic-bezier(.23,1,.32,1); }
+button:active { transform: scale(.97); } button:disabled { opacity: .4; cursor: default; }
+select { max-width: 100%; }
+.pick { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.parts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; margin-top: 1rem; }
+.parts select { display: block; margin: .5rem 0; }
+.page-head { padding: clamp(1.5rem, 4vw, 3.5rem) 0 2.5rem; } .page-head h1 + .lede { margin-top: .75rem; } .back { display: inline-block; padding: .5rem 0; margin-bottom: 1rem; }
+.lede { max-width: 38em; }
+.page-hero { max-height: 40rem; width: 100%; }
+.build section + section { margin-top: 2.75rem; }
+.build .rich { max-width: 42em; }
+.gal-wrap { margin-top: 4rem; } .gal-wrap h2 { margin-bottom: 1.25rem; }
+.gallery { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2rem 1.25rem; align-items: start; }
+.size-full { grid-column: span 12; } .size-two-thirds { grid-column: span 8; } .size-half { grid-column: span 6; } .size-third { grid-column: span 4; } .size-quarter { grid-column: span 3; }
+.panel > .wrap > section { margin-top: 4.5rem; } .panel > .wrap > section:first-child { margin-top: 1rem; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 2rem; margin-top: 1.5rem; } .cards img { width: 100%; border-radius: var(--r); margin-bottom: 1rem; } .cards p + p { margin-top: .5rem; }
+.deck-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: 1.25rem; } .deck-head p { margin-top: .5rem; }
+.stage { background: #000; border-radius: var(--r); overflow: hidden; touch-action: pan-y; } .stage img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; -webkit-user-drag: none; }
+.stage:fullscreen { display: grid; place-items: center; } .stage:fullscreen img { height: 100%; }
+.bar { display: flex; align-items: center; gap: .5rem .75rem; margin-top: .75rem; flex-wrap: wrap; } #count { font-variant-numeric: tabular-nums; } #slide-title { flex: 1; min-width: 8rem; color: var(--soft); } #prev, #next { padding: .65rem; }
+.entry + .entry { margin-top: 2rem; } .entry > * + * { margin-top: .4rem; }
+footer { padding: 5rem 0 3rem; }
+.links { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; } .links a { padding: .35rem 0; }
+@media (max-width: 720px) {
+  .cards { grid-template-columns: 1fr; }
+  .sp-media { grid-template-columns: 1fr 1fr; gap: .75rem; } .sp-media .sp-photo, .sp-media .sp-video .shot { aspect-ratio: 4 / 5.6; }
+  .sound { left: .5rem; bottom: .5rem; padding: .6rem .7rem; }
+  .build { row-gap: 2.5rem !important; }
+  .gallery figure { grid-column: 1 / -1; }
+  nav { gap: 1.25rem; }
+  .page-hero.shape-banner { aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+:root { --bg: #F7F8F8; --ink: #15181A; --soft: #596066; --tint: #E7EAEB; --btn: #E2E6E8; --link: #B3261E; --r: 2px; --max: 1160px; --hw: 700; --head: "Libre Franklin", "Libre Franklin Variable", system-ui, sans-serif; --text: var(--head); }
+@media (prefers-color-scheme: dark) { :root { --bg: #131617; --ink: #ECEFF0; --soft: #A0A7AB; --tint: #1F2426; --btn: #2B3235; --link: #FF8A80; } }
+body { font-size: 1rem; }
+h1 { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); } h2 { font-size: 1.375rem; } h3 { font-size: 1.125rem; }
+.hero { display: grid; grid-template-columns: 1fr 8.5rem; gap: 2.5rem; padding: clamp(1rem, 3vw, 2.5rem) 0 3rem; } .headshot { width: 8.5rem; } .hero .lede { margin-top: .75rem; } .hero .facts { margin-top: 1.25rem; } .facts div, .specs div { display: flex; gap: .5rem; } .facts dt::after, .specs dt::after { content: ":"; }
+.work-h { margin-bottom: .75rem; }
+/* Rows that expand: the whole bar is clickable */
+.index { display: grid; gap: .5rem; } section > h2 + .index { margin-top: 1rem; }
+details { border-radius: var(--r); }
+summary { list-style: none; display: grid; grid-template-columns: 5.5rem minmax(0, 1.5fr) minmax(0, .8fr) minmax(0, 1.3fr) auto; gap: .25rem 1.25rem; align-items: center; min-height: 4rem; padding: .625rem 1rem .625rem .625rem; background: var(--tint); cursor: pointer; border-radius: var(--r); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+summary.plain { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; padding-left: 1rem; }
+summary::-webkit-details-marker { display: none; }
+@media (hover: hover) and (pointer: fine) { summary:hover { background: var(--btn); } summary:hover .tog { text-decoration: underline; text-underline-offset: .2em; } }
+summary:active { background: var(--btn); }
+.tog { display: inline-flex; align-items: center; justify-content: flex-end; gap: .4rem; min-width: 6.25rem; font-weight: 600; color: var(--link); }
+.tog svg { flex: none; transition: transform 200ms cubic-bezier(.23,1,.32,1); }
+.t-close, details[open] .t-open { display: none; } details[open] .t-close { display: inline; } details[open] .tog svg { transform: rotate(180deg); }
+.thumb { width: 5.5rem; height: 4.125rem; object-fit: cover; border-radius: var(--r); background: var(--btn); } .thumb.whole { object-fit: contain; background: #16181C; } .thumb.none { visibility: hidden; }
+ .open > .rich { max-width: 42em; } .open .slide { width: 100%; border-radius: var(--r); }
+.items { list-style: none; padding: 0 !important; display: flex; flex-wrap: wrap; gap: .35rem 1.75rem; font-weight: 600; } .items li { margin: 0 !important; }
+@supports (interpolate-size: allow-keywords) {
+  html { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; opacity: 0; overflow-y: clip; transition: height 220ms cubic-bezier(.23,1,.32,1), opacity 220ms cubic-bezier(.23,1,.32,1), content-visibility 220ms allow-discrete; }
+  details[open]::details-content { height: auto; opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { details::details-content { transition: none; } }
+}
+@media (max-width: 820px) {
+  summary { grid-template-columns: 5.5rem minmax(0, 1fr); padding: .75rem; } .thumb { grid-row: span 4; align-self: start; } .thumb.none, .kind:empty { display: none; }
+  summary.plain, summary:has(.none) { grid-template-columns: minmax(0, 1fr); padding-left: .875rem; }
+  .tog { justify-content: flex-start; min-width: 0; margin-top: .15rem; } .open { padding: 1.25rem 0 2.5rem; }
+}
+.open { padding: 1.75rem .75rem 3.5rem; } .duo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2rem 2.5rem; align-items: start; } .duo > :only-child { max-width: 42em; } .duo .note { margin-top: .75rem; } .duo .pick { margin-bottom: 1.25rem; } .duo > div > .tools { margin-top: 1rem; } .duo > div:last-child > * + .tools { margin-top: 1rem; }
+.split, .build { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 1rem 3rem; } .build { margin-top: 2.5rem; } .build aside h2 { margin-bottom: .75rem; font-size: 1.125rem; } .build aside .specs div { display: block; margin-top: .6rem; } .build aside .specs dt::after { content: ""; } .split .rich { max-width: 42em; }
+.panel > .wrap.split { margin-top: 4.5rem; } .skill h2 { font-size: 1.125rem; } .panel > .wrap > .skill { margin-top: 2rem; }
+@media (max-width: 820px) { .duo, .split, .build { grid-template-columns: 1fr; } .hero { grid-template-columns: 1fr 5.5rem; gap: 1.25rem; } .hero-text { display: contents; } .hero h1 { align-self: end; } .hero .lede, .hero .facts { grid-column: 1 / -1; margin: 0; } .headshot { width: 5.5rem; grid-column: 2; grid-row: 1; } }
 </style>
-  
 </head>
 <body>
-
-<header>
-  <div class="wrap">
-    <a class="logo" href="#home">Jonah Wolk</a>
-    <nav aria-label="Main">
-      <a href="#home">Home</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <!-- EDIT: put your résumé PDF next to this file and name it resume.pdf -->
-      <a class="resume" href="JWResume.pdf">Resume</a>
-    </nav>
-  </div>
-</header>
-
+{% assign h = site.data.home %}{% assign fs = site.data.featured.speaker %}{% assign ft = site.data.featured.terrarium %}
+<header><div class="wrap"><a class="logo" href="#home">Jonah Wolk</a><nav aria-label="Main"><a href="#home">Home</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="JWResume.pdf">Resume</a></nav></div></header>
 <main>
-
-<!-- ============ HOME TAB ============ -->
-<!-- Wording lives in the _data folder. Edit it at app.pagescms.org instead of here. -->
-{% assign h = site.data.home %}
-<div class="panel" id="panel-home" data-tab="home">
-  <div class="wrap hero">
-    <div>
-      <h1>{{ h.heading }}</h1>
-      <p class="lede">{{ h.intro }}</p>
-      <dl class="facts">
-        {% for f in h.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
-        {% endfor %}
-      </dl>
-    </div>
-    <figure class="headshot">
-      <div class="frame"><img src="{{ h.headshot }}" alt="Jonah Wolk"></div>
-    </figure>
-  </div>
-  <section id="work">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>{{ h.projects_heading }}</h2>
-        <div class="filter" role="group" aria-label="Filter projects">
-          <button type="button" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" data-filter="mech" aria-pressed="false">Mechanical</button>
-          <button type="button" data-filter="audio" aria-pressed="false">Audio</button>
-        </div>
-      </div>
-
-      <!-- ===== FEATURED PROJECT ===== -->
-      {% assign fs = site.data.featured.speaker %}
-      <article class="featured">
-        <!-- photo on the left, vertical demo video on the right -->
-        <div class="featured-media">
-          <div class="shot fit-{{ fs.photo.fit | default: 'crop' }}{% if fs.photo.fit == 'blur' %} sim{% endif %}" data-empty="Photo coming soon"{% if fs.photo.fit == 'blur' %} style="--bg: url('{{ fs.photo.image }}');"{% endif %}><img src="{{ fs.photo.image }}" alt="{{ fs.photo.alt | escape }}" style="object-position: {{ fs.photo.focus_x | default: 50 }}% {{ fs.photo.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')"></div>
-          {% if fs.video and fs.video != '' %}
-          <div class="shot vid vidwrap">
-            <video id="demoVid" src="{{ fs.video }}"{% if fs.video_poster and fs.video_poster != '' %} poster="{{ fs.video_poster }}"{% endif %} autoplay muted loop playsinline preload="auto"></video>
-            {% if fs.video_label and fs.video_label != '' %}<span class="vid-label">{{ fs.video_label }}</span>{% endif %}
-            {% if fs.sound_button %}<button class="sound-btn" id="soundBtn" type="button">🔊 Tap to hear it</button>{% endif %}
-          </div>
-          {% endif %}
-        </div>
-        <div class="featured-body">
-          <span class="eyebrow-tag">Featured</span>{% if fs.status and fs.status != '' %}<span class="tag status">{{ fs.status }}</span>{% endif %}
-          <h3>{{ fs.title }}</h3>
-          <p class="when">{{ fs.when }}</p>
-          <p>{{ fs.description }}</p>
-          <dl class="specs">
-              {% for s in fs.specs %}<div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>{% endfor %}
-            </dl>
-          {% if fs.caption and fs.caption != '' %}<p class="media-caption">{{ fs.caption }}</p>{% endif %}
-          <a class="btn-primary" href="#speaker-build" style="margin-top:1rem">See the full build →</a>
-        </div>
-      </article>
-
-      <!-- ===== FEATURED: TERRARIUM CONTROLLER ===== -->
-      <!-- Revisions and supporting parts come from _data/featured.yml. The first revision in the list shows by default. -->
-      {% assign ft = site.data.featured.terrarium %}
-      <article class="featured" id="terrarium">
-        <div class="rev-media">
-          {% for r in ft.revisions %}
-          <div class="shot shape-landscape fit-{{ r.picture.fit | default: 'crop' }}{% if r.picture.fit == 'blur' %} sim{% endif %}" data-empty="Render coming soon" data-rev-group="main" data-rev="{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}{% if r.picture.fit == 'blur' %} style="--bg: url('{{ r.picture.image }}');"{% endif %}><img src="{{ r.picture.image }}" alt="{{ r.picture.alt | escape }}" style="object-position: {{ r.picture.focus_x | default: 50 }}% {{ r.picture.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')"></div>
-          {% endfor %}
-
-          {% if ft.parts.size > 0 %}
-          <!-- supporting parts, shown smaller under the main render -->
-          <div class="side-parts">
-            {% for part in ft.parts %}{% assign pi = forloop.index %}
-            <figure>
-              {% for v in part.versions %}
-              <div class="shot shape-landscape fit-{{ v.fit | default: 'crop' }}{% if v.fit == 'blur' %} sim{% endif %}" data-empty="Render coming soon" data-rev-group="part{{ pi }}" data-rev="{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}{% if v.fit == 'blur' %} style="--bg: url('{{ v.image }}');"{% endif %}><img src="{{ v.image }}" alt="{{ v.alt | escape }}" loading="lazy" style="object-position: {{ v.focus_x | default: 50 }}% {{ v.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')"></div>
-              {% endfor %}
-              <figcaption>
-                {% if part.versions.size > 1 %}
-                <span class="cap-head"><b>{{ part.title }}</b>
-                  <select class="mini-rev" data-revs="part{{ pi }}" aria-label="Choose a version of {{ part.title | escape }}">
-                    {% for v in part.versions %}<option value="{{ forloop.index }}"{% if forloop.first %} selected{% endif %}>{{ v.label }}</option>{% endfor %}
-                  </select>
-                </span>
-                {% else %}<b>{{ part.title }}</b>{% endif %}
-                {{ part.caption }}
-              </figcaption>
-            </figure>
-            {% endfor %}
-          </div>
-          {% endif %}
-        </div>
-        <div class="featured-body">
-          <span class="eyebrow-tag">Featured</span>{% if ft.status and ft.status != '' %}<span class="tag status">{{ ft.status }}</span>{% endif %}
-          <h3>{{ ft.title }}</h3>
-          <p class="when">{{ ft.when }}</p>
-          {% if ft.revisions.size > 1 %}
-          <label class="rev-pick">Revision
-            <select data-revs="main" aria-label="Choose a revision">
-              {% for r in ft.revisions %}<option value="{{ forloop.index }}"{% if forloop.first %} selected{% endif %}>{{ r.label }}</option>{% endfor %}
-            </select>
-          </label>
-          {% endif %}
-
-          {% for r in ft.revisions %}
-          <div class="rev" data-rev-group="main" data-rev="{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}>
-            {{ r.body }}
-            <dl class="specs">
-              {% for s in r.specs %}<div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>{% endfor %}
-            </dl>
-            {% if r.build_button %}<a class="btn-primary" href="#terrarium-build" style="margin-bottom:1.25rem">See the full build →</a>{% endif %}
-          </div>
-          {% endfor %}
-          {% if ft.tools and ft.tools != '' %}<p class="tools" style="margin:0"><span>Tools:</span> {{ ft.tools }}</p>{% endif %}
-        </div>
-      </article>
-
-      <div class="projects">
-        {% for p in site.data.projects %}
-        <article class="project" data-cat="{{ p.categories | join: ' ' }}">
-          {% if p.picture.image and p.picture.image != '' %}<div class="shot shape-{{ p.picture.shape | default: 'landscape' }} fit-{{ p.picture.fit | default: 'crop' }}{% if p.picture.fit == 'blur' %} sim{% endif %}" data-empty="Photo coming soon"{% if p.picture.fit == 'blur' %} style="--bg: url('{{ p.picture.image }}');"{% endif %}>{% if p.picture.video and p.picture.video != '' %}<video src="{{ p.picture.video }}" autoplay muted loop playsinline preload="auto" aria-label="{{ p.picture.alt | escape }}" style="object-position: {{ p.picture.focus_x | default: 50 }}% {{ p.picture.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')"></video>{% else %}<img src="{{ p.picture.image }}" alt="{{ p.picture.alt | escape }}" loading="lazy" style="object-position: {{ p.picture.focus_x | default: 50 }}% {{ p.picture.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')">{% endif %}</div>{% endif %}
-          <div class="tags">{% for c in p.categories %}<span class="tag">{% if c == 'mech' %}Mechanical{% elsif c == 'audio' %}Audio{% endif %}</span>{% endfor %}{% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}{% if p.status and p.status != '' %}<span class="tag status">{{ p.status }}</span>{% endif %}</div>
-          <h3>{{ p.title }}</h3>
-          <p class="when">{{ p.when }}</p>
-          {{ p.body }}
-          {% if p.tools and p.tools != '' %}<p class="tools"><span>Tools:</span> {{ p.tools }}</p>{% endif %}
-        </article>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-
-  <section id="about" class="about">
-    <div class="wrap">
-      <h2 style="margin-bottom:2rem">{{ h.about_heading }}</h2>
-      {{ h.about }}
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <h2 style="margin-bottom:1.25rem">{{ h.contact_heading }}</h2>
-      <p>{{ h.contact_text }}</p>
-      <a class="email" href="mailto:{{ h.email }}">{{ h.email }}</a>
-      <ul class="links">
-        {% for l in h.links %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>
-        {% endfor %}
-      </ul>
-    </div>
-  </section>
-</div>
-
-<!-- ============ SPEAKER BUILD (in-depth) ============ -->
-<div class="panel" id="panel-speaker" data-tab="speaker-build" hidden>
-  {% assign b = site.data.speaker_build %}
-  <div class="wrap page-head">
-    <a class="back" href="#work">← Back to projects</a>
-    <h1>{{ b.title }}</h1>
-    <p>{{ b.subtitle }}</p>
-  </div>
-
-  <div class="wrap">
-    {% if b.hero.image and b.hero.image != '' %}<div class="shot shape-{{ b.hero.shape | default: 'landscape' }} fit-{{ b.hero.fit | default: 'crop' }}{% if b.hero.fit == 'blur' %} sim{% endif %}" data-empty="Photo coming soon"{% if b.hero.fit == 'blur' %} style="--bg: url('{{ b.hero.image }}');"{% endif %}>{% if b.hero.video and b.hero.video != '' %}<video src="{{ b.hero.video }}" autoplay muted loop playsinline preload="auto" aria-label="{{ b.hero.alt | escape }}" style="object-position: {{ b.hero.focus_x | default: 50 }}% {{ b.hero.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')"></video>{% else %}<img src="{{ b.hero.image }}" alt="{{ b.hero.alt | escape }}" style="object-position: {{ b.hero.focus_x | default: 50 }}% {{ b.hero.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')">{% endif %}</div>{% endif %}
-
-    <div class="build-grid">
-      <div>
-        {% for sec in b.sections %}
-        <section>
-          <h2>{{ sec.heading }}</h2>
-          {{ sec.body }}
-        </section>
-        {% endfor %}
-
-        {% if b.gallery.size > 0 %}
-        <section>
-          <h2>{{ b.gallery_heading }}</h2>
-          <div class="gallery">
-            {% for g in b.gallery %}{% assign has_media = false %}{% if g.image and g.image != '' %}{% assign has_media = true %}{% endif %}{% if g.video and g.video != '' %}{% assign has_media = true %}{% endif %}{% if has_media %}
-            <figure class="size-{{ g.size | default: 'half' }}">
-              <div class="shot shape-{{ g.shape | default: 'landscape' }} fit-{{ g.fit | default: 'crop' }}{% if g.fit == 'blur' %} sim{% endif %}" data-empty="Photo coming soon"{% if g.fit == 'blur' %} style="--bg: url('{{ g.image }}');"{% endif %}>{% if g.video and g.video != '' %}<video src="{{ g.video }}" autoplay muted loop playsinline preload="auto" aria-label="{{ g.alt | escape }}" style="object-position: {{ g.focus_x | default: 50 }}% {{ g.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')"></video>{% else %}<img src="{{ g.image }}" alt="{{ g.alt | escape }}" loading="lazy" style="object-position: {{ g.focus_x | default: 50 }}% {{ g.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')">{% endif %}</div>
-              {% assign has_cap = false %}{% if g.title and g.title != '' %}{% assign has_cap = true %}{% endif %}{% if g.caption and g.caption != '' %}{% assign has_cap = true %}{% endif %}{% if has_cap %}<figcaption>{% if g.title and g.title != '' %}<b>{{ g.title }}</b>{% endif %}{{ g.caption }}</figcaption>{% endif %}
-            </figure>
-            {% endif %}{% endfor %}
-          </div>
-        </section>
-        {% endif %}
-      </div>
-
-      <aside class="spec-card">
-        <h3>Specs</h3>
-        <dl>
-          {% for s in b.specs %}<dt>{{ s.label }}</dt><dd>{{ s.value }}</dd>
-          {% endfor %}
-        </dl>
-      </aside>
-    </div>
-  </div>
-</div>
-
-<!-- ============ TERRARIUM BUILD (in-depth) ============ -->
-<div class="panel" id="panel-terrarium" data-tab="terrarium-build" hidden>
-  {% assign b = site.data.terrarium_build %}
-  <div class="wrap page-head">
-    <a class="back" href="#terrarium">← Back to projects</a>
-    <h1>{{ b.title }}</h1>
-    <p>{{ b.subtitle }}</p>
-  </div>
-
-  <div class="wrap">
-    {% if b.hero.image and b.hero.image != '' %}<div class="shot shape-{{ b.hero.shape | default: 'landscape' }} fit-{{ b.hero.fit | default: 'crop' }}{% if b.hero.fit == 'blur' %} sim{% endif %}" data-empty="Photo coming soon"{% if b.hero.fit == 'blur' %} style="--bg: url('{{ b.hero.image }}');"{% endif %}>{% if b.hero.video and b.hero.video != '' %}<video src="{{ b.hero.video }}" autoplay muted loop playsinline preload="auto" aria-label="{{ b.hero.alt | escape }}" style="object-position: {{ b.hero.focus_x | default: 50 }}% {{ b.hero.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')"></video>{% else %}<img src="{{ b.hero.image }}" alt="{{ b.hero.alt | escape }}" style="object-position: {{ b.hero.focus_x | default: 50 }}% {{ b.hero.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')">{% endif %}</div>{% endif %}
-
-    <div class="build-grid">
-      <div>
-        {% for sec in b.sections %}
-        <section>
-          <h2>{{ sec.heading }}</h2>
-          {{ sec.body }}
-        </section>
-        {% endfor %}
-
-        {% if b.gallery.size > 0 %}
-        <section>
-          <h2>{{ b.gallery_heading }}</h2>
-          <div class="gallery">
-            {% for g in b.gallery %}{% assign has_media = false %}{% if g.image and g.image != '' %}{% assign has_media = true %}{% endif %}{% if g.video and g.video != '' %}{% assign has_media = true %}{% endif %}{% if has_media %}
-            <figure class="size-{{ g.size | default: 'half' }}">
-              <div class="shot shape-{{ g.shape | default: 'landscape' }} fit-{{ g.fit | default: 'crop' }}{% if g.fit == 'blur' %} sim{% endif %}" data-empty="Photo coming soon"{% if g.fit == 'blur' %} style="--bg: url('{{ g.image }}');"{% endif %}>{% if g.video and g.video != '' %}<video src="{{ g.video }}" autoplay muted loop playsinline preload="auto" aria-label="{{ g.alt | escape }}" style="object-position: {{ g.focus_x | default: 50 }}% {{ g.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')"></video>{% else %}<img src="{{ g.image }}" alt="{{ g.alt | escape }}" loading="lazy" style="object-position: {{ g.focus_x | default: 50 }}% {{ g.focus_y | default: 50 }}%;" onerror="this.parentElement.classList.add('empty')">{% endif %}</div>
-              {% assign has_cap = false %}{% if g.title and g.title != '' %}{% assign has_cap = true %}{% endif %}{% if g.caption and g.caption != '' %}{% assign has_cap = true %}{% endif %}{% if has_cap %}<figcaption>{% if g.title and g.title != '' %}<b>{{ g.title }}</b>{% endif %}{{ g.caption }}</figcaption>{% endif %}
-            </figure>
-            {% endif %}{% endfor %}
-          </div>
-        </section>
-        {% endif %}
-      </div>
-
-      <aside class="spec-card">
-        <h3>Specs</h3>
-        <dl>
-          {% for s in b.specs %}<dt>{{ s.label }}</dt><dd>{{ s.value }}</dd>
-          {% endfor %}
-        </dl>
-      </aside>
-    </div>
-  </div>
-</div>
-
-<!-- ============ EXPERIENCE TAB ============ -->
-{% assign e = site.data.experience %}
-<div class="panel" id="panel-experience" data-tab="experience" hidden>
-  <div class="wrap page-head">
-    <h1>Experience</h1>
-    <p>{{ e.subtitle }}</p>
-  </div>
-
-  <div class="wrap">
-    <article class="job">
-      <div class="job-top">
-        <h2>{{ e.job_title }}</h2>
-        <span class="when">{{ e.job_when }}</span>
-      </div>
-      <p>{{ e.job_summary }}</p>
-      {{ e.job_bullets }}
-
-      <h3 class="small">Lines I worked on</h3>
-      <div class="lines">
-        {% for l in e.lines %}
-        <div class="line-card">
-          {% if l.image and l.image != '' %}<div class="thumb"><img src="{{ l.image }}" alt="{{ l.alt | escape }}" loading="lazy"></div>{% endif %}
-          <h4>{{ l.name }}</h4>
-          <p class="spec">{{ l.detail }}</p>
-          <p>{{ l.description }}</p>
-        </div>
-        {% endfor %}
-      </div>
-
-      <h3 class="small">Tools I used</h3>
-      <ul class="chips" style="margin-bottom:0">
-        {% for t in e.job_tools %}<li>{{ t }}</li>{% endfor %}
-      </ul>
-    </article>
-  </div>
-
-  <section style="border-top:0">
-    <div class="wrap deck">
-      <details class="deck-details">
-      <summary>Full end-of-co-op presentation (22 slides)</summary>
-      <div class="deck-head">
-        <div>
-          <h2>End-of-co-op presentation</h2>
-          <p>{{ e.deck_intro }}</p>
-        </div>
-        <a class="icon-btn" href="wsp-coop-presentation.pdf" download>Download PDF</a>
-      </div>
-      <div class="deck-body">
-      <div class="stage" id="stage" tabindex="0" role="region" aria-roledescription="slideshow" aria-label="End-of-co-op presentation">
-        <img id="slide-img" src="slides/slide-01.jpg" alt="">
-        <button class="nav-btn prev" id="prev" aria-label="Previous slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-        <button class="nav-btn next" id="next" aria-label="Next slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-      </div>
-      <div class="progress"><span id="progress"></span></div>
-      <div class="bar">
-        <span class="count" id="count" aria-live="polite">1 / 22</span>
-        <span class="slide-title" id="slide-title"></span>
-        <button class="icon-btn" id="fs">Full screen</button>
-      </div>
-      <div class="thumbs" id="thumbs" aria-label="Slide thumbnails"></div>
-      </div>
-      </details>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2 style="margin-bottom:1.5rem">Leadership and other work</h2>
-      <div class="lines more-roles">
-        {% for r in e.roles %}
-        <div class="line-card">
-          <h4>{{ r.title }}</h4>
-          <p class="spec">{{ r.detail }}</p>
-          <p>{{ r.description }}</p>
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap two-col">
-      <div class="entry">
-        <h2 style="margin-bottom:2rem">{{ e.education_heading }}</h2>
-        {% for s in e.education %}
-        <h3{% unless forloop.first %} style="margin-top:1.5rem"{% endunless %}>{{ s.school }}</h3>
-        <p class="when">{{ s.when }}</p>
-        {% if s.text and s.text != '' %}<p>{{ s.text }}</p>{% endif %}
-        {% for d in s.details %}<p><span class="label">{{ d.label }}:</span> {{ d.value }}</p>
-        {% endfor %}{% endfor %}
-      </div>
-      <div class="entry">
-        <h2 style="margin-bottom:2rem">{{ e.before_heading }}</h2>
-        {% for s in e.before %}
-        <h3{% unless forloop.first %} style="margin-top:1.5rem"{% endunless %}>{{ s.school }}</h3>
-        <p class="when">{{ s.when }}</p>
-        {% if s.text and s.text != '' %}<p>{{ s.text }}</p>{% endif %}
-        {% for d in s.details %}<p><span class="label">{{ d.label }}:</span> {{ d.value }}</p>
-        {% endfor %}{% endfor %}
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- ============ SKILLS TAB ============ -->
-<div class="panel" id="panel-skills" data-tab="skills" hidden>
-  <div class="wrap page-head">
-    <h1>Skills</h1>
-    <p>Hover over or tap a category to see what’s in it.</p>
-  </div>
-  <div class="wrap explorer" style="padding-bottom: clamp(3rem, 8vw, 5.5rem)">
-    <div class="cats" role="tablist" aria-label="Skill categories" id="cats"></div>
-    <div class="reveal" role="tabpanel" id="reveal" aria-live="polite"></div>
-  </div>
-</div>
-
+<div class="panel" data-tab="home" id="panel-home"><div class="wrap hero"><div class="hero-text"><h1>{{ h.heading }}</h1><p class="lede">{{ h.intro }}</p><dl class="facts">{% for f in h.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}</dl></div>
+<img class="headshot" src="{{ h.headshot }}" alt="Jonah Wolk"></div>
+<div class="wrap" id="work"><h2 class="work-h">{{ h.projects_heading }}</h2><div class="index">{% comment %} Projects ticked "Open when the site loads" in Pages CMS (the first two) are listed first and start open. {% endcomment %}
+{% assign picked = 0 %}{% assign s_open = false %}{% assign t_open = false %}{% assign p_open = "," %}
+{% if fs.open_on_load %}{% assign s_open = true %}{% assign picked = picked | plus: 1 %}{% endif %}
+{% if ft.open_on_load %}{% assign t_open = true %}{% assign picked = picked | plus: 1 %}{% endif %}
+{% for p in site.data.projects %}{% if p.open_on_load %}{% if picked < 2 %}{% assign picked = picked | plus: 1 %}{% assign p_open = p_open | append: forloop.index0 | append: "," %}{% endif %}{% endif %}{% endfor %}
+{% for pass in (1..2) %}{% if pass == 1 %}{% assign want = true %}{% else %}{% assign want = false %}{% endif %}
+{% if s_open == want %}<details id="speaker"{% if want %} open{% endif %}><summary><img class="thumb" data-thumb="{{ fs.photo.image }}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><h3>{{ fs.title }}</h3><span class="kind"></span><span class="when">{{ fs.when }}{% if fs.status and fs.status != '' %}, {{ fs.status }}{% endif %}</span><span class="tog" aria-hidden="true"><span class="t-open">Expand</span><span class="t-close">Collapse</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="open"><div class="duo"><div><div class="sp-media"><div class="shot sp-photo shape-{{ fs.photo.shape | default: 'landscape' }} fit-{{ fs.photo.fit | default: 'crop' }}" data-empty="Photo coming soon"{% if fs.photo.fit == 'blur' %} style="--bg: url('{{ fs.photo.image }}')"{% endif %}>{% if fs.photo.video and fs.photo.video != '' %}<video src="{{ fs.photo.video }}" autoplay muted loop playsinline aria-label="{{ fs.photo.alt | escape }}" style="object-position: {{ fs.photo.focus_x | default: 50 }}% {{ fs.photo.focus_y | default: 50 }}%"></video>{% else %}<img src="{{ fs.photo.image }}" alt="{{ fs.photo.alt | escape }}" style="object-position: {{ fs.photo.focus_x | default: 50 }}% {{ fs.photo.focus_y | default: 50 }}%" onerror="this.parentElement.classList.add('empty')">{% endif %}</div>{% if fs.video and fs.video != '' %}
+  <figure class="sp-video"><div class="shot">
+    <video class="demo" src="{{ fs.video }}"{% if fs.video_poster and fs.video_poster != '' %} poster="{{ fs.video_poster }}"{% endif %} autoplay muted loop playsinline aria-label="{{ fs.video_label | escape }}"></video>
+    {% if fs.sound_button %}<button class="sound" type="button">Tap to hear it</button>{% endif %}</div>
+    {% if fs.video_label and fs.video_label != '' %}<figcaption>{{ fs.video_label }}</figcaption>{% endif %}</figure>{% endif %}</div>{% if fs.caption and fs.caption != '' %}<p class="note">{{ fs.caption }}</p>{% endif %}</div><div class="rich"><p>{{ fs.description }}</p><dl class="specs">{% for s in fs.specs %}<div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>{% endfor %}</dl><p><a class="go" href="#speaker-build">See the full build</a></p></div></div></div></details>
+{% endif %}
+{% if t_open == want %}<details id="terrarium"{% if want %} open{% endif %}><summary><img class="thumb" data-thumb="{{ ft.revisions[0].picture.image }}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><h3>{{ ft.title }}</h3><span class="kind"></span><span class="when">{{ ft.when }}{% if ft.status and ft.status != '' %}, {{ ft.status }}{% endif %}</span><span class="tog" aria-hidden="true"><span class="t-open">Expand</span><span class="t-close">Collapse</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="open"><div class="duo"><div>{% for r in ft.revisions %}<div class="shot render shape-{{ r.picture.shape | default: 'landscape' }} fit-{{ r.picture.fit | default: 'crop' }}" data-empty="Render coming soon" data-rev-group="main" data-rev="{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}{% if r.picture.fit == 'blur' %} style="--bg: url('{{ r.picture.image }}')"{% endif %}>{% if r.picture.video and r.picture.video != '' %}<video src="{{ r.picture.video }}" autoplay muted loop playsinline aria-label="{{ r.picture.alt | escape }}" style="object-position: {{ r.picture.focus_x | default: 50 }}% {{ r.picture.focus_y | default: 50 }}%"></video>{% else %}<img src="{{ r.picture.image }}" alt="{{ r.picture.alt | escape }}" loading="lazy" style="object-position: {{ r.picture.focus_x | default: 50 }}% {{ r.picture.focus_y | default: 50 }}%" onerror="this.parentElement.classList.add('empty')">{% endif %}</div>{% endfor %}{% if ft.parts.size > 0 %}<div class="parts">{% for part in ft.parts %}{% assign pi = forloop.index %}<figure>
+  {% for v in part.versions %}<div class="shot shape-{{ v.shape | default: 'landscape' }} fit-{{ v.fit | default: 'crop' }}" data-empty="Render coming soon" data-rev-group="part{{ pi }}" data-rev="{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}{% if v.fit == 'blur' %} style="--bg: url('{{ v.image }}')"{% endif %}>{% if v.video and v.video != '' %}<video src="{{ v.video }}" autoplay muted loop playsinline aria-label="{{ v.alt | escape }}" style="object-position: {{ v.focus_x | default: 50 }}% {{ v.focus_y | default: 50 }}%"></video>{% else %}<img src="{{ v.image }}" alt="{{ v.alt | escape }}" loading="lazy" style="object-position: {{ v.focus_x | default: 50 }}% {{ v.focus_y | default: 50 }}%" onerror="this.parentElement.classList.add('empty')">{% endif %}</div>{% endfor %}
+  <figcaption><b>{{ part.title }}</b>{% if part.versions.size > 1 %}<select data-revs="part{{ pi }}" aria-label="Choose a version of {{ part.title | escape }}">{% for v in part.versions %}<option value="{{ forloop.index }}">{{ v.label }}</option>{% endfor %}</select>{% endif %}
+  <span>{{ part.caption }}</span></figcaption></figure>{% endfor %}</div>{% endif %}</div><div>{% if ft.revisions.size > 1 %}<label class="pick">Revision <select data-revs="main">{% for r in ft.revisions %}<option value="{{ forloop.index }}">{{ r.label }}</option>{% endfor %}</select></label>{% endif %}{% for r in ft.revisions %}<div class="rich" data-rev-group="main" data-rev="{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}>{{ r.body }}<dl class="specs">{% for s in r.specs %}<div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>{% endfor %}</dl>{% if r.build_button %}<p><a class="go" href="#terrarium-build">See the full build</a></p>{% endif %}</div>{% endfor %}{% if ft.tools and ft.tools != '' %}<p class="tools"><span>Tools:</span> {{ ft.tools }}</p>{% endif %}</div></div></div></details>
+{% endif %}
+{% for p in site.data.projects %}{% assign key = "," | append: forloop.index0 | append: "," %}{% assign is_open = false %}{% if p_open contains key %}{% assign is_open = true %}{% endif %}
+{% if is_open == want %}<details{% if want %} open{% endif %}><summary>{% if p.picture.image and p.picture.image != '' %}<img class="thumb{% if p.picture.shape == 'natural' %} whole{% endif %}" data-thumb="{{ p.picture.image }}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">{% else %}<span class="thumb none"></span>{% endif %}<h3>{{ p.title }}</h3><span class="kind">{% for c in p.categories %}{% unless forloop.first %}, {% endunless %}{% if c == 'mech' %}Mechanical{% elsif c == 'audio' %}Audio{% endif %}{% endfor %}{% for t in p.tags %}, {{ t }}{% endfor %}</span><span class="when">{{ p.when }}{% if p.status and p.status != '' %}, {{ p.status }}{% endif %}</span><span class="tog" aria-hidden="true"><span class="t-open">Expand</span><span class="t-close">Collapse</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="open"><div class="duo">{% if p.picture.image and p.picture.image != '' %}<div><div class="shot shape-{{ p.picture.shape | default: 'landscape' }} fit-{{ p.picture.fit | default: 'crop' }}" data-empty="Photo coming soon"{% if p.picture.fit == 'blur' %} style="--bg: url('{{ p.picture.image }}')"{% endif %}>{% if p.picture.video and p.picture.video != '' %}<video src="{{ p.picture.video }}" autoplay muted loop playsinline aria-label="{{ p.picture.alt | escape }}" style="object-position: {{ p.picture.focus_x | default: 50 }}% {{ p.picture.focus_y | default: 50 }}%"></video>{% else %}<img src="{{ p.picture.image }}" alt="{{ p.picture.alt | escape }}" loading="lazy" style="object-position: {{ p.picture.focus_x | default: 50 }}% {{ p.picture.focus_y | default: 50 }}%" onerror="this.parentElement.classList.add('empty')">{% endif %}</div></div>{% endif %}<div class="rich">{{ p.body }}{% if p.tools and p.tools != '' %}<p class="tools"><span>Tools:</span> {{ p.tools }}</p>{% endif %}</div></div></div></details>
+{% endif %}{% endfor %}{% endfor %}</div></div><section class="wrap split" id="about"><h2>{{ h.about_heading }}</h2><div class="rich">{{ h.about }}</div></section>
+<section class="wrap split" id="contact"><h2>{{ h.contact_heading }}</h2><div class="rich"><p>{{ h.contact_text }}</p>
+<p class="links"><a href="mailto:{{ h.email }}">{{ h.email }}</a>{% for l in h.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p></div></section></div>
+<div class="panel" data-tab="speaker-build" id="panel-speaker-build" hidden>{% assign b = site.data.speaker_build %}
+<div class="wrap page-head"><p><a class="back" href="#speaker">Back to projects</a></p><h1>{{ b.title }}</h1><p class="lede">{{ b.subtitle }}</p></div>
+<div class="wrap">{% if b.hero.image and b.hero.image != '' %}<div class="shot page-hero shape-{{ b.hero.shape | default: 'landscape' }} fit-{{ b.hero.fit | default: 'crop' }}" data-empty="Photo coming soon"{% if b.hero.fit == 'blur' %} style="--bg: url('{{ b.hero.image }}')"{% endif %}>{% if b.hero.video and b.hero.video != '' %}<video src="{{ b.hero.video }}" autoplay muted loop playsinline aria-label="{{ b.hero.alt | escape }}" style="object-position: {{ b.hero.focus_x | default: 50 }}% {{ b.hero.focus_y | default: 50 }}%"></video>{% else %}<img src="{{ b.hero.image }}" alt="{{ b.hero.alt | escape }}" style="object-position: {{ b.hero.focus_x | default: 50 }}% {{ b.hero.focus_y | default: 50 }}%" onerror="this.parentElement.classList.add('empty')">{% endif %}</div>{% endif %}
+<div class="build"><aside><h2>Specs</h2><dl class="specs">{% for s in b.specs %}<div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>{% endfor %}</dl></aside><div class="rich">
+{% for sec in b.sections %}<section><h2>{{ sec.heading }}</h2>{{ sec.body }}</section>{% endfor %}</div></div>
+{% if b.gallery.size > 0 %}<section class="gal-wrap"><h2>{{ b.gallery_heading }}</h2><div class="gallery">
+{% for g in b.gallery %}{% assign m = false %}{% if g.image and g.image != '' %}{% assign m = true %}{% endif %}{% if g.video and g.video != '' %}{% assign m = true %}{% endif %}{% if m %}<figure class="size-{{ g.size | default: 'half' }}"><div class="shot shape-{{ g.shape | default: 'landscape' }} fit-{{ g.fit | default: 'crop' }}" data-empty="Photo coming soon"{% if g.fit == 'blur' %} style="--bg: url('{{ g.image }}')"{% endif %}>{% if g.video and g.video != '' %}<video src="{{ g.video }}" autoplay muted loop playsinline aria-label="{{ g.alt | escape }}" style="object-position: {{ g.focus_x | default: 50 }}% {{ g.focus_y | default: 50 }}%"></video>{% else %}<img src="{{ g.image }}" alt="{{ g.alt | escape }}" loading="lazy" style="object-position: {{ g.focus_x | default: 50 }}% {{ g.focus_y | default: 50 }}%" onerror="this.parentElement.classList.add('empty')">{% endif %}</div><figcaption>{% if g.title and g.title != '' %}<b>{{ g.title }}</b> {% endif %}{{ g.caption }}</figcaption></figure>{% endif %}{% endfor %}</div></section>{% endif %}</div></div>
+<div class="panel" data-tab="terrarium-build" id="panel-terrarium-build" hidden>{% assign b = site.data.terrarium_build %}
+<div class="wrap page-head"><p><a class="back" href="#terrarium">Back to projects</a></p><h1>{{ b.title }}</h1><p class="lede">{{ b.subtitle }}</p></div>
+<div class="wrap">{% if b.hero.image and b.hero.image != '' %}<div class="shot page-hero shape-{{ b.hero.shape | default: 'landscape' }} fit-{{ b.hero.fit | default: 'crop' }}" data-empty="Photo coming soon"{% if b.hero.fit == 'blur' %} style="--bg: url('{{ b.hero.image }}')"{% endif %}>{% if b.hero.video and b.hero.video != '' %}<video src="{{ b.hero.video }}" autoplay muted loop playsinline aria-label="{{ b.hero.alt | escape }}" style="object-position: {{ b.hero.focus_x | default: 50 }}% {{ b.hero.focus_y | default: 50 }}%"></video>{% else %}<img src="{{ b.hero.image }}" alt="{{ b.hero.alt | escape }}" style="object-position: {{ b.hero.focus_x | default: 50 }}% {{ b.hero.focus_y | default: 50 }}%" onerror="this.parentElement.classList.add('empty')">{% endif %}</div>{% endif %}
+<div class="build"><aside><h2>Specs</h2><dl class="specs">{% for s in b.specs %}<div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>{% endfor %}</dl></aside><div class="rich">
+{% for sec in b.sections %}<section><h2>{{ sec.heading }}</h2>{{ sec.body }}</section>{% endfor %}</div></div>
+{% if b.gallery.size > 0 %}<section class="gal-wrap"><h2>{{ b.gallery_heading }}</h2><div class="gallery">
+{% for g in b.gallery %}{% assign m = false %}{% if g.image and g.image != '' %}{% assign m = true %}{% endif %}{% if g.video and g.video != '' %}{% assign m = true %}{% endif %}{% if m %}<figure class="size-{{ g.size | default: 'half' }}"><div class="shot shape-{{ g.shape | default: 'landscape' }} fit-{{ g.fit | default: 'crop' }}" data-empty="Photo coming soon"{% if g.fit == 'blur' %} style="--bg: url('{{ g.image }}')"{% endif %}>{% if g.video and g.video != '' %}<video src="{{ g.video }}" autoplay muted loop playsinline aria-label="{{ g.alt | escape }}" style="object-position: {{ g.focus_x | default: 50 }}% {{ g.focus_y | default: 50 }}%"></video>{% else %}<img src="{{ g.image }}" alt="{{ g.alt | escape }}" loading="lazy" style="object-position: {{ g.focus_x | default: 50 }}% {{ g.focus_y | default: 50 }}%" onerror="this.parentElement.classList.add('empty')">{% endif %}</div><figcaption>{% if g.title and g.title != '' %}<b>{{ g.title }}</b> {% endif %}{{ g.caption }}</figcaption></figure>{% endif %}{% endfor %}</div></section>{% endif %}</div></div>
+<div class="panel" data-tab="experience" id="panel-experience" hidden>{% assign e = site.data.experience %}
+<div class="wrap page-head"><h1>Experience</h1><p class="lede">{{ e.subtitle }}</p></div>
+<div class="wrap"><section><div class="index"><details open><summary class="plain"><h3>{{ e.job_title }}</h3><span class="when">{{ e.job_when }}</span><span class="tog" aria-hidden="true"><span class="t-open">Expand</span><span class="t-close">Collapse</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="open"><div class="rich"><p>{{ e.job_summary }}</p>{{ e.job_bullets }}<p><b>Tools I used:</b> {{ e.job_tools | join: ", " }}</p></div></div></details>
+<details><summary class="plain"><h3>End-of-co-op presentation</h3><span class="when">22 slides</span><span class="tog" aria-hidden="true"><span class="t-open">Expand</span><span class="t-close">Collapse</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="open"><div class="deck"><div class="deck-head"><p>{{ e.deck_intro }}</p><a href="wsp-coop-presentation.pdf" download>Download PDF</a></div><div class="stage" id="stage" tabindex="0" role="region" aria-roledescription="slideshow" aria-label="End-of-co-op presentation"><img id="slide-img" src="slides/slide-01.jpg" alt=""></div>
+ <div class="bar"><button id="prev" type="button" aria-label="Previous slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button id="next" type="button" aria-label="Next slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span id="count" aria-live="polite">1 / 22</span><span id="slide-title"></span><button id="fs" type="button">Full screen</button></div></div></div></details>
+</div></section>
+<section><h2>Lines I worked on</h2><div class="index">{% for l in e.lines %}<details><summary class="plain"><h3>{{ l.name }}</h3><span class="when">{{ l.detail }}</span><span class="tog" aria-hidden="true"><span class="t-open">Expand</span><span class="t-close">Collapse</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="open"><div class="duo">{% if l.image and l.image != '' %}<div><img class="slide" src="{{ l.image }}" alt="{{ l.alt | escape }}" loading="lazy"></div>{% endif %}<div class="rich"><p>{{ l.description }}</p></div></div></div></details>
+{% endfor %}</div></section>
+<section><h2>Leadership and other work</h2><div class="index">{% for r in e.roles %}<details><summary class="plain"><h3>{{ r.title }}</h3><span class="when">{{ r.detail }}</span><span class="tog" aria-hidden="true"><span class="t-open">Expand</span><span class="t-close">Collapse</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="open"><div class="rich"><p>{{ r.description }}</p></div></div></details>
+{% endfor %}</div></section>
+<section><h2>{{ e.education_heading }}</h2><div class="index">{% for s in e.education %}<details><summary class="plain"><h3>{{ s.school }}</h3><span class="when">{{ s.when }}</span><span class="tog" aria-hidden="true"><span class="t-open">Expand</span><span class="t-close">Collapse</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="open"><div class="rich">{% if s.text and s.text != '' %}<p>{{ s.text }}</p>{% endif %}{% for d in s.details %}<p><b>{{ d.label }}:</b> {{ d.value }}</p>{% endfor %}</div></div></details>
+{% endfor %}</div></section>
+<section><h2>{{ e.before_heading }}</h2><div class="index">{% for s in e.before %}<details><summary class="plain"><h3>{{ s.school }}</h3><span class="when">{{ s.when }}</span><span class="tog" aria-hidden="true"><span class="t-open">Expand</span><span class="t-close">Collapse</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="open"><div class="rich">{% if s.text and s.text != '' %}<p>{{ s.text }}</p>{% endif %}{% for d in s.details %}<p><b>{{ d.label }}:</b> {{ d.value }}</p>{% endfor %}</div></div></details>
+{% endfor %}</div></section></div></div>
+<div class="panel" data-tab="skills" id="panel-skills" hidden>
+<div class="wrap page-head"><h1>Skills</h1><p class="lede">Click or tap a category to see what’s in it.</p></div>
+<div class="wrap"><div class="index">{% for c in site.data.skills %}<details{% if forloop.first %} open{% endif %}><summary class="plain"><h3>{{ c.name }}</h3><span class="when">{{ c.blurb }}, {{ c.items.size }} skills</span><span class="tog" aria-hidden="true"><span class="t-open">Expand</span><span class="t-close">Collapse</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+<div class="open"><div class="rich"><ul class="items">{% for s in c.items %}<li>{{ s }}</li>{% endfor %}</ul><p>{{ c.used }}</p></div></div></details>
+{% endfor %}</div></div></div>
 </main>
-
-<footer>
-  <div class="wrap">© <span id="year">2026</span> Jonah Wolk. <a href="mailto:{{ site.data.home.email }}">{{ site.data.home.email }}</a></div>
-</footer>
-
+<footer><div class="wrap">© <span id="year">2026</span> Jonah Wolk. <a href="mailto:{{ site.data.home.email }}">{{ site.data.home.email }}</a></div></footer>
 <script>
-/* Skills: edit them in _data/skills.yml (or Pages CMS) */
-const SKILLS = {{ site.data.skills | jsonify }};
+const $ = id => document.getElementById(id);
+const all = (s, r = document) => [...r.querySelectorAll(s)];
+if ($("year")) $("year").textContent = new Date().getFullYear();
 
-/* ---------- EDIT: slide titles (one per page of the presentation) ---------- */
+/* Tabs */
+const panels = all(".panel"), navLinks = all("nav a[href^='#']");
+function route(id) {
+  let panel = panels.find(p => p.dataset.tab === id), target = null;
+  if (!panel) { target = $(id); panel = (target && target.closest(".panel")) || panels[0]; }
+  panels.forEach(p => p.hidden = p !== panel);
+  navLinks.forEach(a => a.getAttribute("href") === "#" + panel.dataset.tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  if (target && target.tagName === "DETAILS") target.open = true;
+  if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+}
+const fromHash = () => route((location.hash || "#home").slice(1));
+window.onhashchange = window.onpopstate = fromHash;
+all('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const id = a.getAttribute("href").slice(1);
+  route(id);
+  try { history.pushState(null, "", "#" + id); } catch (err) {}
+}));
+
+/* Revision menus: each one switches the elements in its group */
+all("select[data-revs]").forEach(sel => sel.addEventListener("change", () =>
+  all(`[data-rev-group="${sel.dataset.revs}"]`).forEach(el => el.hidden = el.dataset.rev !== sel.value)));
+
+/* Speaker demo: silent preview, one tap restarts it with sound */
+all(".demo").forEach(v => {
+  const b = v.parentElement.querySelector(".sound");
+  if (b) b.addEventListener("click", () => { v.muted = false; v.loop = false; v.controls = true; v.currentTime = 0; v.play(); b.remove(); });
+});
+/* Videos in the build-page galleries stay silent */
+all(".gallery video").forEach(v => v.addEventListener("volumechange", () => { if (!v.muted) v.muted = true; }));
+all(".shot video").forEach(v => v.addEventListener("error", () => v.parentElement.classList.add("empty")));
+
+/* Row thumbnails load after the page itself, since some are large GIFs */
+const loadThumbs = () => all("[data-thumb]").forEach(t => { t.src = t.dataset.thumb; });
+document.readyState === "complete" ? loadThumbs() : window.addEventListener("load", loadThumbs);
+
+/* Slideshow. EDIT: slide titles, one per page of the presentation */
 const SLIDES = ["Title", "My background", "About me", "What led me to WSP", "Experience before WSP",
   "Interactive Energy Sim", "Relevant coursework", "Projects", "AEP", "TTMP: Dyess 3 to Dyess 1",
   "TTMP: Dyess 1 to South Abilene", "What I learned", "Challenges", "Del Sol to Frontera", "National Grid",
   "E5/F6 MFAD", "Takeaways", "Technical skills", "Other skills", "Overall takeaways", "What I enjoyed", "Any questions?"];
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
-/* Tabs */
-const panels = [...document.querySelectorAll(".panel")];
-const navLinks = [...document.querySelectorAll("nav a[href^='#']")];
-function route(forced) {
-  const id = forced || (location.hash || "#home").slice(1);
-  let panel = panels.find(p => p.dataset.tab === id);
-  let target = null;
-  if (!panel) {
-    target = document.getElementById(id);
-    panel = target ? target.closest(".panel") : panels[0];
-  }
-  panels.forEach(p => p.hidden = p !== panel);
-  navLinks.forEach(a => {
-    if (a.getAttribute("href") === "#" + panel.dataset.tab) a.setAttribute("aria-current", "page");
-    else a.removeAttribute("aria-current");
-  });
-  if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
-}
-window.addEventListener("hashchange", () => route());
-window.addEventListener("popstate", () => route());
-/* switch sections on click, so links work even where the address can't change */
-document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
-  const id = a.getAttribute("href").slice(1);
-  if (!id) return;
-  e.preventDefault();
-  route(id);
-  try { history.pushState(null, "", "#" + id); } catch (err) {}
-}));
-route();
-
-/* Project filter */
-const fButtons = document.querySelectorAll(".filter button");
-const projects = document.querySelectorAll(".project");
-fButtons.forEach(btn => btn.addEventListener("click", () => {
-  const f = btn.dataset.filter;
-  fButtons.forEach(b => b.setAttribute("aria-pressed", b === btn));
-  projects.forEach(p => { p.hidden = f !== "all" && !p.dataset.cat.split(" ").includes(f); });
-}));
-
-/* Skills explorer */
-const cats = document.getElementById("cats"), reveal = document.getElementById("reveal");
-let activeCat = -1;
-function showCat(i) {
-  if (i === activeCat) return;
-  activeCat = i;
-  [...cats.children].forEach((b, j) => b.setAttribute("aria-selected", j === i));
-  const c = SKILLS[i];
-  reveal.innerHTML = `<h2>${c.name}</h2><p class="used">${c.used}</p><ul class="chips">${c.items.map((s, k) => `<li style="animation-delay:${k * 45}ms">${s}</li>`).join("")}</ul>`;
-}
-SKILLS.forEach((c, i) => {
-  const b = document.createElement("button");
-  b.className = "cat"; b.type = "button"; b.setAttribute("role", "tab");
-  b.innerHTML = `<span><strong>${c.name}</strong><small>${c.blurb}</small></span><span class="n">${c.items.length}</span>`;
-  b.addEventListener("click", () => showCat(i));
-  b.addEventListener("focus", () => showCat(i));
-  if (matchMedia("(hover: hover)").matches) b.addEventListener("mouseenter", () => showCat(i));
-  cats.appendChild(b);
-});
-showCat(0);
-
-
-/* Demo video: plays silently as a preview; one tap restarts it with sound */
-const demo = document.getElementById("demoVid"), soundBtn = document.getElementById("soundBtn");
-if (demo && soundBtn) soundBtn.addEventListener("click", () => {
-  demo.muted = false; demo.loop = false; demo.controls = true; demo.currentTime = 0; demo.play();
-  soundBtn.remove();
-});
-
-/* Masonry layout for project cards: no gaps under shorter cards */
-const projGrid = document.querySelector(".projects");
-if (projGrid && "ResizeObserver" in window) {
-  let queued = false;
-  const layout = () => {
-    queued = false;
-    const gap = parseFloat(getComputedStyle(document.documentElement).fontSize) * 2.5;
-    projGrid.classList.add("masonry");
-    projGrid.querySelectorAll(".project").forEach(c => {
-      if (c.hidden) return;
-      c.style.gridRowEnd = "span " + Math.max(1, Math.ceil((c.getBoundingClientRect().height + gap) / 4));
-    });
-  };
-  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(layout); } };
-  const ro = new ResizeObserver(queue);
-  projGrid.querySelectorAll(".project").forEach(c => ro.observe(c));
-  window.addEventListener("resize", queue);
-}
-
-/* Revision dropdowns: each one switches the elements in its group */
-document.querySelectorAll("select[data-revs]").forEach(sel => sel.addEventListener("change", () => {
-  document.querySelectorAll(`[data-rev-group="${sel.dataset.revs}"]`).forEach(el => el.hidden = el.dataset.rev !== sel.value);
-}));
-
-/* the interface demo stays silent */
-document.querySelectorAll(".gallery video").forEach(v => { v.muted = true; v.addEventListener("volumechange", () => { v.muted = true; }); });
-
-/* show a placeholder if a video file hasn't been uploaded yet */
-document.querySelectorAll(".shot video").forEach(v => v.addEventListener("error", () => v.parentElement.classList.add("empty"), true));
-
-/* Slideshow */
-const img = document.getElementById("slide-img"), stage = document.getElementById("stage");
-const thumbs = document.getElementById("thumbs");
-const pad = n => String(n).padStart(2, "0");
-const src = i => `slides/slide-${pad(i + 1)}.jpg`;
+const slideSrc = i => `slides/slide-${String(i + 1).padStart(2, "0")}.jpg`;
+const stage = $("stage"), slide = $("slide-img");
 let cur = 0;
-SLIDES.forEach((t, i) => {
-  const b = document.createElement("button");
-  b.type = "button"; b.setAttribute("aria-label", `Slide ${i + 1}: ${t}`);
-  b.innerHTML = `<img src="slides/thumbs/slide-${pad(i + 1)}.jpg" alt="" loading="lazy">`;
-  b.addEventListener("click", () => go(i));
-  thumbs.appendChild(b);
-});
 function go(i) {
-  i = Math.max(0, Math.min(SLIDES.length - 1, i));
-  cur = i;
-  img.classList.add("out");
-  const next = new Image();
-  next.onload = () => { img.src = next.src; img.alt = `Slide ${i + 1}: ${SLIDES[i]}`; img.classList.remove("out"); };
-  next.src = src(i);
-  document.getElementById("count").textContent = `${i + 1} / ${SLIDES.length}`;
-  document.getElementById("slide-title").textContent = SLIDES[i];
-  document.getElementById("progress").style.width = `${(i + 1) / SLIDES.length * 100}%`;
-  document.getElementById("prev").disabled = i === 0;
-  document.getElementById("next").disabled = i === SLIDES.length - 1;
-  [...thumbs.children].forEach((b, j) => b.setAttribute("aria-current", j === i));
-  const tb = thumbs.children[i];
-  thumbs.scrollTo({ left: tb.offsetLeft - thumbs.clientWidth / 2 + tb.clientWidth / 2, behavior: "smooth" });
-  [i - 1, i + 1].forEach(j => { if (j >= 0 && j < SLIDES.length) new Image().src = src(j); });
+  cur = Math.max(0, Math.min(SLIDES.length - 1, i));
+  slide.src = slideSrc(cur); slide.alt = `Slide ${cur + 1}: ${SLIDES[cur]}`;
+  $("count").textContent = `${cur + 1} / ${SLIDES.length}`; $("slide-title").textContent = SLIDES[cur];
+  $("prev").disabled = cur === 0; $("next").disabled = cur === SLIDES.length - 1;
+  if (!$("panel-experience").hidden && cur + 1 < SLIDES.length) new Image().src = slideSrc(cur + 1);
 }
-document.getElementById("prev").addEventListener("click", () => go(cur - 1));
-document.getElementById("next").addEventListener("click", () => go(cur + 1));
-document.addEventListener("keydown", e => {
-  if (document.getElementById("panel-experience").hidden) return;
+$("prev").addEventListener("click", () => go(cur - 1));
+$("next").addEventListener("click", () => go(cur + 1));
+stage.addEventListener("keydown", e => {
+  if (e.key.startsWith("Arrow")) e.stopPropagation();
   if (e.key === "ArrowRight") { go(cur + 1); e.preventDefault(); }
   if (e.key === "ArrowLeft") { go(cur - 1); e.preventDefault(); }
 });
 let x0 = null;
 stage.addEventListener("pointerdown", e => { x0 = e.clientX; });
-stage.addEventListener("pointerup", e => {
-  if (x0 === null) return;
-  const dx = e.clientX - x0; x0 = null;
-  if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
-});
-const fs = document.getElementById("fs");
-if (!stage.requestFullscreen) fs.hidden = true;
-fs.addEventListener("click", () => document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen());
+stage.addEventListener("pointerup", e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) go(cur + (e.clientX < x0 ? 1 : -1)); x0 = null; });
+if (!stage.requestFullscreen) $("fs").hidden = true;
+$("fs").addEventListener("click", () => document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen());
 go(0);
+fromHash();
 </script>
- <script data-goatcounter="https://jowo.goatcounter.com/count"
+<script data-goatcounter="https://jowo.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

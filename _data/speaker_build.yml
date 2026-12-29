@@ -8,7 +8,7 @@ hero:
   shape: landscape
   fit: crop
   focus_x: 50
-  focus_y: 0
+  focus_y: 62
 sections:
   - heading: The goal
     body: >-
@@ -36,7 +36,7 @@ sections:
       combination of wood putty and o-rings, and the backlit logo window with
       frosted acrylic bonded in with silicone. </p><p>The box is unbraced and
       damped with about 2 oz of polyfill. The exterior was sanded, edges lightly
-      rounded, and vinyl wrapped for aethetical value.</p><p>Audio input: a
+      rounded, and vinyl wrapped for aesthetic value.</p><p>Audio input: a
       male-to-male 3.5 mm aux cable was cut in half and rebuilt as a passive
       mono summing cable. The source half's left and right wires each pass
       through a 10 kΩ resistor and join into one point, which feeds both inputs
@@ -66,7 +66,7 @@ sections:
       manufacturing tolerances, which are unpredictable
       pre-construction.</p><p>After measurement, there are still upgrades that I
       want to do: Currently, I'm designing a lazy-susan gear mechanism to allow
-      easy and seamless pivot, along with a connecting bluetooth reciever module
+      easy and seamless pivot, along with a connecting bluetooth receiver module
       to the main body. In the far future, I want to try and create a tweeter
       &amp; subwoofer attachment to allow for my project to display the full
       range of the frequency spectrum.</p>

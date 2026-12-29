@@ -46,9 +46,9 @@ sections:
   - heading: Next steps
     body: >-
       <p>Creating a new PCB design to use 2 OLED screens, to avoid the errors
-      that come with using a SFT (3.3V required, signal stepper, 7 connections
+      that come with using a TFT (3.3V required, signal stepper, 7 connections
       versus 4). Adding a custom fan vent instead of a full hole on the bottom
-      after considering inhabitant safety and fan longetivity.</p>
+      after considering inhabitant safety and fan longevity.</p>
 gallery_heading: Up close
 gallery:
   - image: /images/terrarium-print-1.jpg

@@ -1,4 +1,5 @@
 speaker:
+  open_on_load: true
   status: Complete
   title: Sealed loudspeaker enclosure
   when: October to November 2026
@@ -27,6 +28,7 @@ speaker:
   video_label: Live demo
   sound_button: true
 terrarium:
+  open_on_load: true
   status: In progress
   title: Automated terrarium climate control
   when: June 2026 to present
