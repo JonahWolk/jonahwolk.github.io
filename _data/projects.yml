@@ -174,8 +174,8 @@
     <p><a href="https://bridgework.fyi">bridgework.fyi</a></p><p>A songwriting
     web app that keeps each song's lyrics, demos and chords in one place, which
     I made to help simplify the songwriting process from first draft to finished
-    demo.</p><ul><li><p>Designed the app and directed its development using
-    AI-assisted tools, then launched it on my own domain and custom cloud
+    demo.</p><ul><li><p>Designed the app and directed its initial development
+    using AI-assisted tools, then launched it on my own domain and custom cloud
     infrastructure.</p></li><li><p>Sorts uploaded batches of audio and lyric
     files into the right songs using pattern matching, and detects key, tempo
     and chords from uploaded demos.</p></li><li><p>Supports solo and
