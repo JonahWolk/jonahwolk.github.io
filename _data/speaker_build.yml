@@ -81,6 +81,29 @@ gallery:
     fit: crop
     focus_x: 50
     focus_y: 0
+  - image: /images/img-5892.jpeg
+    title: Initial Driver Test
+    caption: >-
+      Jerry-rigged a quick test to see if the driver was working. Stripped an
+      adapter down to power & ground and connected it to my driver's terminals
+      and amp board.
+    size: half
+    shape: portrait
+    fit: crop
+    focus_x: 50
+    focus_y: 50
+  - image: /images/img-5904.jpeg
+    title: "Unfortunately, the most efficient design for my LED Array "
+    caption: >-
+      I was facing space constraint issues, and had to manually solder a
+      dual-row LED array. Pulldown resistors are hidden in the heatshrink, and
+      the arrays sit snugly against sanded acrylic and parchment paper meant to
+      diffuse point sources and create a cost-friendly light bar. 
+    size: half
+    shape: portrait
+    fit: crop
+    focus_x: 50
+    focus_y: 50
   - image: /images/IMG_5983.jpeg
     title: 3.5mm Splice
     caption: >-
