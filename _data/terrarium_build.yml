@@ -3,7 +3,7 @@ subtitle: >-
   A compact controller that automatically regulates humidity in a mourning gecko
   terrarium.
 hero:
-  image: /images/terrarium-rev2.gif
+  image: /images/assembly-turntable-2.gif
   alt: 3D model of the controller enclosure
   shape: banner
   fit: whole-light
@@ -12,19 +12,16 @@ hero:
 sections:
   - heading: How it works
     body: >-
-      <ul><li><p>SHT40 sensor monitors humidity. The system mists below 60–65%,
-      and runs the fan above roughly 85–90%.</p></li><li><p>Lockout timers
-      prevent rapid cycling &amp; disruption, and an interlock keeps the mister
-      and fan from running at the same time.</p></li><li><p>To simplify the
-      construction, the firmware detects an empty tank or clog when misting
-      fails to raise humidity rather than use a float
-      switch.</p></li></ul><p></p>
+      <ul><li><p>SHT40 sensor is used to monitor humidity. The system mists
+      below 60–65%, and runs the fan above roughly
+      85–90%.</p></li><li><p>Lockout timers prevent rapid cycling &amp;
+      unnecessary fatigue, and an interlock keeps the mister and fan from
+      running at the same time.</p></li></ul><p></p>
   - heading: Electronics
     body: >-
-      <ul><li><p>Selected an Arduino Nano after comparing several
-      microcontrollers.</p></li><li><p>Single Rotary Encoder for input, Two OLED
-      screens with custom GUI for display [REV1 &amp; 2: TFT &amp;
-      OLED]</p></li><li><p>[REV1]: Separated the circuit into a logic board and
+      <ul><li><p>Single Rotary Encoder for input, Two OLED screens with custom
+      GUI for display [REV1 &amp; 2: TFT &amp; OLED]. Arduino-Nano
+      brain.</p></li><li><p>[REV1]: Separated the circuit into a logic board and
       a power board that switches the pump and fan.</p></li><li><p>[REV2]:
       Integrated the circuit into a custom-milled PCB to optimize space and
       manufacturing time.</p></li><li><p>[REV3]: Utilizing dual OLED screens to
@@ -34,15 +31,15 @@ sections:
     body: >-
       <ul><li><p>Redesigned the base to mount the pump crosswise along the back
       wall.</p></li><li><p>An O-ring seal isolates the pump to avoid leakage
-      &amp; short-circuiting, and a locating sleeve aligns both displays for
-      assembly. Fan channel also lessens the impact of dust collection on the
-      internal components. </p></li><li><p>Both halves assemble guided by a
+      &amp; short-circuiting, and a fitted sleeve aligns both displays for
+      assembly. A fan channel also lessens the impact of dust collection on the
+      internal components.</p></li><li><p>Both halves assemble guided by a
       Lip/Groove mated enclosure seam, and are reinforced with three M3 screws
       embedded into heat-sink inserts to mitigate fatigue.</p></li></ul><p></p>
   - heading: Firmware
     body: >-
       <p>The GUI runs on test hardware, with a custom lightweight OLED driver
-      used to keep it within the Nano’s memory constraint.</p>
+      used to keep it within the Nano’s low memory constraint.</p>
   - heading: Next steps
     body: >-
       <p>Creating a new PCB design to use 2 OLED screens, to avoid the errors
