@@ -108,12 +108,12 @@ specs:
   - label: Controller
     value: Arduino Nano
   - label: Sensor
-    value: SHT40
+    value: SHT31
   - label: Input
     value: Rotary encoder
   - label: Displays
-    value: 1.3" OLED + 1.3" color IPS
+    value: 2x 1.3" OLED
   - label: Enclosure
     value: PETG, 1.5–2.75 in tall
   - label: Tools
-    value: SolidWorks, C++, Arduino
+    value: SolidWorks, C++, Arduino, KiCAD
