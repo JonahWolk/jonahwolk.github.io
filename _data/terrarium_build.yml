@@ -66,6 +66,44 @@ gallery:
     fit: whole-dark
     focus_x: 50
     focus_y: 50
+  - image: /images/img-6262.jpeg
+    title: Pre-PCB perfboard.
+    caption: >-
+      1/3rd of a perfboard design before I had access to a PCB mill. See the
+      next photo if you were curious about why I didn't continue to use this
+      system:
+    alt: a mess, but see next
+    size: half
+    shape: portrait
+    fit: crop
+    focus_x: 50
+    focus_y: 50
+  - image: /images/img-6274.jpeg
+    title: Perfboard-based enclosure Configuration
+    caption: >-
+      The first run-through of this project consisted of so many wires to the
+      point where I was stuffing them into the enclosure and damaging
+      components. Very quickly realized that in order to have a compact and
+      efficient product, I would need a PCB to waive wire-density and increase
+      potential airflow and cooling.
+    alt: a mess :(
+    size: half
+    shape: portrait
+    fit: crop
+    focus_x: 50
+    focus_y: 50
+  - video: /images/img-6273.mp4
+    title: TFT Troubleshooting
+    caption: >-
+      Unfortunately, I faced a few broken components, and I'm sure I'll have
+      many more to come. My only TFT broke, leading me down a three-hour rabbit
+      hole trying to find flaws in the enclosure design until I realized it was
+      a broken ribbon cable. 
+    size: half
+    shape: portrait
+    fit: crop
+    focus_x: 50
+    focus_y: 50
 specs:
   - label: Controller
     value: Arduino Nano
