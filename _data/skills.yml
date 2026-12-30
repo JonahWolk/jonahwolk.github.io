@@ -1,17 +1,15 @@
 - name: CAD and design
-  blurb: Modeling parts and assemblies
   used: >-
-    Used across my personal projects, from the terrarium system to the keychain
-    lock.
+    Used across my personal projects, from the terrarium regulator to the
+    keychain lock.
   items:
     - SolidWorks
     - Fusion 360
     - AutoCAD
-    - Tinkercad
+    - LTSpice
     - Cura
     - PCB Design
 - name: Simulation and analysis
-  blurb: Predicting how things will behave
   used: >-
     Used to model my loudspeaker enclosure and to analyze transmission
     structures at WSP.
@@ -22,8 +20,7 @@
     - PLS-POLE
     - LiDAR matching
 - name: Fabrication and electronics
-  blurb: Building and fixing hardware
-  used: Used to restore a Fender amplifier and to prototype my mechanical projects.
+  used: Used to prototype and troubleshoot my mechanical projects.
   items:
     - 3D printing
     - Machining
@@ -42,7 +39,6 @@
     - Closed-loop control
     - LCD/OLED/TFT displays
 - name: Audio engineering
-  blurb: Recording, mixing, and speakers
   used: Used to produce and release my own EPs and to design speaker enclosures.
   items:
     - Logic Pro X
@@ -53,7 +49,6 @@
     - Signal processing
     - Thiele-Small modeling
 - name: Workflow and tools
-  blurb: Getting engineering work out the door
   used: Used every day at WSP to build, check, and deliver design packages.
   items:
     - Bluebeam Revu
