@@ -1,4 +1,35 @@
+- title: Deuces
+  open_on_load: false
+  categories:
+    - mech
+  status: Ongoing
+  when: December 2026 - Present
+  picture:
+    image: /images/assembly-turntable-6.gif
+    alt: Rotating gif for Deuces
+    shape: landscape
+    fit: crop
+    focus_x: 50
+    focus_y: 50
+  body: >-
+    <p>My sister doesn't know how to keep score while playing tennis or
+    pickleball. This is an engineer's solution to that ever-so-present
+    problem.</p><ul><li><p>Deuces is a compact, lightweight &amp;
+    Bluetooth-powered (Pro Micro) score-keeper for tennis and pickleball that is
+    meant to fit comfortably inside your pocket. </p></li><li><p>Displays a
+    score through red-film filtered LEDs for ease-of-use under direct sun,
+    multi-color LED array, with score and settings adjusted by two buttons,
+    rotary encoder, and power-switch for quick and simple control. Internal
+    light-sensor and accelerometer are used for battery longevity and a seamless
+    display cycle. </p></li><li><p>TPU shell for shock absorption and grip,
+    while a PETG frame provides stiffness &amp; protection for the interior
+    electrical &amp; mechanical components.</p></li></ul><p>Currently designing
+    &amp; workshopping on SolidWorks for the initial prototype. Next steps for
+    this project afterwards involve printing, PCB design, and real-life fit
+    checks before moving forward. </p><p></p><p></p>
+  tools: SolidWorks, 3D Printing
 - title: Compact keychain lock
+  open_on_load: false
   categories:
     - mech
   status: In progress
@@ -18,6 +49,7 @@
     Cura, balancing tolerances, printability, and function.</p></li></ul><p></p>
   tools: SolidWorks, Cura, 3D printing
 - title: Interactive energy simulator
+  open_on_load: false
   categories:
     - mech
   when: February to April 2025, Cornerstone of Engineering at Northeastern
@@ -48,6 +80,7 @@
     </ul>
   tools: SolidWorks, MATLAB, AutoCAD, 3D printing
 - title: Independent music production
+  open_on_load: false
   categories:
     - audio
   status: Ongoing
@@ -73,6 +106,7 @@
     </ul>
   tools: Logic Pro X, EQ, Compression
 - title: Fender Power Chorus amplifier restoration
+  open_on_load: false
   categories:
     - audio
   when: February to March 2026
@@ -95,6 +129,7 @@
     </ul>
   tools: Soldering, circuit analysis
 - title: All-terrain delivery robot
+  open_on_load: false
   categories:
     - mech
   tags:
@@ -121,6 +156,7 @@
     </ul>
   tools: Fusion360, Cura, 3D printing
 - title: bridgework.fyi
+  open_on_load: false
   categories:
     - audio
   status: Ongoing
@@ -149,6 +185,7 @@
     reports to drive design revisions.</p></li></ul><p></p>
   tools: Supabase, Backblaze B2, GitHub
 - title: STL2GIF
+  open_on_load: false
   categories:
     - mech
   tags:
