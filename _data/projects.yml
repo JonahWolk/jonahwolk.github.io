@@ -35,7 +35,7 @@
   status: In progress
   when: June 2026 to present
   picture:
-    image: /images/keychain_lock_rotate.gif
+    image: /images/assembly-turntable-7.gif
     alt: Rotating 3D view of the keychain lock body and inner mechanism
     shape: landscape
     fit: crop
@@ -165,14 +165,15 @@
   when: December 2026 - Onwards
   picture:
     image: /images/screenshot-2026-12-21-143739.png
+    alt: bridgework logo
     shape: natural
     fit: whole-dark
     focus_x: 50
     focus_y: 50
   body: >-
     <p><a href="https://bridgework.fyi">bridgework.fyi</a></p><p>A songwriting
-    web app that keeps each song's lyrics, demos and chords in one place,
-    simplifying the songwriting process from first draft to finished
+    web app that keeps each song's lyrics, demos and chords in one place, which
+    I made to help simplify the songwriting process from first draft to finished
     demo.</p><ul><li><p>Designed the app and directed its development using
     AI-assisted tools, then launched it on my own domain and custom cloud
     infrastructure.</p></li><li><p>Sorts uploaded batches of audio and lyric
