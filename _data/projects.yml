@@ -193,7 +193,8 @@
     - Website
   when: December 2026
   picture:
-    image: /images/assembly-turntable-3.gif
+    image: /images/terrarium-rev2.gif
+    alt: rotating gif for stl2gif
     shape: natural
     fit: crop
     focus_x: 50
@@ -201,8 +202,8 @@
   body: >-
     <p><a href="https://jwolk.me/stl2gif">jwolk.me/stl2gif</a></p><p>A web app
     that automatically converts .STL files into a representational .gif for
-    visual media.</p><ul><li><p>Custom properties, including color, opacity, and
-    material, along with adjustable rotational velocity, FPS, and
+    visual media. </p><ul><li><p>Custom properties, including color, opacity,
+    and material, along with adjustable rotational velocity, FPS, and
     size.</p></li><li><p>Compatible with multi-part assemblies, with a built in
     tri-axis rotational and translational system.</p></li></ul><p></p>
   tools: GitHub
