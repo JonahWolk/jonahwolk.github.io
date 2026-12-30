@@ -30,7 +30,6 @@
     - PCB Milling
     - Troubleshooting and repair
 - name: Programming and controls
-  blurb: Making hardware smart
   used: Used to build the closed-loop humidity control for my terrarium.
   items:
     - C++
